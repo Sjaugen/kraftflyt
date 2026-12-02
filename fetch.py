@@ -4,6 +4,7 @@ Kilder (alle åpne, uten nøkkel):
   - Statnett driftsdata: flyt per forbindelse og produksjon/forbruk per land (kun øyeblikksbilde)
   - hvakosterstrommen.no: spotpris per time for NO1-NO5 (kan hentes bakover)
   - Elhub: forbruk per prisområde og kundegruppe per time (ca. 2 dagers etterslep)
+  - Statnett: vurdering av kraftsituasjonen per prisområde (normal/stram/anstrengt/...)
   - NVE: fyllingsgrad i vannmagasinene per uke, hele landet og NO1-NO5 (fra 1995)
 
 Bruk:  python fetch.py               # vanlig kjøring (hvert 15. min)
@@ -223,6 +224,37 @@ def reservoir_summary():
     return {"year": year, "latest": latest, "weekly": weeks, "stats": st}
 
 
+# ---------- Statnett: vurdering av kraftsituasjonen per prisområde ----------
+SIT_HEADER = ["date", "area", "situation", "description"]
+
+
+def fetch_situation():
+    d = get_json("https://driftsdata.statnett.no/restapi/ElspotPowerSituation/GetPowerSituations")
+    today = date.today().isoformat()
+    rows = [{"date": today, "area": x["elspotId"], "situation": x["powerSituation"],
+             "description": x["translatedText"]["no"]["shortDescription"].strip()} for x in d]
+    upsert(DATA / "situation.csv", SIT_HEADER, ["date", "area"], rows)
+    print(f"kraftsituasjon: {', '.join(r['area'] + ' ' + r['situation'] for r in sorted(rows, key=lambda r: r['area']))}")
+    return rows
+
+
+def consumption_last_day():
+    """Siste døgn der Elhub har alle 24 timer for alle områder: MWh per område og kundegruppe."""
+    months = [date.today().strftime("%Y-%m"), (date.today().replace(day=1) - timedelta(days=1)).strftime("%Y-%m")]
+    by_day = {}
+    for r in read_csvs("consumption", months):
+        d = by_day.setdefault(r["time_start"][:10], {})
+        d.setdefault(r["area"], {}).setdefault(r["group"], [0.0, set()])
+        g = d[r["area"]][r["group"]]
+        g[0] += float(r["kwh"]) / 1000
+        g[1].add(r["time_start"])
+    for day in sorted(by_day, reverse=True):
+        areas = by_day[day]
+        if len(areas) == 5 and all(len(g[1]) >= 23 for a in areas.values() for g in a.values()):
+            return {"day": day, "areas": {a: {g: round(v[0]) for g, v in gs.items()} for a, gs in areas.items()}}
+    return None
+
+
 # ---------- latest.json for dashboardet ----------
 def read_csvs(folder, months):
     out = []
@@ -234,7 +266,7 @@ def read_csvs(folder, months):
     return out
 
 
-def build_latest(flow, nordic, days_back=7):
+def build_latest(flow, nordic, situation, days_back=7):
     today = date.today()
     start = today - timedelta(days=days_back)
     months = sorted({(start + timedelta(days=i)).strftime("%Y-%m") for i in range(days_back + 2)})
@@ -268,7 +300,8 @@ def build_latest(flow, nordic, days_back=7):
     latest = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
               "flow_now": flow, "nordic_now": nordic, "flow_hourly": flow_hist,
               "prices": prices, "consumption_daily": cons, "norway_balance": nordic_hist,
-              "reservoir": reservoir_summary()}
+              "reservoir": reservoir_summary(), "situation": situation,
+              "consumption_last_day": consumption_last_day()}
     (DATA / "latest.json").write_text(json.dumps(latest, separators=(",", ":")), encoding="utf-8")
     print(f"latest.json skrevet ({len(flow_hist)} flyttimer, {len(prices)} priser, {len(cons)} forbruksdager)")
 
@@ -303,8 +336,13 @@ def main():
         fetch_reservoir(full=args.backfill > 0)
     except Exception as e:
         errors.append(f"magasin: {e!r}")
+    situation = []
+    try:
+        situation = fetch_situation()
+    except Exception as e:
+        errors.append(f"kraftsituasjon: {e!r}")
 
-    build_latest(flow, nordic)
+    build_latest(flow, nordic, situation)
 
     if errors:
         print("\nFEIL:", *errors, sep="\n  ", file=sys.stderr)

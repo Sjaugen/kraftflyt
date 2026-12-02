@@ -69,10 +69,15 @@ a { color: var(--s1); }
 
   <div class="grid2">
     <div class="card">
-      <h2>Flyt mellom prisområder nå</h2>
-      <p class="sub">MW, pil viser retning. Fargen på de norske områdene viser spotprisen denne timen.</p>
+      <h2>Flyt og kraftbalanse</h2>
+      <p class="sub" id="mapSub"></p>
+      <div class="seg" id="mapPick">
+        <button type="button" data-p="now" aria-pressed="true">Nå (MW)</button>
+        <button type="button" data-p="week" aria-pressed="false">Siste 7 dager (GWh)</button>
+      </div>
       <svg id="map" viewBox="0 0 560 700" role="img" aria-label="Kart over kraftflyt mellom prisområder"></svg>
       <div class="legend" id="mapLegend"></div>
+      <div class="tiles" id="mapGroups" style="grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:10px 0 0"></div>
       <details><summary>Vis som tabell</summary><table id="flowTable"></table></details>
     </div>
     <div>
@@ -316,26 +321,39 @@ function mixColor(t) { // sekvensiell blå: lav pris = lys, høy pris = mørk
   const [a, b] = [p(lo), p(hi)];
   return "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",") + ")";
 }
-function drawMap(flows, priceNow) {
+const GROUPS = { household: "Husholdninger", tertiary: "Tjenesteyting", secondary: "Industri", cabin: "Hytter", primary: "Primærnæringer" };
+function netByArea(flows) { // positiv = overskudd (mer ut enn inn)
+  const net = {}; for (const a of AREAS) net[a] = 0;
+  for (const f of flows) { if (f.from in net) net[f.from] += f.mw; if (f.to in net) net[f.to] -= f.mw; }
+  return net;
+}
+function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0) {
+  const net = netByArea(flows), maxAbs = Math.max(1, ...flows.map(f => Math.abs(f.mw)));
+  const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), digits);
   const svg = document.getElementById("map"); svg.innerHTML = "";
   const defs = el("defs", {}, svg);
   const mk = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: 5, refY: 5, markerWidth: 4, markerHeight: 4, orient: "auto" }, defs);
   el("path", { d: "M0 0 L10 5 L0 10 z", fill: "var(--edge)" }, mk);
   const prices = Object.values(priceNow), pmin = Math.min(...prices), pmax = Math.max(...prices);
-  const R = 34;
+  // Ringstørrelse: arealet følger snittforbruket (MW) siste hele døgn hos Elhub
+  const avgMW = {};
+  if (consDay) for (const [a, gs] of Object.entries(consDay.areas)) avgMW[a] = Object.values(gs).reduce((s, v) => s + v, 0) / 24;
+  const maxMW = Math.max(1, ...Object.values(avgMW));
+  const rad = id => !id.startsWith("NO") ? 24 : avgMW[id] ? Math.max(31, 44 * Math.sqrt(avgMW[id] / maxMW)) : 36;
+  const sit = {}; for (const s of situation || []) sit[s.area] = s;
   for (const f of flows) {
     const a = POS[f.from], b = POS[f.to]; if (!a || !b) continue;
-    const [src, dst] = f.mw >= 0 ? [a, b] : [b, a];
+    const [src, dst] = f.mw >= 0 ? [a, b] : [b, a], [rs, rd] = f.mw >= 0 ? [rad(f.from), rad(f.to)] : [rad(f.to), rad(f.from)];
     const dx = dst[0] - src[0], dy = dst[1] - src[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-    const mw = Math.abs(f.mw), w = mw < 1 ? 1 : 1.5 + Math.min(mw / 300, 6);
+    const mw = Math.abs(f.mw), zero = mw < (unit === "MW" ? 1 : 0.05), w = zero ? 1 : 1.5 + 6 * mw / maxAbs;
     const g = el("g", {}, svg);
-    el("line", { x1: src[0] + ux * R, y1: src[1] + uy * R, x2: dst[0] - ux * (R + 6), y2: dst[1] - uy * (R + 6),
-      stroke: "var(--edge)", "stroke-width": w, "stroke-dasharray": mw < 1 ? "4 4" : null, "marker-end": mw < 1 ? null : "url(#arr)" }, g);
+    el("line", { x1: src[0] + ux * rs, y1: src[1] + uy * rs, x2: dst[0] - ux * (rd + 6), y2: dst[1] - uy * (rd + 6),
+      stroke: "var(--edge)", "stroke-width": w, "stroke-dasharray": zero ? "4 4" : null, "marker-end": zero ? null : "url(#arr)" }, g);
     const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
     const lbl = el("text", { x: mx - uy * 12, y: my + ux * 12 + 4, "text-anchor": "middle", style: "fill:var(--text-primary);font-weight:600" }, g);
-    lbl.textContent = fmt(mw);
+    lbl.textContent = fmt(mw, digits);
     const hit = el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "transparent", "stroke-width": 18 }, g);
-    const desc = mw < 1 ? "Ingen flyt" : `${f.mw >= 0 ? f.from : f.to} → ${f.mw >= 0 ? f.to : f.from}: <b>${fmt(mw)}</b> MW`;
+    const desc = zero ? "Ingen flyt" : `${f.mw >= 0 ? f.from : f.to} → ${f.mw >= 0 ? f.to : f.from}: <b>${fmt(mw, digits)}</b> ${unit}`;
     hit.addEventListener("mousemove", ev => showTip(`<div>${f.from}–${f.to}</div><div>${desc}</div>`, ev));
     hit.addEventListener("mouseleave", hideTip);
   }
@@ -343,23 +361,53 @@ function drawMap(flows, priceNow) {
     const isNO = id.startsWith("NO"), p = priceNow[id];
     const fill = isNO && p != null ? mixColor(pmax > pmin ? (p - pmin) / (pmax - pmin) : 0.5) : "var(--node-neutral)";
     const g = el("g", {}, svg);
-    el("circle", { cx, cy, r: isNO ? R : 24, fill, stroke: "var(--surface-1)", "stroke-width": 2 }, g);
+    el("circle", { cx, cy, r: rad(id), fill, stroke: "var(--surface-1)", "stroke-width": 2 }, g);
+    const s = sit[id], abnormal = s && s.situation.toLowerCase() !== "normal";
+    if (abnormal) { // Bare avvik vises i kartet: farget ring + etikett
+      el("circle", { cx, cy, r: rad(id) + 4, fill: "none", stroke: "#f18a59", "stroke-width": 3 }, g);
+      el("text", { x: cx, y: cy + rad(id) + 18, "text-anchor": "middle", style: "fill:var(--text-primary);font-weight:600" }, g).textContent = "⚠ " + s.situation;
+    }
     const dark = isNO && p != null && (pmax > pmin ? (p - pmin) / (pmax - pmin) : 0.5) > 0.5;
     const ink = document.documentElement.dataset.theme === "dark" || matchMedia("(prefers-color-scheme: dark)").matches ? !dark : dark;
     const col = isNO && p != null ? (ink ? "#ffffff" : "#191919") : "var(--text-primary)";
-    el("text", { x: cx, y: cy + (isNO ? -2 : 4), "text-anchor": "middle", style: `fill:${col};font-weight:600;font-size:13px` }, g).textContent = id;
-    if (isNO && p != null) el("text", { x: cx, y: cy + 14, "text-anchor": "middle", style: `fill:${col};font-size:11px` }, g).textContent = fmt(p, 2) + " kr";
+    el("text", { x: cx, y: cy + (isNO ? -9 : 4), "text-anchor": "middle", style: `fill:${col};font-weight:600;font-size:12px` }, g).textContent = id;
+    if (isNO) el("text", { x: cx, y: cy + 6, "text-anchor": "middle", style: `fill:${col};font-weight:700;font-size:13px` }, g).textContent = sign(net[id]);
+    if (isNO && p != null) el("text", { x: cx, y: cy + 20, "text-anchor": "middle", style: `fill:${col};font-size:10px` }, g).textContent = fmt(p, 2) + " kr";
     if (isNO) {
-      g.addEventListener("mousemove", ev => showTip(`<b>${id} ${AREA_NAMES[id]}</b><div>Spotpris nå: <b>${p != null ? fmt(p, 2) : "–"}</b> NOK/kWh</div>`, ev));
+      const gs = consDay && consDay.areas[id];
+      const tot = gs ? Object.values(gs).reduce((a, v) => a + v, 0) : 0;
+      const consHtml = gs ? `<div style="margin-top:6px">Forbruk ${new Date(consDay.day + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "short" })}: <b>${fmt(tot / 1000, 1)} GWh</b> (snitt ${fmt(tot / 24)} MW)</div>` +
+        Object.keys(GROUPS).filter(k => gs[k] != null).map(k => `<div style="color:var(--text-secondary)">${GROUPS[k]}: ${fmt(gs[k] / tot * 100)} %</div>`).join("") : "";
+      const sitHtml = s ? `<div style="margin-top:6px">Kraftsituasjon (Statnett): <b>${s.situation}</b></div>` : "";
+      const netHtml = `<div>${net[id] >= 0 ? "Overskudd (netto ut)" : "Underskudd (netto inn)"}: <b>${fmt(Math.abs(net[id]), digits)}</b> ${unit}</div>`;
+      g.addEventListener("mousemove", ev => showTip(`<b>${id} ${AREA_NAMES[id]}</b>` + netHtml + `<div>Spotpris nå: <b>${p != null ? fmt(p, 2) : "–"}</b> NOK/kWh</div>` + consHtml + sitHtml, ev));
       g.addEventListener("mouseleave", hideTip);
     }
   }
   document.getElementById("mapLegend").innerHTML =
     `<span><i class="sq" style="background:${mixColor(0)}"></i>lavest pris (${fmt(pmin, 2)} kr)</span>` +
     `<span><i class="sq" style="background:${mixColor(1)}"></i>høyest pris (${fmt(pmax, 2)} kr)</span>` +
-    `<span><i class="sq" style="background:var(--node-neutral)"></i>naboland (pris ikke hentet)</span>`;
-  document.getElementById("flowTable").innerHTML = "<tr><th>Forbindelse</th><th>Retning</th><th class=n>MW</th></tr>" +
-    flows.map(f => `<tr><td>${f.from}–${f.to}</td><td>${Math.abs(f.mw) < 1 ? "–" : f.mw >= 0 ? f.from + " → " + f.to : f.to + " → " + f.from}</td><td class=n>${fmt(Math.abs(f.mw))}</td></tr>`).join("");
+    `<span><i class="sq" style="background:var(--node-neutral)"></i>naboland (pris ikke hentet)</span>` +
+    (consDay ? `<span>Ringstørrelse = forbruk ${new Date(consDay.day + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "short" })} (Elhub)</span>` : "") +
+    (situation && situation.length ? `<span>Kraftsituasjon (Statnett): ${situation.every(s => s.situation.toLowerCase() === "normal") ? "normal i alle områder" : "avvik markert med ⚠"}</span>` : "");
+  document.getElementById("flowTable").innerHTML = `<tr><th>Forbindelse</th><th>Retning</th><th class=n>${unit}</th></tr>` +
+    flows.map(f => `<tr><td>${f.from}–${f.to}</td><td>${Math.abs(f.mw) < 1e-9 ? "–" : f.mw >= 0 ? f.from + " → " + f.to : f.to + " → " + f.from}</td><td class=n>${fmt(Math.abs(f.mw), digits)}</td></tr>`).join("") +
+    `<tr><th>Område</th><th>Kraftsituasjon</th><th class=n>Balanse (${unit}) / pris nå</th></tr>` +
+    AREAS.map(a => `<tr><td>${a} ${AREA_NAMES[a]}</td><td>${sit[a] ? sit[a].situation : "–"}</td><td class=n>${sign(net[a])} / ${priceNow[a] != null ? fmt(priceNow[a], 2) + " kr" : "–"}</td></tr>`).join("");
+
+  // Gruppetall (som venstrekolonnen i Statnett-/NVE-skissene)
+  const sumNet = ids => ids.reduce((s, a) => s + net[a], 0);
+  const across = (inside, outside) => flows.reduce((s, f) => s + (inside.includes(f.from) && outside(f.to) ? f.mw : inside.includes(f.to) && outside(f.from) ? -f.mw : 0), 0);
+  const foreign = id => !id.startsWith("NO");
+  const groups = [
+    ["Norge totalt", sumNet(AREAS)],
+    ["Sør-Norge (1+2+5)", sumNet(["NO1", "NO2", "NO5"])],
+    ["NO2 ↔ utland", across(["NO2"], foreign)],
+    ["NO1+3 ↔ Sverige", across(["NO1", "NO3"], id => id.startsWith("SE"))],
+    ["NO4 ↔ utland", across(["NO4"], foreign)],
+  ];
+  document.getElementById("mapGroups").innerHTML = groups.map(([l, v]) =>
+    `<div class="tile" style="padding:10px 12px"><div class="label">${l}</div><div class="value" style="font-size:18px">${sign(v)} <span class="unit">${unit}</span></div></div>`).join("");
 }
 
 // ---------- Oppstart ----------
@@ -368,7 +416,10 @@ const exportOf = f => f.from.startsWith("NO") ? f.mw : -f.mw; // positiv = ut av
 
 fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
   const gen = new Date(D.generated_utc.replace("Z", ":00Z"));
-  document.getElementById("updated").textContent = "Sist oppdatert " + osloTime(gen, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const hm = s => s ? osloTime(new Date(s.replace("Z", ":00Z")), { hour: "2-digit", minute: "2-digit" }) : "–";
+  const noRow = D.nordic_now.find(r => r.country === "NO");
+  document.getElementById("updated").textContent = "Sist oppdatert " + osloTime(gen, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) +
+    ` · flyt målt kl. ${hm(D.flow_now[0] && D.flow_now[0].time_utc)}, produksjon/forbruk målt kl. ${hm(noRow && noRow.time_utc)} (Statnett)`;
 
   // Pris denne timen per område
   const now = Date.now(), priceNow = {};
@@ -386,7 +437,25 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
   if (ps.length) tiles.push(["Spotpris nå", fmt(Math.min(...ps), 2) + "–" + fmt(Math.max(...ps), 2), "kr"]);
   document.getElementById("tiles").innerHTML = tiles.map(([l, v, u]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v} <span class="unit">${u}</span></div></div>`).join("");
 
-  drawMap(D.flow_now, priceNow);
+  // Kart: "nå" i MW, eller sum siste 7 dager i GWh (timesnitt × 1 t)
+  const weekFlows = {}, hours = new Set();
+  for (const f of D.flow_hourly) {
+    const k = f.from + ">" + f.to; hours.add(f.t);
+    (weekFlows[k] ||= { from: f.from, to: f.to, mw: 0 }).mw += f.mw / 1000;
+  }
+  const mapViews = {
+    now: () => { drawMap(D.flow_now, priceNow, D.consumption_last_day, D.situation, "MW", 0);
+      document.getElementById("mapSub").textContent = "Siste måling fra Statnett. Tallet i ringen er områdets balanse: + = overskudd (mer ut enn inn), − = underskudd. Pil = flytretning, fargen = spotpris denne timen."; },
+    week: () => { drawMap(Object.values(weekFlows), priceNow, D.consumption_last_day, D.situation, "GWh", 1);
+      document.getElementById("mapSub").textContent = `Sum siste 7 dager, basert på ${hours.size} timer med målinger (av 168). Tallet i ringen er områdets balanse: + = overskudd, − = underskudd.`; },
+  };
+  const mapPick = document.getElementById("mapPick");
+  mapPick.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    mapPick.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    mapViews[b.dataset.p]();
+  });
+  mapViews.now();
 
   // Priser
   legend("priceLegend", AREAS.map(a => [`${a} ${AREA_NAMES[a]}`, SERIES[a]]));
