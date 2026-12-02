@@ -14,6 +14,7 @@ Egen oversikt over kraftflyt, priser og forbruk i Norge: flyt mellom prisområde
 | Produksjon/forbruk per land | Statnett driftsdata, `restapi/ProductionConsumption/GetLatestDetailedOverview` | Nei |
 | Spotpris NO1–NO5 per time | hvakosterstrommen.no | Ja |
 | Forbruk per prisområde og kundegruppe | Elhub energy-data API (ca. 2 dagers etterslep) | Ja |
+| Fyllingsgrad i vannmagasinene per uke, NO og NO1–NO5, pluss min/median/maks per uke | NVE magasinstatistikk (biapi.nve.no) | Ja, fra 1995 |
 
 Fortegn: i `data/flow` er `mw` positiv når kraften går fra `from` til `to`. I `data/nordic` er `net_exchange` positiv ved netto eksport (Statnett bruker motsatt fortegn; det snus i `fetch.py`).
 

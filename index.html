@@ -51,6 +51,10 @@ th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--bord
 th { color: var(--text-secondary); font-weight: 500; } td.n, th.n { text-align: right; }
 details summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; margin-top: 8px; }
 .err { color: #dc3c3d; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
 footer { color: var(--text-secondary); font-size: 12px; margin-top: 8px; }
 a { color: var(--s1); }
 </style>
@@ -88,13 +92,22 @@ a { color: var(--s1); }
   </div>
 
   <div class="card">
+    <h2>Fyllingsgrad i vannmagasinene</h2>
+    <p class="sub">Prosent av magasinkapasiteten per uke (NVE, publiseres onsdager). Grått bånd = laveste–høyeste nivå for uka i NVEs historiske statistikk, stiplet = median.</p>
+    <div class="seg" id="resPick"></div>
+    <div class="tiles" id="resTiles" style="margin:10px 0"></div>
+    <div class="legend" id="resLegend"></div>
+    <svg id="res" viewBox="0 0 1100 280"></svg>
+  </div>
+
+  <div class="card">
     <h2>Forbruk per prisområde</h2>
     <p class="sub">GWh per døgn, alle kundegrupper (Elhub). Elhub publiserer med ca. 2 dagers etterslep.</p>
     <div class="legend" id="consLegend"></div>
     <svg id="cons" viewBox="0 0 1100 260"></svg>
   </div>
 
-  <footer>Kilder: Statnett driftsdata (flyt, produksjon, forbruk), hvakosterstrommen.no (priser), Elhub (forbruk per område).
+  <footer>Kilder: Statnett driftsdata (flyt, produksjon, forbruk), hvakosterstrommen.no (priser), Elhub (forbruk per område), NVE (magasinstatistikk).
     Data hentes automatisk ca. hvert 15. minutt.</footer>
 </main>
 <div class="tip" id="tip"></div>
@@ -227,6 +240,69 @@ function stackedBars(svg, days, keys, value, colorOf) {
   });
 }
 
+// ---------- Magasinfylling ----------
+function reservoirChart(R, area) {
+  const svg = document.getElementById("res"); svg.innerHTML = "";
+  const W = 1100, H = 280, m = { l: 44, r: 50, t: 10, b: 26 };
+  const x = w => m.l + (w - 1) / 52 * (W - m.l - m.r), y = v => H - m.b - v / 100 * (H - m.t - m.b);
+  for (const v of [0, 20, 40, 60, 80, 100]) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)" }, svg);
+    el("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = v + " %";
+  }
+  for (let w = 1; w <= 53; w += 4) el("text", { x: x(w), y: H - 8, "text-anchor": "middle" }, svg).textContent = "uke " + w;
+  const st = (R.stats[area] || []).filter(s => s[0] <= 53);
+  if (st.length) {
+    const top = st.map(s => `${x(s[0])},${y(s[3])}`), bot = st.slice().reverse().map(s => `${x(s[0])},${y(s[1])}`);
+    el("polygon", { points: top.concat(bot).join(" "), fill: "var(--edge)", "fill-opacity": 0.18 }, svg);
+    el("polyline", { points: st.map(s => `${x(s[0])},${y(s[2])}`).join(" "), fill: "none", stroke: "var(--edge)", "stroke-width": 2, "stroke-dasharray": "5 4" }, svg);
+  }
+  const years = [[String(R.year - 1), "var(--s2)"], [String(R.year), "var(--s1)"]];
+  const lines = years.map(([yr, color]) => ({ yr, color, pts: (R.weekly[area] || {})[yr] || [] }));
+  for (const l of lines) if (l.pts.length)
+    el("polyline", { points: l.pts.map(p => `${x(p[0])},${y(p[1])}`).join(" "), fill: "none", stroke: l.color, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  // Direkte etikett ved siste punkt i inneværende år
+  const cur = lines[1].pts; if (cur.length) { const p = cur[cur.length - 1];
+    el("circle", { cx: x(p[0]), cy: y(p[1]), r: 4, fill: "var(--s1)", stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+    el("text", { x: x(p[0]) + 8, y: y(p[1]) - 6, style: "fill:var(--text-primary);font-weight:600" }, svg).textContent = fmt(p[1], 1) + " %"; }
+  legend("resLegend", [[R.year, "var(--s1)"], [R.year - 1, "var(--s2)"], ["median", "var(--edge)"]]);
+  // Krysshår per uke
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--text-secondary)", visibility: "hidden" }, svg);
+  const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const w = Math.min(53, Math.max(1, Math.round((pt.matrixTransform(svg.getScreenCTM().inverse()).x - m.l) / (W - m.l - m.r) * 52 + 1)));
+    cross.setAttribute("x1", x(w)); cross.setAttribute("x2", x(w)); cross.setAttribute("visibility", "visible");
+    const s = st.find(s => s[0] === w), val = l => (l.pts.find(p => p[0] === w) || [])[1];
+    showTip(`<div style="margin-bottom:4px">Uke ${w}</div>` +
+      lines.slice().reverse().map(l => `<div><span class="sw" style="background:${l.color}"></span>${l.yr}: <b>${val(l) != null ? fmt(val(l), 1) + " %" : "–"}</b></div>`).join("") +
+      (s ? `<div><span class="sw" style="background:var(--edge)"></span>Median: <b>${fmt(s[2], 1)} %</b></div><div style="color:var(--text-secondary)">Spenn: ${fmt(s[1], 1)}–${fmt(s[3], 1)} %</div>` : ""), ev);
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); });
+
+  // Nøkkeltall for valgt område
+  const L = R.latest.find(r => r.area === area), cy = lines[1].pts, ly = lines[0].pts;
+  const tiles = [];
+  if (L) {
+    const prev = cy.find(p => p[0] === L.week - 1), med = st.find(s => s[0] === L.week), lastYr = ly.find(p => p[0] === L.week);
+    const pp = v => (v >= 0 ? "+" : "−") + fmt(Math.abs(v), 1);
+    tiles.push([`Fyllingsgrad uke ${L.week}`, fmt(L.pct, 1), "%"], ["Fylling", fmt(L.twh, 1), `av ${fmt(L.cap, 1)} TWh`]);
+    if (prev) tiles.push(["Endring siste uke", pp(L.pct - prev[1]), "prosentpoeng"]);
+    if (med) tiles.push(["Mot median for uka", pp(L.pct - med[2]), "prosentpoeng"]);
+    if (lastYr) tiles.push([`Mot samme uke ${R.year - 1}`, pp(L.pct - lastYr[1]), "prosentpoeng"]);
+  }
+  document.getElementById("resTiles").innerHTML = tiles.map(([l, v, u]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v} <span class="unit">${u}</span></div></div>`).join("");
+}
+function setupReservoir(R) {
+  const opts = [["NO", "Hele landet"], ...AREAS.map(a => [a, `${a} ${AREA_NAMES[a]}`])], pick = document.getElementById("resPick");
+  pick.innerHTML = opts.map(([v, l]) => `<button type="button" data-a="${v}" aria-pressed="${v === "NO"}">${l}</button>`).join("");
+  pick.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    pick.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    reservoirChart(R, b.dataset.a);
+  });
+  reservoirChart(R, "NO");
+}
+
 // ---------- Flytkart ----------
 const POS = {
   NO4: [300, 110], SE1: [420, 70], FI: [520, 140], SE2: [420, 260], NO3: [250, 290],
@@ -331,6 +407,8 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
     name: a, color: SERIES[a],
     points: Object.entries(byHourArea[a]).map(([t, v]) => ({ t: +t, v })).sort((x, y) => x.t - y.t),
   })), { unit: "MW", zeroLine: true });
+
+  if (D.reservoir) setupReservoir(D.reservoir);
 
   // Forbruk per dag
   const cons = {}; for (const c of D.consumption_daily) (cons[c.day] ||= {})[c.area] = c.mwh / 1000;

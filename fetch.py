@@ -4,6 +4,7 @@ Kilder (alle åpne, uten nøkkel):
   - Statnett driftsdata: flyt per forbindelse og produksjon/forbruk per land (kun øyeblikksbilde)
   - hvakosterstrommen.no: spotpris per time for NO1-NO5 (kan hentes bakover)
   - Elhub: forbruk per prisområde og kundegruppe per time (ca. 2 dagers etterslep)
+  - NVE: fyllingsgrad i vannmagasinene per uke, hele landet og NO1-NO5 (fra 1995)
 
 Bruk:  python fetch.py               # vanlig kjøring (hvert 15. min)
        python fetch.py --backfill 30 # hent priser og forbruk 30 dager bakover
@@ -161,6 +162,67 @@ def fetch_consumption(start, end):
     print(f"forbruk (Elhub): {len(rows)} rader hentet, {n} nye/endrede")
 
 
+# ---------- NVE: fyllingsgrad i vannmagasinene (ukentlig) ----------
+RES_HEADER = ["date", "area", "iso_year", "iso_week", "fill_pct", "fill_twh", "capacity_twh"]
+RES_STATS_HEADER = ["area", "iso_week", "min_pct", "median_pct", "max_pct"]
+NVE = "https://biapi.nve.no/magasinstatistikk/api/Magasinstatistikk/"
+
+
+def nve_area(x):
+    """NVE-område -> 'NO' (hele landet) eller 'NO1'..'NO5'. Vassdragsregioner (VASS) hoppes over."""
+    if x["omrType"] == "NO":
+        return "NO"
+    if x["omrType"] == "EL":
+        return f"NO{x['omrnr']}"
+    return None
+
+
+def fetch_reservoir(full):
+    # Siste uke er nok til vanlig; hele historikken (fra 1995, ~4 MB) bare ved --backfill eller første gang
+    path = DATA / "reservoir" / "fyllingsgrad.csv"
+    url = NVE + ("HentOffentligData" if full or not path.exists() else "HentOffentligDataSisteUke")
+    rows = [{"date": x["dato_Id"], "area": a, "iso_year": x["iso_aar"], "iso_week": x["iso_uke"],
+             "fill_pct": round(x["fyllingsgrad"] * 100, 2), "fill_twh": round(x["fylling_TWh"], 3),
+             "capacity_twh": round(x["kapasitet_TWh"], 3)}
+            for x in get_json(url) if (a := nve_area(x))]
+    n = upsert(path, RES_HEADER, ["date", "area"], rows)
+    stats = [{"area": a, "iso_week": x["iso_uke"], "min_pct": round(x["minFyllingsgrad"] * 100, 2),
+              "median_pct": round(x["medianFyllingsGrad"] * 100, 2), "max_pct": round(x["maxFyllingsgrad"] * 100, 2)}
+             for x in get_json(NVE + "HentOffentligDataMinMaxMedian") if (a := nve_area(x))]
+    upsert(DATA / "reservoir" / "min_median_max.csv", RES_STATS_HEADER, ["area", "iso_week"], stats)
+    print(f"magasin: {len(rows)} rader hentet, {n} nye/endrede")
+
+
+def reservoir_summary():
+    """Inneværende og forrige år per område, pluss min/median/maks per uke."""
+    res, stats = DATA / "reservoir" / "fyllingsgrad.csv", DATA / "reservoir" / "min_median_max.csv"
+    if not res.exists():
+        return None
+    with res.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    latest_date = max(r["date"] for r in rows)
+    year = int(max(r["iso_year"] for r in rows if r["date"] == latest_date))
+    weeks = {}
+    for r in rows:
+        y = int(r["iso_year"])
+        if y >= year - 1:
+            weeks.setdefault(r["area"], {}).setdefault(str(y), []).append([int(r["iso_week"]), float(r["fill_pct"])])
+    for a in weeks.values():
+        for s in a.values():
+            s.sort()
+    latest = [{"area": r["area"], "date": r["date"], "week": int(r["iso_week"]), "pct": float(r["fill_pct"]),
+               "twh": float(r["fill_twh"]), "cap": float(r["capacity_twh"])} for r in rows if r["date"] == latest_date]
+    st = {}
+    if stats.exists():
+        with stats.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                st.setdefault(r["area"], []).append([int(r["iso_week"]), float(r["min_pct"]),
+                                                     float(r["median_pct"]), float(r["max_pct"])])
+        for s in st.values():
+            s.sort()
+    return {"year": year, "latest": latest, "weekly": weeks, "stats": st}
+
+
 # ---------- latest.json for dashboardet ----------
 def read_csvs(folder, months):
     out = []
@@ -205,7 +267,8 @@ def build_latest(flow, nordic, days_back=7):
 
     latest = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
               "flow_now": flow, "nordic_now": nordic, "flow_hourly": flow_hist,
-              "prices": prices, "consumption_daily": cons, "norway_balance": nordic_hist}
+              "prices": prices, "consumption_daily": cons, "norway_balance": nordic_hist,
+              "reservoir": reservoir_summary()}
     (DATA / "latest.json").write_text(json.dumps(latest, separators=(",", ":")), encoding="utf-8")
     print(f"latest.json skrevet ({len(flow_hist)} flyttimer, {len(prices)} priser, {len(cons)} forbruksdager)")
 
@@ -236,6 +299,10 @@ def main():
         fetch_consumption(today - timedelta(days=max(args.backfill, 7)), today)
     except Exception as e:
         errors.append(f"forbruk: {e!r}")
+    try:
+        fetch_reservoir(full=args.backfill > 0)
+    except Exception as e:
+        errors.append(f"magasin: {e!r}")
 
     build_latest(flow, nordic)
 
