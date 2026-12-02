@@ -98,9 +98,11 @@ a { color: var(--s1); }
 
   <div class="card">
     <h2>Fyllingsgrad i vannmagasinene</h2>
-    <p class="sub">Prosent av magasinkapasiteten per uke (NVE, publiseres onsdager). Grått bånd = laveste–høyeste nivå for uka i NVEs historiske statistikk, stiplet = median.</p>
+    <p class="sub">Prosent av magasinkapasiteten per uke (NVE, publiseres onsdager). Om vinteren er tilsiget lite, så magasinene synker omtrent like mye som det produseres fra dem. Grått bånd = laveste–høyeste nivå for uka i NVEs historiske statistikk, stiplet = median.</p>
     <div class="seg" id="resPick"></div>
     <div class="tiles" id="resTiles" style="margin:10px 0"></div>
+    <p id="resNote" style="margin:0 0 4px"></p>
+    <details id="resWeeks" style="margin-bottom:10px"><summary>Magasinendring mot forbruk, tidligere uker</summary><table id="resWeekTable"></table></details>
     <div class="legend" id="resLegend"></div>
     <svg id="res" viewBox="0 0 1100 280"></svg>
   </div>
@@ -295,6 +297,17 @@ function reservoirChart(R, area) {
     if (med) tiles.push(["Mot median for uka", pp(L.pct - med[2]), "prosentpoeng"]);
     if (lastYr) tiles.push([`Mot samme uke ${R.year - 1}`, pp(L.pct - lastYr[1]), "prosentpoeng"]);
   }
+  // Magasinendring mot forbruk samme uke (NVE + Elhub)
+  const wb = ((R.week_balance || {})[area] || []).slice().reverse(), name = area === "NO" ? "hele landet" : `${area} ${AREA_NAMES[area]}`;
+  const verb = b => b.drop_gwh >= 0 ? "sank" : "steg";
+  document.getElementById("resNote").innerHTML = wb.length
+    ? `I uke ${wb[0].week} ${verb(wb[0])} magasinene i ${name} med <b>${fmt(Math.abs(wb[0].drop_gwh))} GWh</b>, mens forbruket i ${name} samme uke var <b>${fmt(wb[0].cons_gwh)} GWh</b>` +
+      (wb[0].drop_gwh > 0 ? ` – tappingen tilsvarte <b>${fmt(wb[0].drop_gwh / wb[0].cons_gwh * 100)} %</b> av forbruket.` : ".")
+    : "";
+  document.getElementById("resWeeks").style.display = wb.length > 1 ? "" : "none";
+  document.getElementById("resWeekTable").innerHTML = "<tr><th>Uke</th><th class=n>Magasinendring</th><th class=n>Forbruk</th><th class=n>Tapping i % av forbruk</th></tr>" +
+    wb.map(b => `<tr><td>${b.week}</td><td class=n>${b.drop_gwh >= 0 ? "−" : "+"}${fmt(Math.abs(b.drop_gwh))} GWh</td><td class=n>${fmt(b.cons_gwh)} GWh</td><td class=n>${b.drop_gwh > 0 ? fmt(b.drop_gwh / b.cons_gwh * 100) + " %" : "–"}</td></tr>`).join("");
+
   document.getElementById("resTiles").innerHTML = tiles.map(([l, v, u]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v} <span class="unit">${u}</span></div></div>`).join("");
 }
 function setupReservoir(R) {

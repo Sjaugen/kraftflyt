@@ -221,7 +221,36 @@ def reservoir_summary():
                                                      float(r["median_pct"]), float(r["max_pct"])])
         for s in st.values():
             s.sort()
-    return {"year": year, "latest": latest, "weekly": weeks, "stats": st}
+    return {"year": year, "latest": latest, "weekly": weeks, "stats": st, "week_balance": week_balance(rows)}
+
+
+def week_balance(rows, n_weeks=6):
+    """Magasinendring (GWh) mot forbruk (GWh) samme ISO-uke, per område. NVE-datoen er uke-søndagen,
+    så uka er mandag-søndag (dato-6 .. dato). Bare uker der Elhub har alle timer tas med."""
+    by_area = {}
+    for r in rows:
+        by_area.setdefault(r["area"], {})[r["date"]] = r
+    dates = sorted({r["date"] for r in rows})[-(n_weeks + 1):]
+    first = date.fromisoformat(dates[0]) - timedelta(days=6)
+    months = sorted({(first + timedelta(days=i)).strftime("%Y-%m") for i in range((date.today() - first).days + 1)})
+    cons, hours = {}, {}
+    for r in read_csvs("consumption", months):
+        d = r["time_start"][:10]
+        cons[(d, r["area"])] = cons.get((d, r["area"]), 0) + float(r["kwh"]) / 1e6
+        hours.setdefault((d, r["area"]), set()).add(r["time_start"])
+    out = {}
+    for prev, cur in zip(dates, dates[1:]):
+        days = [(date.fromisoformat(cur) - timedelta(days=i)).isoformat() for i in range(7)]
+        for area in by_area:
+            members = AREAS if area == "NO" else [area]
+            if not all(len(hours.get((d, a), ())) >= 23 for d in days for a in members):
+                continue
+            if prev not in by_area[area] or cur not in by_area[area]:
+                continue
+            drop = (float(by_area[area][prev]["fill_twh"]) - float(by_area[area][cur]["fill_twh"])) * 1000
+            out.setdefault(area, []).append({"week": int(by_area[area][cur]["iso_week"]), "date": cur,
+                                             "drop_gwh": round(drop), "cons_gwh": round(sum(cons[(d, a)] for d in days for a in members))})
+    return out
 
 
 # ---------- Statnett: vurdering av kraftsituasjonen per prisområde ----------
