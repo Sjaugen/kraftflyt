@@ -2,7 +2,8 @@ name: Hent kraftdata
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Skjeve minutter: GitHub forsinker/dropper ofte planlagte jobber på hele kvarter (høy last)
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       backfill:
