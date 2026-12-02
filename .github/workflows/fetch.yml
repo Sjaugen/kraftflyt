@@ -1,0 +1,41 @@
+name: Hent kraftdata
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Dager bakover for priser og forbruk"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hent data
+        id: fetch
+        run: python fetch.py --backfill "${{ github.event.inputs.backfill || 0 }}"
+      # Lagre det som ble hentet også om én kilde feilet; jobben markeres likevel som feilet.
+      - name: Commit data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Ingen endringer"; exit 0; fi
+          git commit -m "Data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push

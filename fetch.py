@@ -1,0 +1,248 @@
+"""Henter kraftdata for Norge og lagrer dem som CSV i data/, pluss data/latest.json for dashboardet.
+
+Kilder (alle åpne, uten nøkkel):
+  - Statnett driftsdata: flyt per forbindelse og produksjon/forbruk per land (kun øyeblikksbilde)
+  - hvakosterstrommen.no: spotpris per time for NO1-NO5 (kan hentes bakover)
+  - Elhub: forbruk per prisområde og kundegruppe per time (ca. 2 dagers etterslep)
+
+Bruk:  python fetch.py               # vanlig kjøring (hvert 15. min)
+       python fetch.py --backfill 30 # hent priser og forbruk 30 dager bakover
+"""
+import argparse
+import csv
+import json
+import re
+import sys
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "data"
+AREAS = ["NO1", "NO2", "NO3", "NO4", "NO5"]
+COUNTRIES = ["NO", "SE", "DK", "FI"]
+UA = {"User-Agent": "kraftflyt-dashboard (personal, non-commercial)"}
+errors = []  # samles og rapporteres; skriptet feiler synlig til slutt
+
+
+def get_json(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def upsert(path, header, key_cols, rows):
+    """Slår sammen rader inn i en CSV, nøklet på key_cols. Returnerer antall nye/endrede rader."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    existing = {}
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                existing[tuple(r[c] for c in key_cols)] = r
+    changed = 0
+    for r in rows:
+        r = {k: str(r[k]) for k in header}
+        k = tuple(r[c] for c in key_cols)
+        if existing.get(k) != r:
+            existing[k] = r
+            changed += 1
+    if changed:
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=header)
+            w.writeheader()
+            w.writerows(sorted(existing.values(), key=lambda r: tuple(r[c] for c in key_cols)))
+    return changed
+
+
+def by_month(rows, time_col):
+    out = {}
+    for r in rows:
+        out.setdefault(r[time_col][:7], []).append(r)
+    return out
+
+
+# ---------- Statnett: flyt per forbindelse (øyeblikksbilde) ----------
+FLOW_HEADER = ["time_utc", "from", "to", "mw"]
+
+
+def fetch_flow():
+    d = get_json("https://driftsdata.statnett.no/restapi/PhysicalFlowMap/GetFlow")
+    rows = []
+    for x in d:
+        a, b = x["OutAreaElspotId"], x["InAreaElspotId"]
+        if not (a.startswith("NO") or b.startswith("NO")):
+            continue
+        t = datetime.fromtimestamp(x["MeasureDate"] / 1000, timezone.utc)
+        t = t.replace(second=0, microsecond=0).strftime("%Y-%m-%dT%H:%MZ")
+        rows.append({"time_utc": t, "from": a, "to": b, "mw": round(x["Value"], 1)})
+    n = sum(upsert(DATA / "flow" / f"{m}.csv", FLOW_HEADER, ["time_utc", "from", "to"], rs)
+            for m, rs in by_month(rows, "time_utc").items())
+    print(f"flyt: {len(rows)} forbindelser, {n} nye rader")
+    return rows
+
+
+# ---------- Statnett: produksjon/forbruk per land (øyeblikksbilde) ----------
+NORDIC_HEADER = ["time_utc", "country", "production", "hydro", "wind", "thermal", "nuclear",
+                 "not_specified", "consumption", "net_exchange"]
+NORDIC_KEYS = {"production": "ProductionData", "hydro": "HydroData", "wind": "WindData",
+               "thermal": "ThermalData", "nuclear": "NuclearData",
+               "not_specified": "NotSpecifiedData", "consumption": "ConsumptionData",
+               "net_exchange": "NetExchangeData"}
+
+
+def num(s):
+    s = re.sub(r"[^\d\-]", "", s or "")
+    return int(s) if s not in ("", "-") else 0
+
+
+def fetch_nordic():
+    d = get_json("https://driftsdata.statnett.no/restapi/ProductionConsumption/GetLatestDetailedOverview")
+    t = datetime.fromtimestamp(d["MeasuredAt"] / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    cols = [h["value"] for h in d["Headers"]]
+    rows = []
+    for c in COUNTRIES:
+        if c not in cols:
+            errors.append(f"nordic: land {c} mangler i Statnett-svaret")
+            continue
+        i = cols.index(c)
+        r = {"time_utc": t, "country": c}
+        for k, src in NORDIC_KEYS.items():
+            r[k] = num(d[src][i]["value"])
+        # Statnett: negativ net_exchange = eksport. Snu fortegnet så positiv = netto eksport.
+        r["net_exchange"] = -r["net_exchange"]
+        rows.append(r)
+    n = upsert(DATA / "nordic" / f"{t[:7]}.csv", NORDIC_HEADER, ["time_utc", "country"], rows)
+    print(f"produksjon/forbruk: {len(rows)} land, {n} nye rader")
+    return rows
+
+
+# ---------- hvakosterstrommen.no: priser ----------
+PRICE_HEADER = ["time_start", "area", "nok_per_kwh", "eur_per_kwh"]
+
+
+def fetch_prices(days):
+    rows = []
+    for d in days:
+        for a in AREAS:
+            url = f"https://www.hvakosterstrommen.no/api/v1/prices/{d:%Y}/{d:%m-%d}_{a}.json"
+            try:
+                for x in get_json(url):
+                    rows.append({"time_start": x["time_start"], "area": a,
+                                 "nok_per_kwh": x["NOK_per_kWh"], "eur_per_kwh": x["EUR_per_kWh"]})
+            except urllib.error.HTTPError as e:
+                if e.code == 404 and d > date.today():
+                    continue  # morgendagens priser publiseres ca. kl. 13
+                errors.append(f"pris {a} {d}: HTTP {e.code}")
+    n = sum(upsert(DATA / "prices" / f"{m}.csv", PRICE_HEADER, ["time_start", "area"], rs)
+            for m, rs in by_month(rows, "time_start").items())
+    print(f"priser: {len(rows)} rader hentet, {n} nye/endrede")
+    return rows
+
+
+# ---------- Elhub: forbruk per prisområde og kundegruppe ----------
+CONS_HEADER = ["time_start", "area", "group", "kwh", "metering_points"]
+
+
+def fetch_consumption(start, end):
+    rows = []
+    s = start
+    while s < end:  # Elhub begrenser periodelengden; hent en uke av gangen
+        e = min(s + timedelta(days=7), end)
+        url = ("https://api.elhub.no/energy-data/v0/price-areas?dataset=CONSUMPTION_PER_GROUP_MBA_HOUR"
+               f"&startDate={s:%Y-%m-%d}T00:00:00%2B01:00&endDate={e:%Y-%m-%d}T00:00:00%2B01:00")
+        for a in get_json(url)["data"]:
+            for x in a["attributes"]["consumptionPerGroupMbaHour"]:
+                rows.append({"time_start": x["startTime"], "area": x["priceArea"],
+                             "group": x["consumptionGroup"], "kwh": x["quantityKwh"],
+                             "metering_points": x["meteringPointCount"]})
+        s = e
+    n = sum(upsert(DATA / "consumption" / f"{m}.csv", CONS_HEADER, ["time_start", "area", "group"], rs)
+            for m, rs in by_month(rows, "time_start").items())
+    print(f"forbruk (Elhub): {len(rows)} rader hentet, {n} nye/endrede")
+
+
+# ---------- latest.json for dashboardet ----------
+def read_csvs(folder, months):
+    out = []
+    for m in months:
+        p = DATA / folder / f"{m}.csv"
+        if p.exists():
+            with p.open(newline="", encoding="utf-8") as f:
+                out.extend(csv.DictReader(f))
+    return out
+
+
+def build_latest(flow, nordic, days_back=7):
+    today = date.today()
+    start = today - timedelta(days=days_back)
+    months = sorted({(start + timedelta(days=i)).strftime("%Y-%m") for i in range(days_back + 2)})
+    since = start.isoformat()
+
+    # Flyt: snitt per time per forbindelse, siste 7 dager
+    hourly = {}
+    for r in read_csvs("flow", months):
+        if r["time_utc"] < since:
+            continue
+        k = (r["time_utc"][:13] + ":00Z", r["from"], r["to"])
+        hourly.setdefault(k, []).append(float(r["mw"]))
+    flow_hist = [{"t": t, "from": a, "to": b, "mw": round(sum(v) / len(v), 1)}
+                 for (t, a, b), v in sorted(hourly.items())]
+
+    prices = [{"t": r["time_start"], "area": r["area"], "nok": float(r["nok_per_kwh"])}
+              for r in read_csvs("prices", months) if r["time_start"] >= since]
+
+    # Forbruk per område per dag (MWh), summert over kundegrupper
+    daily = {}
+    for r in read_csvs("consumption", months):
+        if r["time_start"] < since:
+            continue
+        k = (r["time_start"][:10], r["area"])
+        daily[k] = daily.get(k, 0) + float(r["kwh"]) / 1000
+    cons = [{"day": d, "area": a, "mwh": round(v)} for (d, a), v in sorted(daily.items())]
+
+    nordic_hist = [{k: (r[k] if k in ("time_utc", "country") else int(r[k])) for k in NORDIC_HEADER}
+                   for r in read_csvs("nordic", months) if r["country"] == "NO" and r["time_utc"] >= since]
+
+    latest = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+              "flow_now": flow, "nordic_now": nordic, "flow_hourly": flow_hist,
+              "prices": prices, "consumption_daily": cons, "norway_balance": nordic_hist}
+    (DATA / "latest.json").write_text(json.dumps(latest, separators=(",", ":")), encoding="utf-8")
+    print(f"latest.json skrevet ({len(flow_hist)} flyttimer, {len(prices)} priser, {len(cons)} forbruksdager)")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--backfill", type=int, default=0, help="dager bakover for priser og forbruk")
+    args = ap.parse_args()
+
+    today = date.today()
+    flow, nordic = [], []
+    for name, fn in [("flyt", fetch_flow), ("produksjon/forbruk", fetch_nordic)]:
+        try:
+            res = fn()
+            if name == "flyt":
+                flow = res
+            else:
+                nordic = res
+        except Exception as e:
+            errors.append(f"{name}: {e!r}")
+
+    back = max(args.backfill, 1)
+    try:
+        fetch_prices([today + timedelta(days=i) for i in range(-back, 2)])
+    except Exception as e:
+        errors.append(f"priser: {e!r}")
+    try:
+        fetch_consumption(today - timedelta(days=max(args.backfill, 7)), today)
+    except Exception as e:
+        errors.append(f"forbruk: {e!r}")
+
+    build_latest(flow, nordic)
+
+    if errors:
+        print("\nFEIL:", *errors, sep="\n  ", file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

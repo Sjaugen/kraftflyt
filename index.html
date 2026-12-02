@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kraftflyt Norge</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac;
+  --node-neutral: #e4e4e0; --edge: #8a8a86;
+  --seq-lo: #cce3fd; --seq-hi: #1757ac;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+    --node-neutral: #383838; --edge: #8c8c8c;
+    --seq-lo: #1757ac; --seq-hi: #9dc8f7;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh; padding: 24px; }
+main { max-width: 1180px; margin: 0 auto; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 2px; }
+.sub { color: var(--text-secondary); margin: 0 0 12px; font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+.tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .label { color: var(--text-secondary); font-size: 12px; }
+.tile .value { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .unit { font-size: 13px; color: var(--text-secondary); font-weight: 400; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+.card { margin-bottom: 16px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-secondary); margin: 6px 0 4px; }
+.legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.legend i.sq { height: 10px; width: 10px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; z-index: 10; white-space: nowrap; }
+.tip b { font-weight: 600; } .tip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-secondary); font-weight: 500; } td.n, th.n { text-align: right; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; margin-top: 8px; }
+.err { color: #dc3c3d; }
+footer { color: var(--text-secondary); font-size: 12px; margin-top: 8px; }
+a { color: var(--s1); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+  <h1>Kraftflyt Norge</h1>
+  <p class="sub" id="updated">Laster …</p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Flyt mellom prisområder nå</h2>
+      <p class="sub">MW, pil viser retning. Fargen på de norske områdene viser spotprisen denne timen.</p>
+      <svg id="map" viewBox="0 0 560 700" role="img" aria-label="Kart over kraftflyt mellom prisområder"></svg>
+      <div class="legend" id="mapLegend"></div>
+      <details><summary>Vis som tabell</summary><table id="flowTable"></table></details>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Spotpris per prisområde</h2>
+        <p class="sub">NOK/kWh eks. mva, per time, siste 7 dager og i morgen</p>
+        <div class="legend" id="priceLegend"></div>
+        <svg id="prices" viewBox="0 0 640 280"></svg>
+      </div>
+      <div class="card">
+        <h2>Netto eksport til utlandet</h2>
+        <p class="sub">MW, timesnitt av målingene. Positiv = eksport, negativ = import. Historikk bygges opp fra innsamlingen startet.</p>
+        <div class="legend" id="exportLegend"></div>
+        <svg id="export" viewBox="0 0 640 240"></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Forbruk per prisområde</h2>
+    <p class="sub">GWh per døgn, alle kundegrupper (Elhub). Elhub publiserer med ca. 2 dagers etterslep.</p>
+    <div class="legend" id="consLegend"></div>
+    <svg id="cons" viewBox="0 0 1100 260"></svg>
+  </div>
+
+  <footer>Kilder: Statnett driftsdata (flyt, produksjon, forbruk), hvakosterstrommen.no (priser), Elhub (forbruk per område).
+    Data hentes automatisk ca. hvert 15. minutt.</footer>
+</main>
+<div class="tip" id="tip"></div>
+</div>
+
+<script>
+const AREAS = ["NO1", "NO2", "NO3", "NO4", "NO5"];
+const AREA_NAMES = { NO1: "Øst", NO2: "Sør", NO3: "Midt", NO4: "Nord", NO5: "Vest" };
+const SERIES = { NO1: "var(--s1)", NO2: "var(--s2)", NO3: "var(--s3)", NO4: "var(--s4)", NO5: "var(--s5)" };
+const NS = "http://www.w3.org/2000/svg";
+const tip = document.getElementById("tip");
+const fmt = (v, d = 0) => v.toLocaleString("nb-NO", { minimumFractionDigits: d, maximumFractionDigits: d });
+const osloTime = (d, opts) => d.toLocaleString("nb-NO", { timeZone: "Europe/Oslo", ...opts });
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const x = ev.clientX + 14, w = tip.offsetWidth;
+  tip.style.left = (x + w > innerWidth ? ev.clientX - w - 14 : x) + "px";
+  tip.style.top = (ev.clientY + 14) + "px";
+}
+const hideTip = () => tip.style.display = "none";
+function legend(id, items, square) {
+  document.getElementById(id).innerHTML = items.map(([name, color]) =>
+    `<span><i class="${square ? "sq" : ""}" style="background:${color}"></i>${name}</span>`).join("");
+}
+function niceTicks(min, max, n = 5) {
+  if (!(max > min)) { const pad = Math.abs(max) * 0.1 || 1; min -= pad; max += pad; }
+  const step0 = (max - min) / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const lo = Math.floor(min / step), hi = Math.ceil(max / step - 1e-9);
+  const ticks = []; for (let i = lo; i <= hi; i++) ticks.push(+(i * step).toFixed(10));
+  return ticks;
+}
+
+// ---------- Linjediagram med krysshår ----------
+function lineChart(svg, series, { unit, digits = 0, zeroLine = false, now }) {
+  svg.innerHTML = "";
+  const W = 640, H = +svg.getAttribute("viewBox").split(" ")[3], m = { l: 44, r: 44, t: 10, b: 26 };
+  const all = series.flatMap(s => s.points);
+  if (!all.length) { el("text", { x: W / 2, y: H / 2, "text-anchor": "middle" }, svg).textContent = "Ingen data ennå"; return; }
+  const t0 = Math.min(...all.map(p => p.t)), t1 = Math.max(...all.map(p => p.t));
+  let y0 = Math.min(...all.map(p => p.v)), y1 = Math.max(...all.map(p => p.v));
+  if (zeroLine) { y0 = Math.min(y0, 0); y1 = Math.max(y1, 0); }
+  const ticks = niceTicks(y0, y1); y0 = ticks[0]; y1 = ticks[ticks.length - 1];
+  const x = t => m.l + (t - t0) / Math.max(t1 - t0, 1) * (W - m.l - m.r);
+  const y = v => H - m.b - (v - y0) / (y1 - y0 || 1) * (H - m.t - m.b);
+  for (const v of ticks) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 && zeroLine ? "var(--edge)" : "var(--grid)" }, svg);
+    el("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = fmt(v, digits);
+  }
+  // Dagsmarkører (midnatt Oslo-tid)
+  for (let d = new Date(t0); d <= t1; d = new Date(d.getTime() + 3600e3)) {
+    if (osloTime(d, { hour: "2-digit" }) === "00") {
+      el("line", { x1: x(+d), x2: x(+d), y1: m.t, y2: H - m.b, stroke: "var(--grid)" }, svg);
+      el("text", { x: x(+d) + 3, y: H - 8 }, svg).textContent = osloTime(d, { weekday: "short", day: "numeric", month: "numeric" });
+    }
+  }
+  if (now && now >= t0 && now <= t1) {
+    el("line", { x1: x(now), x2: x(now), y1: m.t, y2: H - m.b, stroke: "var(--text-secondary)", "stroke-dasharray": "3 3" }, svg);
+    el("text", { x: x(now) + 3, y: m.t + 10 }, svg).textContent = "nå";
+  }
+  for (const s of series) {
+    const d = s.points.map((p, i) => (i && p.t - s.points[i - 1].t > 3 * 3600e3 ? "M" : i ? "L" : "M") + x(p.t).toFixed(1) + " " + y(p.v).toFixed(1)).join("");
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    if (s.points.length === 1) el("circle", { cx: x(s.points[0].t), cy: y(s.points[0].v), r: 4, fill: s.color, stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+  }
+  // Direkte etiketter ved siste punkt (maks 5 serier)
+  const ends = series.filter(s => s.points.length).map(s => ({ s, yy: y(s.points[s.points.length - 1].v) })).sort((a, b) => a.yy - b.yy);
+  for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 12) ends[i].yy = ends[i - 1].yy + 12;
+  for (const e of ends) el("text", { x: W - m.r + 6, y: e.yy + 4 }, svg).textContent = e.s.name;
+  // Krysshår + tooltip
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--text-secondary)", visibility: "hidden" }, svg);
+  const dots = series.map(s => el("circle", { r: 4, fill: s.color, stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" }, svg));
+  const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const t = t0 + (p.x - m.l) / (W - m.l - m.r) * (t1 - t0);
+    let rows = [], tt = null;
+    series.forEach((s, i) => {
+      if (!s.points.length) return;
+      const q = s.points.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
+      tt = q.t; dots[i].setAttribute("cx", x(q.t)); dots[i].setAttribute("cy", y(q.v)); dots[i].setAttribute("visibility", "visible");
+      rows.push([q.v, `<div><span class="sw" style="background:${s.color}"></span>${s.name}: <b>${fmt(q.v, digits)}</b> ${unit}</div>`]);
+    });
+    rows.sort((a, b) => b[0] - a[0]);
+    cross.setAttribute("x1", x(tt)); cross.setAttribute("x2", x(tt)); cross.setAttribute("visibility", "visible");
+    showTip(`<div style="margin-bottom:4px">${osloTime(new Date(tt), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div>` + rows.map(r => r[1]).join(""), ev);
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); });
+}
+
+// ---------- Stablede søyler ----------
+function stackedBars(svg, days, keys, value, colorOf) {
+  svg.innerHTML = "";
+  const W = 1100, H = 260, m = { l: 44, r: 10, t: 10, b: 26 };
+  if (!days.length) { el("text", { x: W / 2, y: H / 2, "text-anchor": "middle" }, svg).textContent = "Ingen data ennå"; return; }
+  const totals = days.map(d => keys.reduce((s, k) => s + (value(d, k) || 0), 0));
+  const ticks = niceTicks(0, Math.max(...totals)), y1 = ticks[ticks.length - 1];
+  const y = v => H - m.b - v / y1 * (H - m.t - m.b);
+  for (const v of ticks) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)" }, svg);
+    el("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = fmt(v);
+  }
+  const band = (W - m.l - m.r) / days.length, bw = Math.min(band * 0.7, 48);
+  days.forEach((d, i) => {
+    const cx = m.l + band * (i + 0.5); let acc = 0;
+    const g = el("g", {}, svg);
+    keys.forEach((k, j) => {
+      const v = value(d, k) || 0; if (!v) return;
+      const top = j === keys.length - 1;
+      const yTop = y(acc + v), yBot = y(acc);
+      const h = Math.max(yBot - yTop - 2, 1); // 2px mellomrom mellom segmenter
+      el("rect", { x: cx - bw / 2, y: yTop, width: bw, height: h, fill: colorOf(k), rx: top ? 4 : 0 }, g);
+      acc += v;
+    });
+    el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, svg).textContent = new Date(d + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "numeric" });
+    const hit = el("rect", { x: cx - band / 2, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", ev => showTip(
+      `<div style="margin-bottom:4px">${new Date(d + "T12:00:00").toLocaleDateString("nb-NO", { weekday: "long", day: "numeric", month: "long" })}</div>` +
+      keys.slice().reverse().map(k => `<div><span class="sw" style="background:${colorOf(k)}"></span>${k} ${AREA_NAMES[k]}: <b>${fmt(value(d, k) || 0, 1)}</b> GWh</div>`).join("") +
+      `<div style="margin-top:4px">Sum: <b>${fmt(totals[i], 1)}</b> GWh</div>`, ev));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// ---------- Flytkart ----------
+const POS = {
+  NO4: [300, 110], SE1: [420, 70], FI: [520, 140], SE2: [420, 260], NO3: [250, 290],
+  NO5: [90, 420], NO1: [260, 430], SE3: [420, 450], NO2: [150, 560],
+  EN: [30, 640], NL: [130, 680], DE: [280, 680], DK1: [380, 600],
+};
+function mixColor(t) { // sekvensiell blå: lav pris = lys, høy pris = mørk
+  const lo = getComputedStyle(document.querySelector(".viz-root")).getPropertyValue("--seq-lo").trim();
+  const hi = getComputedStyle(document.querySelector(".viz-root")).getPropertyValue("--seq-hi").trim();
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const [a, b] = [p(lo), p(hi)];
+  return "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",") + ")";
+}
+function drawMap(flows, priceNow) {
+  const svg = document.getElementById("map"); svg.innerHTML = "";
+  const defs = el("defs", {}, svg);
+  const mk = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: 5, refY: 5, markerWidth: 4, markerHeight: 4, orient: "auto" }, defs);
+  el("path", { d: "M0 0 L10 5 L0 10 z", fill: "var(--edge)" }, mk);
+  const prices = Object.values(priceNow), pmin = Math.min(...prices), pmax = Math.max(...prices);
+  const R = 34;
+  for (const f of flows) {
+    const a = POS[f.from], b = POS[f.to]; if (!a || !b) continue;
+    const [src, dst] = f.mw >= 0 ? [a, b] : [b, a];
+    const dx = dst[0] - src[0], dy = dst[1] - src[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    const mw = Math.abs(f.mw), w = mw < 1 ? 1 : 1.5 + Math.min(mw / 300, 6);
+    const g = el("g", {}, svg);
+    el("line", { x1: src[0] + ux * R, y1: src[1] + uy * R, x2: dst[0] - ux * (R + 6), y2: dst[1] - uy * (R + 6),
+      stroke: "var(--edge)", "stroke-width": w, "stroke-dasharray": mw < 1 ? "4 4" : null, "marker-end": mw < 1 ? null : "url(#arr)" }, g);
+    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    const lbl = el("text", { x: mx - uy * 12, y: my + ux * 12 + 4, "text-anchor": "middle", style: "fill:var(--text-primary);font-weight:600" }, g);
+    lbl.textContent = fmt(mw);
+    const hit = el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "transparent", "stroke-width": 18 }, g);
+    const desc = mw < 1 ? "Ingen flyt" : `${f.mw >= 0 ? f.from : f.to} → ${f.mw >= 0 ? f.to : f.from}: <b>${fmt(mw)}</b> MW`;
+    hit.addEventListener("mousemove", ev => showTip(`<div>${f.from}–${f.to}</div><div>${desc}</div>`, ev));
+    hit.addEventListener("mouseleave", hideTip);
+  }
+  for (const [id, [cx, cy]] of Object.entries(POS)) {
+    const isNO = id.startsWith("NO"), p = priceNow[id];
+    const fill = isNO && p != null ? mixColor(pmax > pmin ? (p - pmin) / (pmax - pmin) : 0.5) : "var(--node-neutral)";
+    const g = el("g", {}, svg);
+    el("circle", { cx, cy, r: isNO ? R : 24, fill, stroke: "var(--surface-1)", "stroke-width": 2 }, g);
+    const dark = isNO && p != null && (pmax > pmin ? (p - pmin) / (pmax - pmin) : 0.5) > 0.5;
+    const ink = document.documentElement.dataset.theme === "dark" || matchMedia("(prefers-color-scheme: dark)").matches ? !dark : dark;
+    const col = isNO && p != null ? (ink ? "#ffffff" : "#191919") : "var(--text-primary)";
+    el("text", { x: cx, y: cy + (isNO ? -2 : 4), "text-anchor": "middle", style: `fill:${col};font-weight:600;font-size:13px` }, g).textContent = id;
+    if (isNO && p != null) el("text", { x: cx, y: cy + 14, "text-anchor": "middle", style: `fill:${col};font-size:11px` }, g).textContent = fmt(p, 2) + " kr";
+    if (isNO) {
+      g.addEventListener("mousemove", ev => showTip(`<b>${id} ${AREA_NAMES[id]}</b><div>Spotpris nå: <b>${p != null ? fmt(p, 2) : "–"}</b> NOK/kWh</div>`, ev));
+      g.addEventListener("mouseleave", hideTip);
+    }
+  }
+  document.getElementById("mapLegend").innerHTML =
+    `<span><i class="sq" style="background:${mixColor(0)}"></i>lavest pris (${fmt(pmin, 2)} kr)</span>` +
+    `<span><i class="sq" style="background:${mixColor(1)}"></i>høyest pris (${fmt(pmax, 2)} kr)</span>` +
+    `<span><i class="sq" style="background:var(--node-neutral)"></i>naboland (pris ikke hentet)</span>`;
+  document.getElementById("flowTable").innerHTML = "<tr><th>Forbindelse</th><th>Retning</th><th class=n>MW</th></tr>" +
+    flows.map(f => `<tr><td>${f.from}–${f.to}</td><td>${Math.abs(f.mw) < 1 ? "–" : f.mw >= 0 ? f.from + " → " + f.to : f.to + " → " + f.from}</td><td class=n>${fmt(Math.abs(f.mw))}</td></tr>`).join("");
+}
+
+// ---------- Oppstart ----------
+const isForeign = f => !(f.from.startsWith("NO") && f.to.startsWith("NO"));
+const exportOf = f => f.from.startsWith("NO") ? f.mw : -f.mw; // positiv = ut av Norge
+
+fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
+  const gen = new Date(D.generated_utc.replace("Z", ":00Z"));
+  document.getElementById("updated").textContent = "Sist oppdatert " + osloTime(gen, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+
+  // Pris denne timen per område
+  const now = Date.now(), priceNow = {};
+  for (const p of D.prices) { const t = Date.parse(p.t); if (t <= now && now < t + 3600e3) priceNow[p.area] = p.nok; }
+
+  // Tiles
+  const no = D.nordic_now.find(r => r.country === "NO");
+  const exp = D.flow_now.filter(isForeign).reduce((s, f) => s + exportOf(f), 0);
+  const tiles = [];
+  if (no) tiles.push(["Produksjon", fmt(no.production), "MW"], ["Forbruk", fmt(no.consumption), "MW"],
+    [no.net_exchange >= 0 ? "Netto eksport" : "Netto import", fmt(Math.abs(no.net_exchange)), "MW"],
+    ["Vannkraft", fmt(no.hydro), "MW"], ["Vindkraft", fmt(no.wind), "MW"]);
+  else tiles.push(["Eksport over kabler", fmt(exp), "MW"]);
+  const ps = Object.values(priceNow);
+  if (ps.length) tiles.push(["Spotpris nå", fmt(Math.min(...ps), 2) + "–" + fmt(Math.max(...ps), 2), "kr"]);
+  document.getElementById("tiles").innerHTML = tiles.map(([l, v, u]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v} <span class="unit">${u}</span></div></div>`).join("");
+
+  drawMap(D.flow_now, priceNow);
+
+  // Priser
+  legend("priceLegend", AREAS.map(a => [`${a} ${AREA_NAMES[a]}`, SERIES[a]]));
+  lineChart(document.getElementById("prices"), AREAS.map(a => ({
+    name: a, color: SERIES[a],
+    points: D.prices.filter(p => p.area === a).map(p => ({ t: Date.parse(p.t), v: p.nok })).sort((x, y) => x.t - y.t),
+  })), { unit: "kr/kWh", digits: 2, now });
+
+  // Netto eksport per time (sum over utenlandsforbindelser), fordelt på norsk område
+  const byHourArea = {};
+  for (const f of D.flow_hourly.filter(isForeign)) {
+    const area = f.from.startsWith("NO") ? f.from : f.to, t = Date.parse(f.t);
+    (byHourArea[area] ||= {})[t] = ((byHourArea[area] || {})[t] || 0) + exportOf(f);
+  }
+  const expAreas = AREAS.filter(a => byHourArea[a]);
+  legend("exportLegend", expAreas.map(a => [`fra ${a} ${AREA_NAMES[a]}`, SERIES[a]]));
+  lineChart(document.getElementById("export"), expAreas.map(a => ({
+    name: a, color: SERIES[a],
+    points: Object.entries(byHourArea[a]).map(([t, v]) => ({ t: +t, v })).sort((x, y) => x.t - y.t),
+  })), { unit: "MW", zeroLine: true });
+
+  // Forbruk per dag
+  const cons = {}; for (const c of D.consumption_daily) (cons[c.day] ||= {})[c.area] = c.mwh / 1000;
+  legend("consLegend", AREAS.map(a => [`${a} ${AREA_NAMES[a]}`, SERIES[a]]), true);
+  stackedBars(document.getElementById("cons"), Object.keys(cons).sort(), AREAS, (d, k) => cons[d][k], k => SERIES[k]);
+}).catch(e => {
+  document.getElementById("updated").innerHTML = `<span class="err">Klarte ikke å laste data: ${e}</span>`;
+});
+</script>
+</body>
+</html>
