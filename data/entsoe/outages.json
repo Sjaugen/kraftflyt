@@ -1177,6 +1177,48 @@
  },
  {
   "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "pF8J995mmDEVookLgN5Nmw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-08T06:00Z",
+  "end": "2026-12-08T16:00Z",
+  "asset": "Brunsbüttel - Hamburg/Nord - Brunsbüttel 951",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "cRNJfxrtC1zDgX4sukWx5w",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-08T06:00Z",
+  "end": "2026-12-08T16:00Z",
+  "asset": "50H-TTG/380/BRUNSBUETTEL 50H-BRUNSBUETTEL TTG-HAMBURG N 50H/952",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
   "direction": "DE->NO2",
   "mrid": "C-LFIlpyCsnx5VHEgtW1iw",
   "rev": 369,
@@ -1227,6 +1269,48 @@
   "start": "2026-12-08T06:00Z",
   "end": "2026-12-08T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "auV_MCbuGXlS9Eh3bzhOgw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-08T06:00Z",
+  "end": "2026-12-08T16:00Z",
+  "asset": "Brunsbüttel - Hamburg/Nord - Brunsbüttel 951",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "QMjXkXLtEShfYDASn9Ql_g",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-08T06:00Z",
+  "end": "2026-12-08T16:00Z",
+  "asset": "50H-TTG/380/BRUNSBUETTEL 50H-BRUNSBUETTEL TTG-HAMBURG N 50H/952",
   "reason": null,
   "available_mw": 1444.0,
   "available_now": null,
@@ -1303,6 +1387,48 @@
  },
  {
   "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "irAB_PqoJEtqJg2NKygvIA",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T06:00Z",
+  "end": "2026-12-09T16:00Z",
+  "asset": "Brunsbüttel - Hamburg/Nord - Brunsbüttel 951",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "Mo5FhxV9nb4SsqJf7a-Eng",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T06:00Z",
+  "end": "2026-12-09T16:00Z",
+  "asset": "50H-TTG/380/BRUNSBUETTEL 50H-BRUNSBUETTEL TTG-HAMBURG N 50H/952",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
   "direction": "DE->NO2",
   "mrid": "6KYLVMu4AkZ6y45g5mfbcg",
   "rev": 369,
@@ -1353,6 +1479,48 @@
   "start": "2026-12-09T06:00Z",
   "end": "2026-12-09T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "SzgsrUBaeqZVwLi91tIGiQ",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T06:00Z",
+  "end": "2026-12-09T16:00Z",
+  "asset": "Brunsbüttel - Hamburg/Nord - Brunsbüttel 951",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "6zTwxplwJqeBDshud9AJRg",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T06:00Z",
+  "end": "2026-12-09T16:00Z",
+  "asset": "50H-TTG/380/BRUNSBUETTEL 50H-BRUNSBUETTEL TTG-HAMBURG N 50H/952",
   "reason": null,
   "available_mw": 1444.0,
   "available_now": null,
