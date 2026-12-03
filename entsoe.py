@@ -112,6 +112,78 @@ def hourly(points):
     return {h: sum(v) / len(v) for h, v in acc.items() if len(v) == full}
 
 
+def _raw(params, start, end):
+    """Rå svar (bytes) fra ENTSO-E; utkoblingsmeldinger kommer som zip med én XML per melding."""
+    p = {"securityToken": os.environ["ENTSOE_TOKEN"], **params,
+         "periodStart": start.strftime("%Y%m%d%H%M"), "periodEnd": end.strftime("%Y%m%d%H%M")}
+    try:
+        with urllib.request.urlopen(API + "?" + urllib.parse.urlencode(p), timeout=90) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        return e.read()
+
+
+def _text(el, name):
+    c = _find(el, name)
+    return c.text.strip() if c is not None and c.text else None
+
+
+def outages(data_dir, log, errors):
+    """Aktive og planlagte utkoblinger/reduksjoner på utenlandsforbindelsene (A78), nå til +30 dager.
+    Skriver data/entsoe/outages.json (øyeblikksbilde, ikke historikk)."""
+    import io
+    import json
+    import zipfile
+    now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    links = [(a, b) for a, b in LINKS if not b.startswith("NO")]
+    found = {}
+
+    def one(pair):
+        a, b = pair
+        docs = []
+        for src, dst in ((a, b), (b, a)):
+            body = _raw({"documentType": "A78", "out_Domain": EIC[src], "in_Domain": EIC[dst]},
+                        now - timedelta(days=1), now + timedelta(days=30))
+            if body[:2] == b"PK":
+                with zipfile.ZipFile(io.BytesIO(body)) as z:
+                    docs += [(pair, src, dst, z.read(n)) for n in z.namelist()]
+            else:
+                docs.append((pair, src, dst, body))
+        return docs
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        all_docs = [d for ds in ex.map(one, links) for d in ds]
+    for (a, b), src, dst, body in all_docs:
+        root = ET.fromstring(body)
+        if _local(root.tag) == "Acknowledgement_MarketDocument":
+            text = _text(root, "text") or ""
+            if "No matching data" not in text:
+                errors.append(f"entsoe utkoblinger {src}->{dst}: {text[:150]}")
+            continue
+        mrid, rev = _text(root, "mRID"), int(_text(root, "revisionNumber") or 0)
+        status = _text(_find(root, "docStatus"), "value") if _find(root, "docStatus") is not None else None
+        ts = _find(root, "TimeSeries")
+        if ts is None:
+            continue
+        s_d, s_t = _text(ts, "start_DateAndOrTime.date"), _text(ts, "start_DateAndOrTime.time") or "00:00:00Z"
+        e_d, e_t = _text(ts, "end_DateAndOrTime.date"), _text(ts, "end_DateAndOrTime.time") or "00:00:00Z"
+        qty = [float(p.text) for p in root.iter() if _local(p.tag) == "quantity" and p.text]
+        item = {"link": f"{a}-{b}", "direction": f"{src}->{dst}", "mrid": mrid, "rev": rev,
+                "cancelled": status == "A09", "type": {"A53": "planlagt", "A54": "feil/uforutsett"}.get(_text(ts, "businessType"), _text(ts, "businessType")),
+                "start": f"{s_d}T{s_t[:5]}Z" if s_d else None, "end": f"{e_d}T{e_t[:5]}Z" if e_d else None,
+                "asset": _text(root, "name"), "reason": _text(_find(root, "Reason"), "text") if _find(root, "Reason") is not None else None,
+                "available_mw": min(qty) if qty else None}
+        key = (mrid, item["direction"])
+        if key not in found or found[key]["rev"] < rev:
+            found[key] = item
+    items = sorted((i for i in found.values() if not i["cancelled"] and (i["end"] or "9") > now.strftime("%Y-%m-%dT%H:%MZ")),
+                   key=lambda i: (i["start"] or "", i["link"]))
+    (data_dir / "entsoe").mkdir(parents=True, exist_ok=True)
+    (data_dir / "entsoe" / "outages.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"entsoe utkoblinger: {len(all_docs)} dokumenter, {len(items)} aktive/kommende: " +
+        "; ".join(f"{i['asset'] or i['link']} {i['direction']} {i['start']}–{i['end']} {i['available_mw']} MW" for i in items[:6]))
+
+
 def fetch_all(start, end, upsert, data_dir, log, errors):
     """Henter priser, forbruk, produksjon per type og fysisk flyt for [start, end)."""
     def save(kind, header, keys, rows):

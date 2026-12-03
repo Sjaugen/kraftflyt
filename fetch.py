@@ -387,7 +387,9 @@ def entsoe_summary(nok_per_eur):
     r2 = lambda d: {z: {k: round(v, 2) for k, v in cs.items() if round(v, 2)} for z, cs in d.items()}
     return {"price_now_nok": price_now, "load_now": load_now, "mix_latest": mix_latest,
             "flows_hourly": [{"t": r["time_utc"], "from": r["from"], "to": r["to"], "mw": float(r["mw"])} for r in flows],
-            "trade_mix": {"hours": len(hours), "since": since, "import": r2(imp), "export": r2(exp)}}
+            "trade_mix": {"hours": len(hours), "since": since, "import": r2(imp), "export": r2(exp)},
+            "outages": json.loads((DATA / "entsoe" / "outages.json").read_text(encoding="utf-8"))
+            if (DATA / "entsoe" / "outages.json").exists() else None}
 
 
 # ---------- latest.json for dashboardet ----------
@@ -485,6 +487,10 @@ def main():
             end = min(start + timedelta(days=7), now)
             entsoe.fetch_all(start, end, upsert, DATA, print, errors)
             start = end
+        try:
+            entsoe.outages(DATA, print, errors)
+        except Exception as e:
+            errors.append(f"entsoe utkoblinger: {e!r}")
 
     build_latest(flow, nordic, situation)
 
