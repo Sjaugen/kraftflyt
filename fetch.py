@@ -287,14 +287,41 @@ def consumption_last_day():
     return None
 
 
+# ---------- Energinet: produksjon i DK1 (5-min, åpent API) ----------
+GEN_HEADER = ["time_utc", "zone", "type", "mw"]
+
+
+def fetch_energinet_dk1(days):
+    start = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:00")
+    url = ("https://api.energidataservice.dk/dataset/ElectricityProdex5MinRealtime?limit=0&timezone=UTC"
+           f"&start={start}&filter=%7B%22PriceArea%22:%5B%22DK1%22%5D%7D")
+    acc = {}  # (time, type) -> [verdier]
+    for x in get_json(url)["records"]:
+        h = x["Minutes5UTC"][:13] + ":00Z"
+        vals = {"wind": (x["OffshoreWindPower"] or 0) + (x["OnshoreWindPower"] or 0),
+                "solar": x["SolarPower"] or 0,
+                "other": (x["ProductionLt100MW"] or 0) + (x["ProductionGe100MW"] or 0)}  # termisk m.m.
+        for t, v in vals.items():
+            acc.setdefault((h, t), []).append(v)
+    # bare hele timer (12 femminuttersverdier)
+    rows = [{"time_utc": h, "zone": "DK1", "type": t, "mw": round(sum(v) / len(v))}
+            for (h, t), v in acc.items() if len(v) == 12]
+    by_day = {}
+    for r in rows:
+        by_day.setdefault(r["time_utc"][:10], []).append(r)
+    n = sum(upsert(DATA / "energinet" / "generation" / f"{d}.csv", GEN_HEADER, ["time_utc", "zone", "type"], rs)
+            for d, rs in by_day.items())
+    print(f"energinet DK1: {len(rows)} rader, {n} nye/endrede")
+
+
 # ---------- ENTSO-E-sammendrag for dashboardet ----------
 CAT_FOLD = {"oil": "other"}  # dashboardet viser: hydro, gas, wind, solar, nuclear, bio, other, coal
 
 
-def read_entsoe(kind, days):
+def read_entsoe(kind, days, base="entsoe"):
     out = []
     for i in range(days + 1):
-        p = DATA / "entsoe" / kind / f"{(date.today() - timedelta(days=i)).isoformat()}.csv"
+        p = DATA / base / kind / f"{(date.today() - timedelta(days=i)).isoformat()}.csv"
         if p.exists():
             with p.open(newline="", encoding="utf-8") as f:
                 out.extend(csv.DictReader(f))
@@ -316,6 +343,10 @@ def entsoe_summary(nok_per_eur):
     prices = read_entsoe("prices", 1)
     flows = [r for r in read_entsoe("flows", 8) if r["time_utc"] >= since]
     gen = [r for r in read_entsoe("generation", 8) if r["time_utc"] >= since]
+    # DK1 mangler produksjon per type hos ENTSO-E; Energinet fyller inn (termisk uten brenselsfordeling = "other")
+    have = {(r["time_utc"], r["zone"]) for r in gen}
+    gen += [r for r in read_entsoe("generation", 8, base="energinet")
+            if r["time_utc"] >= since and (r["time_utc"], r["zone"]) not in have]
     load = read_entsoe("load", 2)
     if not (prices or flows or gen or load):
         return None
@@ -335,29 +366,28 @@ def entsoe_summary(nok_per_eur):
     for (t, z), d in sorted(mix.items()):
         mix_latest[z] = {"t": t, "mw": d}
 
-    # Kraftmiks i import/eksport, enkel metode: kraften har avsenderområdets produksjonsmiks samme time
-    imp, exp, imp_zone, exp_zone, hours = {}, {}, {}, {}, set()
+    # Kraftmiks i import/eksport, enkel metode: kraften har avsenderområdets produksjonsmiks samme time.
+    # Fordelt per utenlandsk område, så dashboardet kan filtrere på land.
+    imp, exp, hours = {}, {}, set()
     for r in flows:
         a, b, v = r["from"], r["to"], float(r["mw"])
         if b.startswith("NO"):
             continue  # interne norske forbindelser
         hours.add(r["time_utc"])
-        src, dst, mwh = (a, b, v) if v > 0 else (b, a, -v)
+        src, mwh = (a, v) if v > 0 else (b, -v)
         m = mix.get((r["time_utc"], src))
         tot = sum(m.values()) if m else 0
-        bucket, by_zone, other = (exp, exp_zone, b) if v > 0 else (imp, imp_zone, b)
-        by_zone[other] = by_zone.get(other, 0) + mwh / 1000
+        bucket = (exp if v > 0 else imp).setdefault(b, {})
         if tot <= 0:
             bucket["unknown"] = bucket.get("unknown", 0) + mwh / 1000
             continue
         for c, x in m.items():
             bucket[c] = bucket.get(c, 0) + mwh * x / tot / 1000
 
-    r2 = lambda d: {k: round(v, 1) for k, v in sorted(d.items(), key=lambda kv: -kv[1])}
+    r2 = lambda d: {z: {k: round(v, 2) for k, v in cs.items() if round(v, 2)} for z, cs in d.items()}
     return {"price_now_nok": price_now, "load_now": load_now, "mix_latest": mix_latest,
             "flows_hourly": [{"t": r["time_utc"], "from": r["from"], "to": r["to"], "mw": float(r["mw"])} for r in flows],
-            "trade_mix": {"hours": len(hours), "since": since, "import_gwh": r2(imp), "export_gwh": r2(exp),
-                          "import_by_zone": r2(imp_zone), "export_by_zone": r2(exp_zone)}}
+            "trade_mix": {"hours": len(hours), "since": since, "import": r2(imp), "export": r2(exp)}}
 
 
 # ---------- latest.json for dashboardet ----------
@@ -390,26 +420,17 @@ def build_latest(flow, nordic, situation, days_back=7):
     prices = [{"t": r["time_start"], "area": r["area"], "nok": float(r["nok_per_kwh"])}
               for r in read_csvs("prices", months) if r["time_start"] >= since]
 
-    # Forbruk per område per dag (MWh), summert over kundegrupper
-    daily = {}
-    for r in read_csvs("consumption", months):
-        if r["time_start"] < since:
-            continue
-        k = (r["time_start"][:10], r["area"])
-        daily[k] = daily.get(k, 0) + float(r["kwh"]) / 1000
-    cons = [{"day": d, "area": a, "mwh": round(v)} for (d, a), v in sorted(daily.items())]
-
     nordic_hist = [{k: (r[k] if k in ("time_utc", "country") else int(r[k])) for k in NORDIC_HEADER}
                    for r in read_csvs("nordic", months) if r["country"] == "NO" and r["time_utc"] >= since]
 
     latest = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
               "flow_now": flow, "nordic_now": nordic, "flow_hourly": flow_hist,
-              "prices": prices, "consumption_daily": cons, "norway_balance": nordic_hist,
+              "prices": prices, "norway_balance": nordic_hist,
               "reservoir": reservoir_summary(), "situation": situation,
               "consumption_last_day": consumption_last_day(),
               "entsoe": entsoe_summary(nok_per_eur_now(months))}
     (DATA / "latest.json").write_text(json.dumps(latest, separators=(",", ":")), encoding="utf-8")
-    print(f"latest.json skrevet ({len(flow_hist)} flyttimer, {len(prices)} priser, {len(cons)} forbruksdager)")
+    print(f"latest.json skrevet ({len(flow_hist)} flyttimer, {len(prices)} priser)")
 
 
 def main():
@@ -448,12 +469,17 @@ def main():
     except Exception as e:
         errors.append(f"kraftsituasjon: {e!r}")
 
-    # ENTSO-E: én gang i timen (data publiseres med ca. 1 t forsinkelse), ved manuell kjøring og ved backfill
+    try:
+        fetch_energinet_dk1(max(args.backfill, 2))
+    except Exception as e:
+        errors.append(f"energinet DK1: {e!r}")
+
+    # ENTSO-E: én gang i timen (kjøringen i første kvarter; data publiseres med ca. 1 t forsinkelse) og ved backfill.
+    # Ekstern starter (cron-job.org) bruker workflow_dispatch hvert kvarter, så "manuell" kan ikke brukes som kriterium.
     now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
-    manual = os.environ.get("GITHUB_EVENT_NAME", "workflow_dispatch") == "workflow_dispatch"
     if not os.environ.get("ENTSOE_TOKEN"):
         print("ENTSO-E: ENTSOE_TOKEN mangler, hopper over")
-    elif manual or args.backfill or datetime.now(timezone.utc).minute < 15:
+    elif args.backfill or datetime.now(timezone.utc).minute < 15:
         start = now - timedelta(days=max(args.backfill, 2))
         while start < now:  # i bolker på 7 dager for å holde svarene små
             end = min(start + timedelta(days=7), now)

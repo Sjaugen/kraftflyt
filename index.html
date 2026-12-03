@@ -99,6 +99,7 @@ a { color: var(--s1); }
   <div class="card" id="tradeCard" style="display:none">
     <h2>Hva slags kraft importeres og eksporteres?</h2>
     <p class="sub" id="tradeSub"></p>
+    <div class="seg" id="tradePick" style="margin-bottom:10px"></div>
     <p id="tradeNote" style="margin:0 0 8px"></p>
     <div class="legend" id="tradeLegend"></div>
     <svg id="trade" viewBox="0 0 1100 120"></svg>
@@ -116,12 +117,6 @@ a { color: var(--s1); }
     <svg id="res" viewBox="0 0 1100 280"></svg>
   </div>
 
-  <div class="card">
-    <h2>Forbruk per prisområde</h2>
-    <p class="sub">GWh per døgn, alle kundegrupper (Elhub). Elhub publiserer med ca. 2 dagers etterslep.</p>
-    <div class="legend" id="consLegend"></div>
-    <svg id="cons" viewBox="0 0 1100 260"></svg>
-  </div>
 
   <footer>Kilder: Statnett driftsdata (flyt, produksjon, forbruk), hvakosterstrommen.no (priser), Elhub (forbruk per område), NVE (magasinstatistikk),
     ENTSO-E Transparency Platform (nabolandspriser, forbruk per område, produksjon per type, flyt med historikk).
@@ -223,58 +218,43 @@ function lineChart(svg, series, { unit, digits = 0, zeroLine = false, now }) {
   hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); });
 }
 
-// ---------- Stablede søyler ----------
-function stackedBars(svg, days, keys, value, colorOf) {
-  svg.innerHTML = "";
-  const W = 1100, H = 260, m = { l: 44, r: 10, t: 10, b: 26 };
-  if (!days.length) { el("text", { x: W / 2, y: H / 2, "text-anchor": "middle" }, svg).textContent = "Ingen data ennå"; return; }
-  const totals = days.map(d => keys.reduce((s, k) => s + (value(d, k) || 0), 0));
-  const ticks = niceTicks(0, Math.max(...totals)), y1 = ticks[ticks.length - 1];
-  const y = v => H - m.b - v / y1 * (H - m.t - m.b);
-  for (const v of ticks) {
-    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)" }, svg);
-    el("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = fmt(v);
-  }
-  const band = (W - m.l - m.r) / days.length, bw = Math.min(band * 0.7, 48);
-  days.forEach((d, i) => {
-    const cx = m.l + band * (i + 0.5); let acc = 0;
-    const g = el("g", {}, svg);
-    keys.forEach((k, j) => {
-      const v = value(d, k) || 0; if (!v) return;
-      const top = j === keys.length - 1;
-      const yTop = y(acc + v), yBot = y(acc);
-      const h = Math.max(yBot - yTop - 2, 1); // 2px mellomrom mellom segmenter
-      el("rect", { x: cx - bw / 2, y: yTop, width: bw, height: h, fill: colorOf(k), rx: top ? 4 : 0 }, g);
-      acc += v;
-    });
-    el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, svg).textContent = new Date(d + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "numeric" });
-    const hit = el("rect", { x: cx - band / 2, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" }, svg);
-    hit.addEventListener("mousemove", ev => showTip(
-      `<div style="margin-bottom:4px">${new Date(d + "T12:00:00").toLocaleDateString("nb-NO", { weekday: "long", day: "numeric", month: "long" })}</div>` +
-      keys.slice().reverse().map(k => `<div><span class="sw" style="background:${colorOf(k)}"></span>${k} ${AREA_NAMES[k]}: <b>${fmt(value(d, k) || 0, 1)}</b> GWh</div>`).join("") +
-      `<div style="margin-top:4px">Sum: <b>${fmt(totals[i], 1)}</b> GWh</div>`, ev));
-    hit.addEventListener("mouseleave", hideTip);
-  });
-}
-
 // ---------- Kraftmiks i import/eksport ----------
-function drawTradeMix(T) {
+const COUNTRIES = [["Sverige", ["SE1", "SE2", "SE3"]], ["Finland", ["FI"]], ["Danmark", ["DK1"]], ["Tyskland", ["DE"]], ["Nederland", ["NL"]]];
+function setupTradeMix(T) {
   document.getElementById("tradeCard").style.display = "";
+  const pick = document.getElementById("tradePick");
+  pick.innerHTML = COUNTRIES.map(([n]) => `<button type="button" data-c="${n}" aria-pressed="true">${n}</button>`).join("");
+  pick.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+    drawTradeMix(T);
+  });
+  drawTradeMix(T);
+}
+function drawTradeMix(T) {
+  // Valgte land -> summer kraftmiks over deres prisområder
+  const chosen = [...document.querySelectorAll("#tradePick button[aria-pressed=true]")].map(b => b.dataset.c);
+  const zones = COUNTRIES.filter(([n]) => chosen.includes(n)).flatMap(([, z]) => z);
+  const sumZones = side => { const out = {}; for (const z of zones) for (const [c, v] of Object.entries(side[z] || {})) out[c] = (out[c] || 0) + v; return out; };
+  const byCountry = side => COUNTRIES.filter(([n]) => chosen.includes(n))
+    .map(([n, zs]) => [n, zs.reduce((s, z) => s + Object.values(side[z] || {}).reduce((a, v) => a + v, 0), 0)]);
+  const imp = sumZones(T.import), exp = sumZones(T.export);
   const order = [...Object.keys(CATS), "unknown"];
-  const rows = [["Import", T.import_gwh], ["Eksport", T.export_gwh]];
+  const rows = [["Import", imp], ["Eksport", exp]];
   const totals = rows.map(([, d]) => Object.values(d).reduce((s, v) => s + v, 0)), maxT = Math.max(1, ...totals);
   const since = new Date(T.since.replace("Z", ":00Z"));
   document.getElementById("tradeSub").textContent =
-    `Siste 7 dager fra ${osloTime(since, { day: "numeric", month: "short" })} (${T.hours} timer med data). Anslag: kraften regnes å ha samme produksjonsmiks som avsenderområdet samme time (ENTSO-E). ` +
+    `Siste 7 dager fra ${osloTime(since, { day: "numeric", month: "short" })} (${T.hours} timer med data). Anslag: kraften regnes å ha samme produksjonsmiks som avsenderområdet samme time (ENTSO-E; DK1 fra Energinet, der termisk kraft ikke er fordelt på brensel og vises som «Annet»). ` +
     "Englandskabelen er ikke med (mangler hos ENTSO-E). Fysisk flyt, ikke opprinnelsesgarantier.";
   const pct = (d, keys) => { const t = Object.values(d).reduce((s, v) => s + v, 0); return t ? keys.reduce((s, k) => s + (d[k] || 0), 0) / t * 100 : 0; };
   const top = d => Object.entries(d).filter(([k]) => k !== "unknown").sort((a, b) => b[1] - a[1]).slice(0, 3)
     .map(([k, v]) => `${fmt(v / Object.values(d).reduce((s, x) => s + x, 0) * 100)} % ${catName(k).toLowerCase()}`).join(", ");
-  const unk = pct(T.import_gwh, ["unknown"]);
-  document.getElementById("tradeNote").innerHTML =
-    `Norge importerte <b>${fmt(totals[0], 1)} GWh</b> (${top(T.import_gwh)}; fossilt ${fmt(pct(T.import_gwh, ["gas", "coal"]))} %)` +
-    ` og eksporterte <b>${fmt(totals[1], 1)} GWh</b> (${top(T.export_gwh)}).` +
-    (unk >= 1 ? ` <span style="color:var(--text-secondary)">${fmt(unk)} % av importen har ukjent miks (området mangler produksjonsdata).</span>` : "");
+  const unk = pct(imp, ["unknown"]);
+  const who = chosen.length === COUNTRIES.length ? "" : `Handel med ${chosen.join(", ")}: `;
+  document.getElementById("tradeNote").innerHTML = !chosen.length ? "Velg minst ett land." :
+    `${who}Norge importerte <b>${fmt(totals[0], 1)} GWh</b>${totals[0] ? ` (${top(imp)}; kull og gass ${fmt(pct(imp, ["gas", "coal"]))} %)` : ""}` +
+    ` og eksporterte <b>${fmt(totals[1], 1)} GWh</b>${totals[1] ? ` (${top(exp)})` : ""}.` +
+    (unk >= 1 ? ` <span style="color:var(--text-secondary)">${fmt(unk)} % av importen har ukjent miks (timer uten produksjonsdata).</span>` : "");
   const present = order.filter(c => rows.some(([, d]) => d[c] > 0));
   legend("tradeLegend", present.map(c => [catName(c), CAT_COLOR[c]]), true);
 
@@ -287,17 +267,17 @@ function drawTradeMix(T) {
     let x = m.l; const segs = present.filter(c => d[c] > 0), scale = (W - m.l - m.r) / maxT;
     segs.forEach((c, j) => {
       const w = d[c] * scale, last = j === segs.length - 1;
-      const r = el("rect", { x, y, width: Math.max(w - (last ? 0 : 2), 0.5), height: bh, fill: CAT_COLOR[c], rx: last ? 4 : 0 }, svg);
+      el("rect", { x, y, width: Math.max(w - (last ? 0 : 2), 0.5), height: bh, fill: CAT_COLOR[c], rx: last ? 4 : 0 }, svg);
       const hit = el("rect", { x, y: y - 6, width: Math.max(w, 6), height: bh + 12, fill: "transparent" }, svg);
       hit.addEventListener("mousemove", ev => showTip(`<b>${name}</b><div><span class="sw" style="background:${CAT_COLOR[c]}"></span>${catName(c)}: <b>${fmt(d[c], 1)}</b> GWh (${fmt(d[c] / totals[i] * 100)} %)</div>`, ev));
       hit.addEventListener("mouseleave", hideTip);
       x += w;
     });
   });
-  const zoneRows = (d) => Object.entries(d).map(([z, v]) => `${z} ${fmt(v, 1)}`).join(", ") || "–";
+  const list = pairs => pairs.map(([n, v]) => `${n} ${fmt(v, 1)}`).join(", ") || "–";
   document.getElementById("tradeTable").innerHTML = "<tr><th>Kraftslag</th><th class=n>Import (GWh)</th><th class=n>Eksport (GWh)</th></tr>" +
-    present.map(c => `<tr><td>${catName(c)}</td><td class=n>${fmt(T.import_gwh[c] || 0, 1)}</td><td class=n>${fmt(T.export_gwh[c] || 0, 1)}</td></tr>`).join("") +
-    `<tr><td>Import fra</td><td colspan=2>${zoneRows(T.import_by_zone)} GWh</td></tr><tr><td>Eksport til</td><td colspan=2>${zoneRows(T.export_by_zone)} GWh</td></tr>`;
+    present.map(c => `<tr><td>${catName(c)}</td><td class=n>${fmt(imp[c] || 0, 1)}</td><td class=n>${fmt(exp[c] || 0, 1)}</td></tr>`).join("") +
+    `<tr><td>Import fra</td><td colspan=2>${list(byCountry(T.import))} GWh</td></tr><tr><td>Eksport til</td><td colspan=2>${list(byCountry(T.export))} GWh</td></tr>`;
 }
 
 // ---------- Magasinfylling ----------
@@ -578,12 +558,7 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
   })), { unit: "MW", zeroLine: true });
 
   if (D.reservoir) setupReservoir(D.reservoir);
-  if (E && E.trade_mix && E.trade_mix.hours) drawTradeMix(E.trade_mix);
-
-  // Forbruk per dag
-  const cons = {}; for (const c of D.consumption_daily) (cons[c.day] ||= {})[c.area] = c.mwh / 1000;
-  legend("consLegend", AREAS.map(a => [`${a} ${AREA_NAMES[a]}`, SERIES[a]]), true);
-  stackedBars(document.getElementById("cons"), Object.keys(cons).sort(), AREAS, (d, k) => cons[d][k], k => SERIES[k]);
+  if (E && E.trade_mix && E.trade_mix.hours && E.trade_mix.import) setupTradeMix(E.trade_mix);
 }).catch(e => {
   document.getElementById("updated").innerHTML = `<span class="err">Klarte ikke å laste data: ${e}</span>`;
 });
