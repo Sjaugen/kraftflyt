@@ -9,6 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 API = "https://web-api.tp.entsoe.eu/api"
@@ -132,27 +133,35 @@ def fetch_all(start, end, upsert, data_dir, log, errors):
         except Exception as e:
             errors.append(f"entsoe {name}: {e!r}")
 
+    zones = NO_ZONES + NEIGHBOURS
+
+    def pmap(fn, items):
+        """ENTSO-E svarer tregt (flere sekunder per forespørsel); 6 parallelle holder oss langt under 400/min."""
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            return list(ex.map(fn, items))
+
     # Priser (day-ahead), EUR/MWh per time; inkluderer morgendagen
     def prices():
-        rows = []
-        for z in NO_ZONES + NEIGHBOURS:
-            for _, pts in query({"documentType": "A44", "in_Domain": EIC[z], "out_Domain": EIC[z]},
-                                start, end + timedelta(days=1)):
-                rows += [{"time_utc": iso(h), "zone": z, "eur_mwh": round(v, 2)} for h, v in hourly(pts).items()]
+        def one(z):
+            return [{"time_utc": iso(h), "zone": z, "eur_mwh": round(v, 2)}
+                    for _, pts in query({"documentType": "A44", "in_Domain": EIC[z], "out_Domain": EIC[z]},
+                                        start, end + timedelta(days=1))
+                    for h, v in hourly(pts).items()]
+        rows = [r for rs in pmap(one, zones) for r in rs]
         log(f"entsoe priser: {len(rows)} timer, {save('prices', ['time_utc', 'zone', 'eur_mwh'], ['time_utc', 'zone'], rows)} nye/endrede")
 
     # Faktisk forbruk per prisområde (MW, timesnitt)
     def load():
-        rows = []
-        for z in NO_ZONES + NEIGHBOURS:
-            for _, pts in query({"documentType": "A65", "processType": "A16", "outBiddingZone_Domain": EIC[z]}, start, end):
-                rows += [{"time_utc": iso(h), "zone": z, "mw": round(v)} for h, v in hourly(pts).items()]
+        def one(z):
+            return [{"time_utc": iso(h), "zone": z, "mw": round(v)}
+                    for _, pts in query({"documentType": "A65", "processType": "A16", "outBiddingZone_Domain": EIC[z]}, start, end)
+                    for h, v in hourly(pts).items()]
+        rows = [r for rs in pmap(one, zones) for r in rs]
         log(f"entsoe forbruk: {len(rows)} timer, {save('load', ['time_utc', 'zone', 'mw'], ['time_utc', 'zone'], rows)} nye/endrede")
 
     # Produksjon per kategori (MW, timesnitt); serier med outBiddingZone er forbruk (pumping) og hoppes over
     def generation():
-        rows = []
-        for z in NO_ZONES + NEIGHBOURS:
+        def one(z):
             acc = {}
             for attrs, pts in query({"documentType": "A75", "processType": "A16", "in_Domain": EIC[z]}, start, end):
                 if "outBiddingZone_Domain.mRID" in attrs and "inBiddingZone_Domain.mRID" not in attrs:
@@ -160,19 +169,21 @@ def fetch_all(start, end, upsert, data_dir, log, errors):
                 cat = PSR.get(attrs.get("psrType"), "other")
                 for h, v in hourly(pts).items():
                     acc[(h, cat)] = acc.get((h, cat), 0) + v
-            rows += [{"time_utc": iso(h), "zone": z, "type": c, "mw": round(v)} for (h, c), v in acc.items()]
+            return [{"time_utc": iso(h), "zone": z, "type": c, "mw": round(v)} for (h, c), v in acc.items()]
+        rows = [r for rs in pmap(one, zones) for r in rs]
         log(f"entsoe produksjon: {len(rows)} rader, {save('generation', ['time_utc', 'zone', 'type', 'mw'], ['time_utc', 'zone', 'type'], rows)} nye/endrede")
 
     # Fysisk flyt per forbindelse: mw > 0 = fra 'from' til 'to' (samme fortegn som Statnett-filene)
     def flows():
-        rows = []
-        for a, b in LINKS:
+        def one(link):
+            a, b = link
             net = {}
             for src, dst, sign in ((a, b, 1), (b, a, -1)):
                 for _, pts in query({"documentType": "A11", "out_Domain": EIC[src], "in_Domain": EIC[dst]}, start, end):
                     for h, v in hourly(pts).items():
                         net[h] = net.get(h, 0) + sign * v
-            rows += [{"time_utc": iso(h), "from": a, "to": b, "mw": round(v)} for h, v in net.items()]
+            return [{"time_utc": iso(h), "from": a, "to": b, "mw": round(v)} for h, v in net.items()]
+        rows = [r for rs in pmap(one, LINKS) for r in rs]
         log(f"entsoe flyt: {len(rows)} timer, {save('flows', ['time_utc', 'from', 'to', 'mw'], ['time_utc', 'from', 'to'], rows)} nye/endrede")
 
     for name, fn in [("priser", prices), ("forbruk", load), ("produksjon", generation), ("flyt", flows)]:

@@ -20,7 +20,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,6 +31,7 @@ jobs:
         run: python fetch.py --backfill "${{ github.event.inputs.backfill || 0 }}"
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+          PYTHONUNBUFFERED: "1"  # loggen skal vise fremdrift også om jobben avbrytes
       # Lagre det som ble hentet også om én kilde feilet; jobben markeres likevel som feilet.
       - name: Commit data
         if: always()
