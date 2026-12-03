@@ -10,7 +10,15 @@
   "end": "2027-03-31T22:00Z",
   "asset": "Feda - Eemshaven",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 0.0
+  "available_mw": 0.0,
+  "available_now": 0.0,
+  "periods": [
+   [
+    "2026-06-28T15:00Z",
+    "2027-03-31T22:00Z",
+    0.0
+   ]
+  ]
  },
  {
   "link": "NO2-NL",
@@ -23,7 +31,15 @@
   "end": "2027-03-31T22:00Z",
   "asset": "Feda - Eemshaven",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 0.0
+  "available_mw": 0.0,
+  "available_now": 0.0,
+  "periods": [
+   [
+    "2026-06-28T15:00Z",
+    "2027-03-31T22:00Z",
+    0.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -36,7 +52,15 @@
   "end": "2026-12-07T15:00Z",
   "asset": "S Kristian PT32 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 0.0
+  "available_mw": 953.0,
+  "available_now": 953.0,
+  "periods": [
+   [
+    "2026-09-01T06:00Z",
+    "2026-12-07T15:00Z",
+    953.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -49,7 +73,15 @@
   "end": "2026-12-07T15:00Z",
   "asset": "S Kristian PT31 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 0.0
+  "available_mw": 953.0,
+  "available_now": 953.0,
+  "periods": [
+   [
+    "2026-09-01T06:00Z",
+    "2026-12-07T15:00Z",
+    953.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -62,7 +94,15 @@
   "end": "2026-12-07T15:00Z",
   "asset": "S Kristian PT32 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 0.0
+  "available_mw": 953.0,
+  "available_now": 953.0,
+  "periods": [
+   [
+    "2026-09-01T06:00Z",
+    "2026-12-07T15:00Z",
+    953.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -75,7 +115,15 @@
   "end": "2026-12-07T15:00Z",
   "asset": "S Kristian PT31 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 0.0
+  "available_mw": 953.0,
+  "available_now": 953.0,
+  "periods": [
+   [
+    "2026-09-01T06:00Z",
+    "2026-12-07T15:00Z",
+    953.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -88,7 +136,15 @@
   "end": "2026-12-04T16:00Z",
   "asset": "TTG/380/CONNEFORDE-FEDDERWARDEN/GN",
   "reason": null,
-  "available_mw": 0.0
+  "available_mw": 0.0,
+  "available_now": 0.0,
+  "periods": [
+   [
+    "2026-09-24T05:00Z",
+    "2026-12-04T16:00Z",
+    0.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -101,7 +157,15 @@
   "end": "2026-12-04T16:00Z",
   "asset": "TTG/380/CONNEFORDE-FEDDERWARDEN/GN",
   "reason": null,
-  "available_mw": 0.0
+  "available_mw": 0.0,
+  "available_now": 0.0,
+  "periods": [
+   [
+    "2026-09-24T05:00Z",
+    "2026-12-04T16:00Z",
+    0.0
+   ]
+  ]
  },
  {
   "link": "NO1-SE3",
@@ -114,7 +178,15 @@
   "end": "2026-12-04T15:00Z",
   "asset": "N 420 Sykkylven-Orsta",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 1895.0
+  "available_mw": 1895.0,
+  "available_now": 1895.0,
+  "periods": [
+   [
+    "2026-11-02T07:00Z",
+    "2026-12-04T15:00Z",
+    1895.0
+   ]
+  ]
  },
  {
   "link": "NO3-SE2",
@@ -127,7 +199,15 @@
   "end": "2026-12-04T15:00Z",
   "asset": "N 420 Sykkylven-Orsta",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 700.0
+  "available_mw": 700.0,
+  "available_now": 700.0,
+  "periods": [
+   [
+    "2026-11-02T07:00Z",
+    "2026-12-04T15:00Z",
+    700.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -140,7 +220,15 @@
   "end": "2026-12-07T15:00Z",
   "asset": "Skagerrak 3",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 893.0
+  "available_mw": 1139.0,
+  "available_now": 1139.0,
+  "periods": [
+   [
+    "2026-11-06T13:00Z",
+    "2026-12-07T15:00Z",
+    1139.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -153,7 +241,15 @@
   "end": "2026-12-07T15:00Z",
   "asset": "Skagerrak 3",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 893.0
+  "available_mw": 1139.0,
+  "available_now": 1139.0,
+  "periods": [
+   [
+    "2026-11-06T13:00Z",
+    "2026-12-07T15:00Z",
+    1139.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -166,7 +262,15 @@
   "end": "2026-12-11T16:00Z",
   "asset": "TTG/380/LANDESBERGEN-OVENSTAEDT/4",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-11-30T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -179,7 +283,15 @@
   "end": "2026-12-11T16:00Z",
   "asset": "TTG/380/LANDESBERGEN-OVENSTAEDT/4",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-11-30T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -192,7 +304,15 @@
   "end": "2026-12-04T16:00Z",
   "asset": "50H-TTG/380/KRUEMMEL 50H-KRUEMMEL TTG/993",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-11-30T07:00Z",
+    "2026-12-04T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -205,7 +325,15 @@
   "end": "2026-12-04T16:00Z",
   "asset": "50H-TTG/380/KRUEMMEL 50H-KRUEMMEL TTG/993",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-11-30T07:00Z",
+    "2026-12-04T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -218,7 +346,15 @@
   "end": "2026-12-11T16:00Z",
   "asset": "TTG/380/LANDESBERGEN-MEHRINGEN/3",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-01T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -231,7 +367,15 @@
   "end": "2026-12-11T16:00Z",
   "asset": "TTG/380/LANDESBERGEN-MEHRINGEN/3",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-01T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-NL",
@@ -244,7 +388,15 @@
   "end": "2026-12-04T11:00Z",
   "asset": "Feda - Eemshaven",
   "reason": "maintenance",
-  "available_mw": 0.0
+  "available_mw": 0.0,
+  "available_now": 0.0,
+  "periods": [
+   [
+    "2026-12-02T16:00Z",
+    "2026-12-04T11:00Z",
+    0.0
+   ]
+  ]
  },
  {
   "link": "NO2-NL",
@@ -257,7 +409,15 @@
   "end": "2026-12-04T11:00Z",
   "asset": "Feda - Eemshaven",
   "reason": "maintenance",
-  "available_mw": 0.0
+  "available_mw": 0.0,
+  "available_now": 0.0,
+  "periods": [
+   [
+    "2026-12-02T16:00Z",
+    "2026-12-04T11:00Z",
+    0.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -270,7 +430,15 @@
   "end": "2026-12-03T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-03T06:00Z",
+    "2026-12-03T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -283,7 +451,15 @@
   "end": "2026-12-03T16:00Z",
   "asset": "TTG/380/MEHRINGEN-OVENSTAEDT/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-03T06:00Z",
+    "2026-12-03T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -296,7 +472,15 @@
   "end": "2026-12-03T17:00Z",
   "asset": "TTG/380/LANDESBERGEN-OHLENSEHLEN/1",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-03T06:00Z",
+    "2026-12-03T17:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -309,7 +493,15 @@
   "end": "2026-12-03T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-03T06:00Z",
+    "2026-12-03T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -322,7 +514,15 @@
   "end": "2026-12-03T16:00Z",
   "asset": "TTG/380/MEHRINGEN-OVENSTAEDT/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-03T06:00Z",
+    "2026-12-03T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -335,7 +535,15 @@
   "end": "2026-12-03T17:00Z",
   "asset": "TTG/380/LANDESBERGEN-OHLENSEHLEN/1",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-03T06:00Z",
+    "2026-12-03T17:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -348,7 +556,15 @@
   "end": "2026-12-04T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T06:00Z",
+    "2026-12-04T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -361,7 +577,15 @@
   "end": "2026-12-04T17:00Z",
   "asset": "TTG/380/LANDESBERGEN-OHLENSEHLEN/1",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T06:00Z",
+    "2026-12-04T17:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -374,7 +598,15 @@
   "end": "2026-12-04T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T06:00Z",
+    "2026-12-04T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -387,7 +619,15 @@
   "end": "2026-12-04T17:00Z",
   "asset": "TTG/380/LANDESBERGEN-OHLENSEHLEN/1",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T06:00Z",
+    "2026-12-04T17:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -400,7 +640,15 @@
   "end": "2026-12-04T11:00Z",
   "asset": "S Kristian PT4 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T07:00Z",
+    "2026-12-04T11:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -413,7 +661,15 @@
   "end": "2026-12-04T11:00Z",
   "asset": "S Dc Kristiansand-Tjele-4",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T07:00Z",
+    "2026-12-04T11:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -426,7 +682,15 @@
   "end": "2026-12-04T11:00Z",
   "asset": "S Kristian PT4 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T07:00Z",
+    "2026-12-04T11:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -439,7 +703,15 @@
   "end": "2026-12-04T11:00Z",
   "asset": "S Dc Kristiansand-Tjele-4",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T07:00Z",
+    "2026-12-04T11:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -452,7 +724,15 @@
   "end": "2026-12-04T15:00Z",
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T11:00Z",
+    "2026-12-04T15:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -465,7 +745,15 @@
   "end": "2026-12-04T15:00Z",
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T11:00Z",
+    "2026-12-04T15:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-NL",
@@ -478,7 +766,15 @@
   "end": "2027-03-31T22:00Z",
   "asset": "Feda - Eemshaven",
   "reason": "Reduced capacity",
-  "available_mw": 600.0
+  "available_mw": 600.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T11:00Z",
+    "2027-03-31T22:00Z",
+    600.0
+   ]
+  ]
  },
  {
   "link": "NO2-NL",
@@ -491,7 +787,15 @@
   "end": "2027-03-31T22:00Z",
   "asset": "Feda - Eemshaven",
   "reason": "Reduced capacity",
-  "available_mw": 600.0
+  "available_mw": 600.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-04T11:00Z",
+    "2027-03-31T22:00Z",
+    600.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -504,7 +808,15 @@
   "end": "2026-12-07T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T06:00Z",
+    "2026-12-07T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -517,7 +829,15 @@
   "end": "2026-12-07T16:00Z",
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T06:00Z",
+    "2026-12-07T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -530,7 +850,15 @@
   "end": "2026-12-07T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T06:00Z",
+    "2026-12-07T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -543,7 +871,15 @@
   "end": "2026-12-07T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T06:00Z",
+    "2026-12-07T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -556,7 +892,15 @@
   "end": "2026-12-07T16:00Z",
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T06:00Z",
+    "2026-12-07T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -569,7 +913,15 @@
   "end": "2026-12-07T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T06:00Z",
+    "2026-12-07T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO1-SE3",
@@ -582,7 +934,15 @@
   "end": "2026-12-07T15:00Z",
   "asset": "Hallsberg-Timmersdala",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 900.0
+  "available_mw": 900.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T07:00Z",
+    "2026-12-07T15:00Z",
+    900.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -595,7 +955,15 @@
   "end": "2026-12-08T16:00Z",
   "asset": "50H-TTG/380/KRUEMMEL 50H-KRUEMMEL TTG/993",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T07:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -608,7 +976,15 @@
   "end": "2026-12-08T16:00Z",
   "asset": "50H-TTG/380/KRUEMMEL 50H-KRUEMMEL TTG/993",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T07:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -621,7 +997,15 @@
   "end": "2026-12-07T11:00Z",
   "asset": "S Kristian PT4 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T07:00Z",
+    "2026-12-07T11:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -634,7 +1018,15 @@
   "end": "2026-12-07T11:00Z",
   "asset": "S Dc Kristiansand-Tjele-4",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T07:00Z",
+    "2026-12-07T11:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -647,7 +1039,15 @@
   "end": "2026-12-07T11:00Z",
   "asset": "S Kristian PT4 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T07:00Z",
+    "2026-12-07T11:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -660,7 +1060,15 @@
   "end": "2026-12-07T11:00Z",
   "asset": "S Dc Kristiansand-Tjele-4",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T07:00Z",
+    "2026-12-07T11:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -673,7 +1081,15 @@
   "end": "2026-12-07T15:00Z",
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T11:00Z",
+    "2026-12-07T15:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DK1",
@@ -686,7 +1102,15 @@
   "end": "2026-12-07T15:00Z",
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-07T11:00Z",
+    "2026-12-07T15:00Z",
+    472.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -699,7 +1123,15 @@
   "end": "2026-12-08T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -712,7 +1144,15 @@
   "end": "2026-12-08T16:00Z",
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -725,7 +1165,15 @@
   "end": "2026-12-08T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -738,7 +1186,15 @@
   "end": "2026-12-08T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -751,7 +1207,15 @@
   "end": "2026-12-08T16:00Z",
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -764,7 +1228,15 @@
   "end": "2026-12-08T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-08T06:00Z",
+    "2026-12-08T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -777,7 +1249,15 @@
   "end": "2026-12-09T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -790,7 +1270,15 @@
   "end": "2026-12-09T16:00Z",
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -803,7 +1291,15 @@
   "end": "2026-12-09T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -816,7 +1312,15 @@
   "end": "2026-12-09T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -829,7 +1333,15 @@
   "end": "2026-12-09T16:00Z",
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -842,7 +1354,15 @@
   "end": "2026-12-09T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T06:00Z",
+    "2026-12-09T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -855,7 +1375,15 @@
   "end": "2026-12-10T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-10T06:00Z",
+    "2026-12-10T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -868,7 +1396,15 @@
   "end": "2026-12-10T16:00Z",
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-10T06:00Z",
+    "2026-12-10T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -881,7 +1417,15 @@
   "end": "2026-12-10T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-10T06:00Z",
+    "2026-12-10T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -894,7 +1438,15 @@
   "end": "2026-12-10T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-10T06:00Z",
+    "2026-12-10T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -907,7 +1459,15 @@
   "end": "2026-12-10T16:00Z",
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-10T06:00Z",
+    "2026-12-10T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -920,7 +1480,15 @@
   "end": "2026-12-10T16:00Z",
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-10T06:00Z",
+    "2026-12-10T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO1-SE3",
@@ -933,7 +1501,15 @@
   "end": "2026-12-11T15:00Z",
   "asset": "Hallsberg-Timmersdala",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 900.0
+  "available_mw": 900.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-10T07:00Z",
+    "2026-12-11T15:00Z",
+    900.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -946,7 +1522,15 @@
   "end": "2026-12-10T15:00Z",
   "asset": "TTG/380/KREMPERMARSCH PA-STADE W/GE",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-10T08:00Z",
+    "2026-12-10T15:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -959,7 +1543,15 @@
   "end": "2026-12-10T15:00Z",
   "asset": "TTG/380/KREMPERMARSCH PA-STADE W/GE",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-10T08:00Z",
+    "2026-12-10T15:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -972,7 +1564,15 @@
   "end": "2026-12-11T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -985,7 +1585,15 @@
   "end": "2026-12-11T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO4-SE1",
@@ -998,7 +1606,15 @@
   "end": "2026-12-12T18:00Z",
   "asset": "Kobbvatnet",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 700.0
+  "available_mw": 700.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T07:00Z",
+    "2026-12-12T18:00Z",
+    700.0
+   ]
+  ]
  },
  {
   "link": "NO4-SE2",
@@ -1011,7 +1627,15 @@
   "end": "2026-12-12T18:00Z",
   "asset": "Kobbvatnet",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 50.0
+  "available_mw": 50.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T07:00Z",
+    "2026-12-12T18:00Z",
+    50.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1024,7 +1648,15 @@
   "end": "2026-12-14T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1037,7 +1669,15 @@
   "end": "2026-12-14T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1050,7 +1690,15 @@
   "end": "2026-12-14T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1063,7 +1711,15 @@
   "end": "2026-12-14T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1076,7 +1732,15 @@
   "end": "2026-12-15T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-15T06:00Z",
+    "2026-12-15T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1089,7 +1753,15 @@
   "end": "2026-12-15T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-15T06:00Z",
+    "2026-12-15T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1102,7 +1774,15 @@
   "end": "2026-12-15T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-15T06:00Z",
+    "2026-12-15T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1115,7 +1795,15 @@
   "end": "2026-12-15T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-15T06:00Z",
+    "2026-12-15T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1128,7 +1816,15 @@
   "end": "2026-12-16T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-16T06:00Z",
+    "2026-12-16T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1141,7 +1837,15 @@
   "end": "2026-12-16T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-16T06:00Z",
+    "2026-12-16T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1154,7 +1858,15 @@
   "end": "2026-12-16T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-16T06:00Z",
+    "2026-12-16T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1167,7 +1879,15 @@
   "end": "2026-12-16T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-16T06:00Z",
+    "2026-12-16T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1180,7 +1900,15 @@
   "end": "2026-12-17T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-17T06:00Z",
+    "2026-12-17T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1193,7 +1921,15 @@
   "end": "2026-12-17T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-17T06:00Z",
+    "2026-12-17T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1206,7 +1942,15 @@
   "end": "2026-12-17T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-17T06:00Z",
+    "2026-12-17T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1219,7 +1963,15 @@
   "end": "2026-12-17T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-17T06:00Z",
+    "2026-12-17T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1232,7 +1984,15 @@
   "end": "2026-12-18T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-18T06:00Z",
+    "2026-12-18T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1245,7 +2005,15 @@
   "end": "2026-12-18T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-18T06:00Z",
+    "2026-12-18T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1258,7 +2026,15 @@
   "end": "2026-12-18T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-18T06:00Z",
+    "2026-12-18T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO2-DE",
@@ -1271,7 +2047,15 @@
   "end": "2026-12-18T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
-  "available_mw": 1444.0
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-18T06:00Z",
+    "2026-12-18T16:00Z",
+    1444.0
+   ]
+  ]
  },
  {
   "link": "NO1-SE3",
@@ -1284,6 +2068,14 @@
   "end": "2026-12-20T05:00Z",
   "asset": "Skogssäter-Kilanda",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 450.0
+  "available_mw": 450.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-19T22:00Z",
+    "2026-12-20T05:00Z",
+    450.0
+   ]
+  ]
  }
 ]
