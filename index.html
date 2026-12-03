@@ -94,6 +94,14 @@ a { color: var(--s1); }
         <div class="legend" id="exportLegend"></div>
         <svg id="export" viewBox="0 0 640 240"></svg>
       </div>
+      <div class="card" id="no2wCard" style="display:none">
+        <h2>Netto eksport fra NO2 per uke</h2>
+        <p class="sub">GWh til utlandet (England, Tyskland, Danmark, Nederland). Positiv = eksport. Hold musen over en uke for fordeling per kabel og flyt mot NO1/NO5.</p>
+        <p id="no2wNote" style="margin:0 0 8px"></p>
+        <div class="legend" id="no2wLegend"></div>
+        <svg id="no2w" viewBox="0 0 640 220"></svg>
+        <details><summary>Vis som tabell</summary><table id="no2wTable"></table></details>
+      </div>
     </div>
   </div>
 
@@ -159,6 +167,58 @@ function niceTicks(min, max, n = 5) {
   const lo = Math.floor(min / step), hi = Math.ceil(max / step - 1e-9);
   const ticks = []; for (let i = lo; i <= hi; i++) ticks.push(+(i * step).toFixed(10));
   return ticks;
+}
+
+// ---------- NO2: netto eksport per uke ----------
+const NO2_ABROAD = [["GB", "England"], ["DE", "Tyskland"], ["DK1", "Danmark"], ["NL", "Nederland"]];
+const NO2_HOME = [["NO1", "NO1 Øst"], ["NO5", "NO5 Vest"]];
+function drawNo2Weekly(weeks) {
+  if (!weeks || !weeks.length) return;
+  document.getElementById("no2wCard").style.display = "";
+  const sum = (w, list) => list.reduce((s, [k]) => s + (w.gwh[k] || 0), 0);
+  const W = weeks.map(w => {
+    const need = w.current ? Math.max(...NO2_ABROAD.map(([k]) => w.hours[k] || 0)) : 168;
+    const missing = NO2_ABROAD.filter(([k]) => (w.hours[k] || 0) < need).map(([, n]) => n);
+    return { ...w, abroad: sum(w, NO2_ABROAD), all: sum(w, NO2_ABROAD) + sum(w, NO2_HOME), missing };
+  });
+  const svg = document.getElementById("no2w"); svg.innerHTML = "";
+  const Wd = 640, H = 220, m = { l: 44, r: 10, t: 16, b: 26 };
+  const ticks = niceTicks(Math.min(0, ...W.map(w => w.abroad)), Math.max(0, ...W.map(w => w.abroad)));
+  const y0 = ticks[0], y1 = ticks[ticks.length - 1], y = v => H - m.b - (v - y0) / (y1 - y0 || 1) * (H - m.t - m.b);
+  for (const t of ticks) {
+    el("line", { x1: m.l, x2: Wd - m.r, y1: y(t), y2: y(t), stroke: t === 0 ? "var(--edge)" : "var(--grid)" }, svg);
+    el("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = fmt(t);
+  }
+  const bw = (Wd - m.l - m.r) / W.length, defs = el("defs", {}, svg);
+  const pat = el("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+  el("rect", { width: 6, height: 6, fill: "var(--s2)", opacity: 0.35 }, pat);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "var(--s2)", "stroke-width": 2 }, pat);
+  W.forEach((w, i) => {
+    const x = m.l + i * bw, top = y(Math.max(w.abroad, 0)), bot = y(Math.min(w.abroad, 0)), partial = w.current || w.missing.length;
+    el("rect", { x: x + 3, y: top, width: bw - 6, height: Math.max(bot - top, 1), rx: 2, fill: partial ? "url(#hatch)" : "var(--s2)" }, svg);
+    el("text", { x: x + bw / 2, y: H - 8, "text-anchor": "middle" }, svg).textContent = "u" + w.week;
+    if (i >= W.length - 2) el("text", { x: x + bw / 2, y: (w.abroad >= 0 ? top : bot + 12) - (w.abroad >= 0 ? 4 : 0), "text-anchor": "middle",
+      style: "fill:var(--text-primary);font-weight:600" }, svg).textContent = fmt(w.abroad);
+    const hit = el("rect", { x, y: m.t, width: bw, height: H - m.t - m.b, fill: "transparent" }, svg);
+    const row = ([k, n]) => w.gwh[k] != null ? `<div>${n}: <b>${fmt(w.gwh[k], 1)}</b> GWh</div>` : `<div>${n}: mangler</div>`;
+    hit.addEventListener("mousemove", ev => showTip(
+      `<div style="margin-bottom:4px">Uke ${w.week} ${w.year}${w.current ? " (hittil)" : ""}</div>` + NO2_ABROAD.map(row).join("") +
+      `<div style="margin-top:4px">Til utlandet: <b>${fmt(w.abroad, 1)}</b> GWh</div>` +
+      `<div style="margin-top:4px">Mot resten av Norge:</div>` + NO2_HOME.map(row).join("") +
+      `<div style="margin-top:4px">Netto ut av NO2, alle forbindelser: <b>${fmt(w.all, 1)}</b> GWh</div>` +
+      (w.missing.length && !w.current ? `<div style="margin-top:4px">⚠ Ufullstendige data: ${w.missing.join(", ")}</div>` : ""), ev));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  legend("no2wLegend", [["Hel uke", "var(--s2)"], ["Uke hittil / ufullstendig", "transparent"]], true);
+  document.querySelectorAll("#no2wLegend i")[1].style.background = "repeating-linear-gradient(45deg, var(--s2) 0 2px, transparent 2px 5px)";
+  const last = [...W].reverse().find(w => !w.current && !w.missing.length);
+  if (last) {
+    const parts = NO2_ABROAD.map(([k, n]) => `${n} ${fmt(last.gwh[k] || 0)}`).join(", ");
+    document.getElementById("no2wNote").innerHTML = `Uke ${last.week}: NO2 eksporterte netto <b>${fmt(last.abroad)} GWh</b> til utlandet (${parts}). ` +
+      `Medregnet flyt mot NO1 og NO5 var netto <b>${fmt(last.all)} GWh</b> ut av NO2.`;
+  }
+  document.getElementById("no2wTable").innerHTML = `<tr><th>Uke</th>${NO2_ABROAD.map(([, n]) => `<th class="n">${n}</th>`).join("")}<th class="n">Utlandet</th>${NO2_HOME.map(([, n]) => `<th class="n">${n}</th>`).join("")}<th class="n">Alle</th></tr>` +
+    W.map(w => `<tr><td>${w.week}${w.current ? " (hittil)" : ""}${w.missing.length && !w.current ? " ⚠" : ""}</td>${NO2_ABROAD.map(([k]) => `<td class="n">${w.gwh[k] != null ? fmt(w.gwh[k], 1) : "–"}</td>`).join("")}<td class="n"><b>${fmt(w.abroad, 1)}</b></td>${NO2_HOME.map(([k]) => `<td class="n">${w.gwh[k] != null ? fmt(w.gwh[k], 1) : "–"}</td>`).join("")}<td class="n">${fmt(w.all, 1)}</td></tr>`).join("");
 }
 
 // ---------- Linjediagram med krysshår ----------
@@ -602,6 +662,7 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
     points: Object.entries(byHourArea[a]).map(([t, v]) => ({ t: +t, v })).sort((x, y) => x.t - y.t),
   })), { unit: "MW", zeroLine: true });
 
+  drawNo2Weekly(D.no2_weekly);
   if (D.reservoir) setupReservoir(D.reservoir);
   if (E && E.trade_mix && E.trade_mix.hours && E.trade_mix.import) setupTradeMix(E.trade_mix);
 }).catch(e => {

@@ -214,7 +214,7 @@ def _outage_item(a, b, src, dst, body, now, errors):
     return item
 
 
-def fetch_all(start, end, upsert, data_dir, log, errors):
+def fetch_all(start, end, upsert, data_dir, log, errors, kinds=("priser", "forbruk", "produksjon", "flyt")):
     """Henter priser, forbruk, produksjon per type og fysisk flyt for [start, end)."""
     def save(kind, header, keys, rows):
         zones = NO_ZONES + NEIGHBOURS if kind != "flows" else [f"{a}-{b}" for a, b in LINKS]
@@ -292,4 +292,5 @@ def fetch_all(start, end, upsert, data_dir, log, errors):
         log(f"entsoe flyt: {len(rows)} timer, {save('flows', ['time_utc', 'from', 'to', 'mw'], ['time_utc', 'from', 'to'], rows)} nye/endrede")
 
     for name, fn in [("priser", prices), ("forbruk", load), ("produksjon", generation), ("flyt", flows)]:
-        run(name, fn)
+        if name in kinds:
+            run(name, fn)

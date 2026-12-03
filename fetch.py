@@ -314,6 +314,59 @@ def fetch_energinet_dk1(days):
     print(f"energinet DK1: {len(rows)} rader, {n} nye/endrede")
 
 
+# ---------- Elexon: North Sea Link (NO2–GB), halvtimesverdier, åpent API ----------
+NSL_HEADER = ["time_utc", "mw"]
+
+
+def fetch_nsl(days):
+    """Flyt på North Sea Link fra Elexon (FUELHH, fuelType INTNSL), målt på britisk side.
+    Positiv = import til GB = eksport fra NO2. Lagres som timesnitt (bare timer med begge halvtimer)."""
+    end, d, acc = date.today(), date.today() - timedelta(days=days), {}
+    while d <= end:  # Elexon tillater maks 7 dager per spørring
+        e = min(d + timedelta(days=6), end)
+        for x in get_json("https://data.elexon.co.uk/bmrs/api/v1/datasets/FUELHH?fuelType=INTNSL&format=json"
+                          f"&settlementDateFrom={d}&settlementDateTo={e}")["data"]:
+            acc.setdefault(x["startTime"][:13] + ":00Z", []).append(x["generation"])
+        d = e + timedelta(days=1)
+    rows = [{"time_utc": h, "mw": round(sum(v) / 2)} for h, v in acc.items() if len(v) == 2]
+    n = sum(upsert(DATA / "elexon" / "nsl" / f"{m}.csv", NSL_HEADER, ["time_utc"], rs)
+            for m, rs in by_month(rows, "time_utc").items())
+    print(f"elexon NSL: {len(rows)} timer, {n} nye/endrede")
+
+
+def no2_weekly(weeks=12):
+    """Netto eksport fra NO2 per ISO-uke og forbindelse (GWh). Utland: DK1, DE, NL (ENTSO-E) og GB (Elexon);
+    innenlands: NO1, NO5. Positiv = netto ut av NO2. Teller timer med data per forbindelse."""
+    monday = date.today() - timedelta(days=date.today().weekday())
+    first = monday - timedelta(weeks=weeks)
+    acc = {}  # (uke, nabo) -> [sum MWh, timer]
+
+    def add(t, nb, mw):
+        d = datetime.strptime(t[:10], "%Y-%m-%d").date()
+        if d < first:
+            return
+        y, w, _ = d.isocalendar()
+        a = acc.setdefault((f"{y}-W{w:02d}", nb), [0.0, 0])
+        a[0] += mw
+        a[1] += 1
+
+    for r in read_entsoe("flows", (date.today() - first).days + 1):
+        if "NO2" in (r["from"], r["to"]):
+            other = r["to"] if r["from"] == "NO2" else r["from"]
+            add(r["time_utc"], other, float(r["mw"]) * (1 if r["from"] == "NO2" else -1))
+    months = sorted({(first + timedelta(days=i)).strftime("%Y-%m") for i in range((date.today() - first).days + 1)})
+    for r in read_csvs("elexon/nsl", months):
+        add(r["time_utc"], "GB", float(r["mw"]))
+    out = []
+    for wk in sorted({k[0] for k in acc}):
+        y, w = int(wk[:4]), int(wk[6:])
+        start = date.fromisocalendar(y, w, 1)
+        out.append({"week": w, "year": y, "start": start.isoformat(), "current": start == monday,
+                    "gwh": {nb: round(v[0] / 1000, 1) for (k, nb), v in acc.items() if k == wk},
+                    "hours": {nb: v[1] for (k, nb), v in acc.items() if k == wk}})
+    return out
+
+
 # ---------- ENTSO-E-sammendrag for dashboardet ----------
 CAT_FOLD = {"oil": "other"}  # dashboardet viser: hydro, gas, wind, solar, nuclear, bio, other, coal
 
@@ -469,7 +522,7 @@ def build_latest(flow, nordic, situation, days_back=7):
               "flow_now": flow, "nordic_now": nordic, "flow_hourly": flow_hist,
               "prices": prices, "norway_balance": nordic_hist,
               "reservoir": reservoir_summary(), "situation": situation,
-              "consumption_last_day": consumption_last_day(),
+              "consumption_last_day": consumption_last_day(), "no2_weekly": no2_weekly(),
               "entsoe": entsoe_summary(nok_per_eur_now(months))}
     (DATA / "latest.json").write_text(json.dumps(latest, separators=(",", ":")), encoding="utf-8")
     print(f"latest.json skrevet ({len(flow_hist)} flyttimer, {len(prices)} priser)")
@@ -515,6 +568,10 @@ def main():
         fetch_energinet_dk1(max(args.backfill, 2))
     except Exception as e:
         errors.append(f"energinet DK1: {e!r}")
+    try:
+        fetch_nsl(max(args.backfill, 2))
+    except Exception as e:
+        errors.append(f"elexon NSL: {e!r}")
 
     # ENTSO-E: én gang i timen (kjøringen i første kvarter; data publiseres med ca. 1 t forsinkelse) og ved backfill.
     # Ekstern starter (cron-job.org) bruker workflow_dispatch hvert kvarter, så "manuell" kan ikke brukes som kriterium.
@@ -522,7 +579,9 @@ def main():
     if not os.environ.get("ENTSOE_TOKEN"):
         print("ENTSO-E: ENTSOE_TOKEN mangler, hopper over")
     elif args.backfill or datetime.now(timezone.utc).minute < 15:
-        start = now - timedelta(days=max(args.backfill, 2))
+        start = now - timedelta(days=min(max(args.backfill, 2), 7))
+        if args.backfill > 7:  # lenger bakover: bare flyt (til ukeoversikten), i én spørring per retning
+            entsoe.fetch_all(now - timedelta(days=args.backfill), start, upsert, DATA, print, errors, kinds=("flyt",))
         while start < now:  # i bolker på 7 dager for å holde svarene små
             end = min(start + timedelta(days=7), now)
             entsoe.fetch_all(start, end, upsert, DATA, print, errors)
