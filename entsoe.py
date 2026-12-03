@@ -112,6 +112,10 @@ def hourly(points):
 def fetch_all(start, end, upsert, data_dir, log, errors):
     """Henter priser, forbruk, produksjon per type og fysisk flyt for [start, end)."""
     def save(kind, header, keys, rows):
+        zones = NO_ZONES + NEIGHBOURS if kind != "flows" else [f"{a}-{b}" for a, b in LINKS]
+        have = {r.get("zone") or f"{r['from']}-{r['to']}" for r in rows}
+        if missing := [z for z in zones if z not in have]:
+            log(f"entsoe {kind}: ingen data for {', '.join(missing)}")
         by_day = {}
         for r in rows:
             by_day.setdefault(r["time_utc"][:10], []).append(r)
