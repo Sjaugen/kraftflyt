@@ -576,7 +576,7 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
       return `<li>${name} (${dir}): <b>maks ${fmt(o.available_mw)} MW</b> av ${fmt(capMax)}${o.active ? "" : `, ${limitTime(o.start)}`} til ${limitTime(o.end)} <span style="color:var(--text-secondary)">– ${o.type}${o.assets.length ? ", " + o.assets.join(", ") : ""}</span></li>`;
     };
     const now = lims.filter(o => o.active), soon = lims.filter(o => !o.active);
-    outEl.innerHTML = `<details${now.length ? " open" : ""}><summary><b>Begrensninger på utenlandskablene</b> (meldt til ENTSO-E): ${now.length ? `⚠ ${now.length} nå` : "ingen nå"}, ${soon.length} kommende neste 30 dager</summary>` +
+    outEl.innerHTML = `<details><summary><b>Begrensninger på utenlandskablene</b> (meldt til ENTSO-E): ${now.length ? `⚠ ${now.length} nå` : "ingen nå"}, ${soon.length} kommende neste 30 dager</summary>` +
       (now.length ? `<div style="margin-top:6px">Nå:</div><ul style="margin:2px 0 0 18px;padding:0">${now.map(row).join("")}</ul>` : "") +
       (soon.length ? `<details style="margin-top:6px"><summary>Kommende (${soon.length})</summary><ul style="margin:2px 0 0 18px;padding:0">${soon.map(row).join("")}</ul></details>` : "") +
       `<div style="color:var(--text-secondary);margin-top:6px">Meldinger som ikke senker kapasiteten, eller som målt flyt viser ikke gjelder, er utelatt. Englandskabelen er ikke dekket (ikke i ENTSO-E).</div></details>`;
