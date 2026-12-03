@@ -51,20 +51,7 @@ def _ts(s):
 
 def query(params, start, end):
     """Returnerer liste av (attributter, [(tid_utc, verdi)]) per TimeSeries. Tom liste hvis ingen data."""
-    p = {"securityToken": os.environ["ENTSOE_TOKEN"], **params,
-         "periodStart": start.strftime("%Y%m%d%H%M"), "periodEnd": end.strftime("%Y%m%d%H%M")}
-    url = API + "?" + urllib.parse.urlencode(p)
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(url, timeout=90) as r:
-                body = r.read()
-            break
-        except urllib.error.HTTPError as e:
-            body = e.read()
-            if e.code == 429 or e.code >= 500:
-                time.sleep(5 * (attempt + 1))
-                continue
-            break
+    body = _raw(params, start, end)
     root = ET.fromstring(body)
     if _local(root.tag) == "Acknowledgement_MarketDocument":
         text = (_find(root, "text").text or "") if _find(root, "text") is not None else ""
@@ -113,14 +100,29 @@ def hourly(points):
 
 
 def _raw(params, start, end):
-    """Rå svar (bytes) fra ENTSO-E; utkoblingsmeldinger kommer som zip med én XML per melding."""
+    """Rå svar (bytes) fra ENTSO-E: XML, eller zip med én XML per melding (utkoblinger).
+    Prøver inntil 3 ganger ved 429/5xx, nettverksfeil eller svar som verken er XML eller zip."""
     p = {"securityToken": os.environ["ENTSOE_TOKEN"], **params,
          "periodStart": start.strftime("%Y%m%d%H%M"), "periodEnd": end.strftime("%Y%m%d%H%M")}
-    try:
-        with urllib.request.urlopen(API + "?" + urllib.parse.urlencode(p), timeout=90) as r:
-            return r.read()
-    except urllib.error.HTTPError as e:
-        return e.read()
+    url = API + "?" + urllib.parse.urlencode(p)
+    body = b""
+    for attempt in range(3):
+        if attempt:
+            time.sleep(5 * attempt)
+        try:
+            with urllib.request.urlopen(url, timeout=90) as r:
+                body = r.read()
+        except urllib.error.HTTPError as e:
+            body = e.read()
+            if e.code != 429 and e.code < 500:
+                return body  # 4xx: ENTSO-E forklarer i en XML-kvittering
+            continue
+        except (urllib.error.URLError, TimeoutError):
+            continue
+        head = body.lstrip()[:15].lower()
+        if body[:2] == b"PK" or (head[:1] == b"<" and not head.startswith((b"<html", b"<!doctype html"))):
+            return body
+    return body
 
 
 def _text(el, name):
@@ -157,7 +159,7 @@ def outages(data_dir, log, errors):
         try:
             item = _outage_item(a, b, src, dst, body, now, errors)
         except Exception as e:  # én rar melding skal ikke stoppe resten
-            errors.append(f"entsoe utkobling {src}->{dst}: kunne ikke lese melding ({e!r})")
+            errors.append(f"entsoe utkobling {src}->{dst}: kunne ikke lese melding ({e!r}; svar starter med {body[:80]!r})")
             continue
         if item is None:
             continue
