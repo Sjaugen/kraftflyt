@@ -167,12 +167,28 @@ def outages(data_dir, log, errors):
             continue
         s_d, s_t = _text(ts, "start_DateAndOrTime.date"), _text(ts, "start_DateAndOrTime.time") or "00:00:00Z"
         e_d, e_t = _text(ts, "end_DateAndOrTime.date"), _text(ts, "end_DateAndOrTime.time") or "00:00:00Z"
-        qty = [float(p.text) for p in root.iter() if _local(p.tag) == "quantity" and p.text]
+        periods = []  # [start, end, mw] fra hver Available_Period
+        for ap in (e for e in ts.iter() if _local(e.tag) == "Available_Period"):
+            ti = _find(ap, "timeInterval")
+            p0 = datetime.strptime(_text(ti, "start"), "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+            p1 = datetime.strptime(_text(ti, "end"), "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+            step = RES.get(_text(ap, "resolution"), p1 - p0)
+            pts = sorted((int(_text(p, "position")), float(_text(p, "quantity"))) for p in ap if _local(p.tag) == "Point")
+            for k, (pos, q) in enumerate(pts):
+                a0 = p0 + (pos - 1) * step
+                a1 = p0 + (pts[k + 1][0] - 1) * step if k + 1 < len(pts) else p1
+                if periods and periods[-1][2] == q and periods[-1][1] == a0:
+                    periods[-1][1] = a1
+                else:
+                    periods.append([a0, a1, q])
+        now_q = [q for a0, a1, q in periods if a0 <= now < a1]
+        qty = [q for _, _, q in periods]
         item = {"link": f"{a}-{b}", "direction": f"{src}->{dst}", "mrid": mrid, "rev": rev,
                 "cancelled": status == "A09", "type": {"A53": "planlagt", "A54": "feil/uforutsett"}.get(_text(ts, "businessType"), _text(ts, "businessType")),
                 "start": f"{s_d}T{s_t[:5]}Z" if s_d else None, "end": f"{e_d}T{e_t[:5]}Z" if e_d else None,
                 "asset": _text(root, "name"), "reason": _text(_find(root, "Reason"), "text") if _find(root, "Reason") is not None else None,
-                "available_mw": min(qty) if qty else None}
+                "available_mw": min(qty) if qty else None, "available_now": now_q[0] if now_q else None,
+                "periods": [[a0.strftime("%Y-%m-%dT%H:%MZ"), a1.strftime("%Y-%m-%dT%H:%MZ"), q] for a0, a1, q in periods][:40]}
         key = (mrid, item["direction"])
         if key not in found or found[key]["rev"] < rev:
             found[key] = item
