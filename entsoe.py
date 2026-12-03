@@ -154,50 +154,64 @@ def outages(data_dir, log, errors):
     with ThreadPoolExecutor(max_workers=4) as ex:
         all_docs = [d for ds in ex.map(one, links) for d in ds]
     for (a, b), src, dst, body in all_docs:
-        root = ET.fromstring(body)
-        if _local(root.tag) == "Acknowledgement_MarketDocument":
-            text = _text(root, "text") or ""
-            if "No matching data" not in text:
-                errors.append(f"entsoe utkoblinger {src}->{dst}: {text[:150]}")
+        try:
+            item = _outage_item(a, b, src, dst, body, now, errors)
+        except Exception as e:  # én rar melding skal ikke stoppe resten
+            errors.append(f"entsoe utkobling {src}->{dst}: kunne ikke lese melding ({e!r})")
             continue
-        mrid, rev = _text(root, "mRID"), int(_text(root, "revisionNumber") or 0)
-        status = _text(_find(root, "docStatus"), "value") if _find(root, "docStatus") is not None else None
-        ts = _find(root, "TimeSeries")
-        if ts is None:
+        if item is None:
             continue
-        s_d, s_t = _text(ts, "start_DateAndOrTime.date"), _text(ts, "start_DateAndOrTime.time") or "00:00:00Z"
-        e_d, e_t = _text(ts, "end_DateAndOrTime.date"), _text(ts, "end_DateAndOrTime.time") or "00:00:00Z"
-        periods = []  # [start, end, mw] fra hver Available_Period
-        for ap in (e for e in ts.iter() if _local(e.tag) == "Available_Period"):
-            ti = _find(ap, "timeInterval")
-            p0 = datetime.strptime(_text(ti, "start"), "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
-            p1 = datetime.strptime(_text(ti, "end"), "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
-            step = RES.get(_text(ap, "resolution"), p1 - p0)
-            pts = sorted((int(_text(p, "position")), float(_text(p, "quantity"))) for p in ap if _local(p.tag) == "Point")
-            for k, (pos, q) in enumerate(pts):
-                a0 = p0 + (pos - 1) * step
-                a1 = p0 + (pts[k + 1][0] - 1) * step if k + 1 < len(pts) else p1
-                if periods and periods[-1][2] == q and periods[-1][1] == a0:
-                    periods[-1][1] = a1
-                else:
-                    periods.append([a0, a1, q])
-        now_q = [q for a0, a1, q in periods if a0 <= now < a1]
-        qty = [q for _, _, q in periods]
-        item = {"link": f"{a}-{b}", "direction": f"{src}->{dst}", "mrid": mrid, "rev": rev,
-                "cancelled": status == "A09", "type": {"A53": "planlagt", "A54": "feil/uforutsett"}.get(_text(ts, "businessType"), _text(ts, "businessType")),
-                "start": f"{s_d}T{s_t[:5]}Z" if s_d else None, "end": f"{e_d}T{e_t[:5]}Z" if e_d else None,
-                "asset": _text(root, "name"), "reason": _text(_find(root, "Reason"), "text") if _find(root, "Reason") is not None else None,
-                "available_mw": min(qty) if qty else None, "available_now": now_q[0] if now_q else None,
-                "periods": [[a0.strftime("%Y-%m-%dT%H:%MZ"), a1.strftime("%Y-%m-%dT%H:%MZ"), q] for a0, a1, q in periods][:40]}
-        key = (mrid, item["direction"])
-        if key not in found or found[key]["rev"] < rev:
+        key = (item["mrid"], item["direction"])
+        if key not in found or found[key]["rev"] < item["rev"]:
             found[key] = item
     items = sorted((i for i in found.values() if not i["cancelled"] and (i["end"] or "9") > now.strftime("%Y-%m-%dT%H:%MZ")),
                    key=lambda i: (i["start"] or "", i["link"]))
     (data_dir / "entsoe").mkdir(parents=True, exist_ok=True)
     (data_dir / "entsoe" / "outages.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"entsoe utkoblinger: {len(all_docs)} dokumenter, {len(items)} aktive/kommende: " +
-        "; ".join(f"{i['asset'] or i['link']} {i['direction']} {i['start']}–{i['end']} {i['available_mw']} MW" for i in items[:6]))
+    log(f"entsoe utkoblinger: {len(all_docs)} dokumenter, {len(items)} aktive/kommende")
+
+
+def _outage_item(a, b, src, dst, body, now, errors):
+    root = ET.fromstring(body)
+    if _local(root.tag) == "Acknowledgement_MarketDocument":
+        text = _text(root, "text") or ""
+        if "No matching data" not in text:
+            errors.append(f"entsoe utkoblinger {src}->{dst}: {text[:150]}")
+        return None
+    mrid, rev = _text(root, "mRID"), int(_text(root, "revisionNumber") or 0)
+    status = _text(_find(root, "docStatus"), "value") if _find(root, "docStatus") is not None else None
+    ts = _find(root, "TimeSeries")
+    if ts is None:
+        return None
+    s_d, s_t = _text(ts, "start_DateAndOrTime.date"), _text(ts, "start_DateAndOrTime.time") or "00:00:00Z"
+    e_d, e_t = _text(ts, "end_DateAndOrTime.date"), _text(ts, "end_DateAndOrTime.time") or "00:00:00Z"
+    periods = []  # [start, end, mw] fra hver Available_Period
+    for ap in (e for e in ts.iter() if _local(e.tag) == "Available_Period"):
+        ti = _find(ap, "timeInterval")
+        p0 = datetime.strptime(_text(ti, "start"), "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+        p1 = datetime.strptime(_text(ti, "end"), "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+        pts = sorted((int(_text(p, "position")), float(_text(p, "quantity"))) for p in ap if _local(p.tag) == "Point")
+        step = RES.get(_text(ap, "resolution"))
+        if step is None:  # ukjent oppløsning (f.eks. P1Y): bruk bare første verdi for hele intervallet
+            step, pts = p1 - p0, pts[:1]
+        for k, (pos, q) in enumerate(pts):
+            a0 = p0 + (pos - 1) * step
+            if a0 >= p1:
+                break
+            a1 = min(p1, p0 + (pts[k + 1][0] - 1) * step) if k + 1 < len(pts) else p1
+            if periods and periods[-1][2] == q and periods[-1][1] == a0:
+                periods[-1][1] = a1
+            else:
+                periods.append([a0, a1, q])
+    now_q = [q for a0, a1, q in periods if a0 <= now < a1]
+    qty = [q for _, _, q in periods]
+    item = {"link": f"{a}-{b}", "direction": f"{src}->{dst}", "mrid": mrid, "rev": rev,
+            "cancelled": status == "A09", "type": {"A53": "planlagt", "A54": "feil/uforutsett"}.get(_text(ts, "businessType"), _text(ts, "businessType")),
+            "start": f"{s_d}T{s_t[:5]}Z" if s_d else None, "end": f"{e_d}T{e_t[:5]}Z" if e_d else None,
+            "asset": _text(root, "name"), "reason": _text(_find(root, "Reason"), "text") if _find(root, "Reason") is not None else None,
+            "available_mw": min(qty) if qty else None, "available_now": now_q[0] if now_q else None,
+            "periods": [[a0.strftime("%Y-%m-%dT%H:%MZ"), a1.strftime("%Y-%m-%dT%H:%MZ"), q] for a0, a1, q in periods][:40]}
+    return item
 
 
 def fetch_all(start, end, upsert, data_dir, log, errors):
