@@ -101,12 +101,14 @@ def query(params, start, end):
 
 
 def hourly(points):
-    """Snitt per time (MW-verdier / priser) fra 15-min eller timesoppløsning."""
+    """Snitt per time (MW-verdier / priser) fra 15-min eller timesoppløsning.
+    Timer med færre punkter enn de andre (f.eks. siste, halvferdige time) droppes: de gir feil snitt."""
     acc = {}
     for t, v in points:
         h = t.replace(minute=0)
         acc.setdefault(h, []).append(v)
-    return {h: sum(v) / len(v) for h, v in acc.items()}
+    full = max((len(v) for v in acc.values()), default=0)
+    return {h: sum(v) / len(v) for h, v in acc.items() if len(v) == full}
 
 
 def fetch_all(start, end, upsert, data_dir, log, errors):

@@ -9,7 +9,7 @@
   color-scheme: light;
   --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e2e2de;
   --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
-  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
   --node-neutral: #e4e4e0; --edge: #8a8a86;
   --seq-lo: #cce3fd; --seq-hi: #1757ac;
 }
@@ -18,7 +18,7 @@
     color-scheme: dark;
     --surface-0: #111111; --surface-1: #191919; --border: #2e2e2e;
     --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
-    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
     --node-neutral: #383838; --edge: #8c8c8c;
     --seq-lo: #1757ac; --seq-hi: #9dc8f7;
   }
@@ -96,6 +96,15 @@ a { color: var(--s1); }
     </div>
   </div>
 
+  <div class="card" id="tradeCard" style="display:none">
+    <h2>Hva slags kraft importeres og eksporteres?</h2>
+    <p class="sub" id="tradeSub"></p>
+    <p id="tradeNote" style="margin:0 0 8px"></p>
+    <div class="legend" id="tradeLegend"></div>
+    <svg id="trade" viewBox="0 0 1100 120"></svg>
+    <details><summary>Vis som tabell</summary><table id="tradeTable"></table></details>
+  </div>
+
   <div class="card">
     <h2>Fyllingsgrad i vannmagasinene</h2>
     <p class="sub">Prosent av magasinkapasiteten per uke (NVE, publiseres onsdager). Om vinteren er tilsiget lite, så magasinene synker omtrent like mye som det produseres fra dem. Grått bånd = laveste–høyeste nivå for uka i NVEs historiske statistikk, stiplet = median.</p>
@@ -114,7 +123,8 @@ a { color: var(--s1); }
     <svg id="cons" viewBox="0 0 1100 260"></svg>
   </div>
 
-  <footer>Kilder: Statnett driftsdata (flyt, produksjon, forbruk), hvakosterstrommen.no (priser), Elhub (forbruk per område), NVE (magasinstatistikk).
+  <footer>Kilder: Statnett driftsdata (flyt, produksjon, forbruk), hvakosterstrommen.no (priser), Elhub (forbruk per område), NVE (magasinstatistikk),
+    ENTSO-E Transparency Platform (nabolandspriser, forbruk per område, produksjon per type, flyt med historikk).
     Data hentes automatisk ca. hvert 15. minutt.</footer>
 </main>
 <div class="tip" id="tip"></div>
@@ -247,6 +257,49 @@ function stackedBars(svg, days, keys, value, colorOf) {
   });
 }
 
+// ---------- Kraftmiks i import/eksport ----------
+function drawTradeMix(T) {
+  document.getElementById("tradeCard").style.display = "";
+  const order = [...Object.keys(CATS), "unknown"];
+  const rows = [["Import", T.import_gwh], ["Eksport", T.export_gwh]];
+  const totals = rows.map(([, d]) => Object.values(d).reduce((s, v) => s + v, 0)), maxT = Math.max(1, ...totals);
+  const since = new Date(T.since.replace("Z", ":00Z"));
+  document.getElementById("tradeSub").textContent =
+    `Siste 7 dager fra ${osloTime(since, { day: "numeric", month: "short" })} (${T.hours} timer med data). Anslag: kraften regnes å ha samme produksjonsmiks som avsenderområdet samme time (ENTSO-E). ` +
+    "Englandskabelen er ikke med (mangler hos ENTSO-E). Fysisk flyt, ikke opprinnelsesgarantier.";
+  const pct = (d, keys) => { const t = Object.values(d).reduce((s, v) => s + v, 0); return t ? keys.reduce((s, k) => s + (d[k] || 0), 0) / t * 100 : 0; };
+  const top = d => Object.entries(d).filter(([k]) => k !== "unknown").sort((a, b) => b[1] - a[1]).slice(0, 3)
+    .map(([k, v]) => `${fmt(v / Object.values(d).reduce((s, x) => s + x, 0) * 100)} % ${catName(k).toLowerCase()}`).join(", ");
+  const unk = pct(T.import_gwh, ["unknown"]);
+  document.getElementById("tradeNote").innerHTML =
+    `Norge importerte <b>${fmt(totals[0], 1)} GWh</b> (${top(T.import_gwh)}; fossilt ${fmt(pct(T.import_gwh, ["gas", "coal"]))} %)` +
+    ` og eksporterte <b>${fmt(totals[1], 1)} GWh</b> (${top(T.export_gwh)}).` +
+    (unk >= 1 ? ` <span style="color:var(--text-secondary)">${fmt(unk)} % av importen har ukjent miks (området mangler produksjonsdata).</span>` : "");
+  const present = order.filter(c => rows.some(([, d]) => d[c] > 0));
+  legend("tradeLegend", present.map(c => [catName(c), CAT_COLOR[c]]), true);
+
+  const svg = document.getElementById("trade"); svg.innerHTML = "";
+  const W = 1100, m = { l: 150, r: 10 }, bh = 30;
+  rows.forEach(([name, d], i) => {
+    const y = 14 + i * 50;
+    el("text", { x: 0, y: y + 20, style: "fill:var(--text-primary);font-size:13px;font-weight:600" }, svg).textContent = name;
+    el("text", { x: 70, y: y + 20, style: "font-size:12px" }, svg).textContent = fmt(totals[i], 1) + " GWh";
+    let x = m.l; const segs = present.filter(c => d[c] > 0), scale = (W - m.l - m.r) / maxT;
+    segs.forEach((c, j) => {
+      const w = d[c] * scale, last = j === segs.length - 1;
+      const r = el("rect", { x, y, width: Math.max(w - (last ? 0 : 2), 0.5), height: bh, fill: CAT_COLOR[c], rx: last ? 4 : 0 }, svg);
+      const hit = el("rect", { x, y: y - 6, width: Math.max(w, 6), height: bh + 12, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", ev => showTip(`<b>${name}</b><div><span class="sw" style="background:${CAT_COLOR[c]}"></span>${catName(c)}: <b>${fmt(d[c], 1)}</b> GWh (${fmt(d[c] / totals[i] * 100)} %)</div>`, ev));
+      hit.addEventListener("mouseleave", hideTip);
+      x += w;
+    });
+  });
+  const zoneRows = (d) => Object.entries(d).map(([z, v]) => `${z} ${fmt(v, 1)}`).join(", ") || "–";
+  document.getElementById("tradeTable").innerHTML = "<tr><th>Kraftslag</th><th class=n>Import (GWh)</th><th class=n>Eksport (GWh)</th></tr>" +
+    present.map(c => `<tr><td>${catName(c)}</td><td class=n>${fmt(T.import_gwh[c] || 0, 1)}</td><td class=n>${fmt(T.export_gwh[c] || 0, 1)}</td></tr>`).join("") +
+    `<tr><td>Import fra</td><td colspan=2>${zoneRows(T.import_by_zone)} GWh</td></tr><tr><td>Eksport til</td><td colspan=2>${zoneRows(T.export_by_zone)} GWh</td></tr>`;
+}
+
 // ---------- Magasinfylling ----------
 function reservoirChart(R, area) {
   const svg = document.getElementById("res"); svg.innerHTML = "";
@@ -340,17 +393,31 @@ function netByArea(flows) { // positiv = overskudd (mer ut enn inn)
   for (const f of flows) { if (f.from in net) net[f.from] += f.mw; if (f.to in net) net[f.to] -= f.mw; }
   return net;
 }
-function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0) {
+const CATS = { hydro: "Vannkraft", gas: "Gass", wind: "Vind", solar: "Sol", nuclear: "Kjernekraft", bio: "Bio", other: "Annet", coal: "Kull" };
+const CAT_COLOR = { hydro: "var(--s1)", gas: "var(--s2)", wind: "var(--s3)", solar: "var(--s4)", nuclear: "var(--s5)", bio: "var(--s6)", other: "var(--s7)", coal: "var(--s8)", unknown: "var(--node-neutral)" };
+const catName = c => CATS[c] || "Ukjent";
+function mixHtml(m) { // {kategori: MW} -> topp-andeler
+  const tot = Object.values(m).reduce((s, v) => s + v, 0); if (!tot) return "";
+  return Object.entries(m).filter(([, v]) => v / tot >= 0.02).sort((a, b) => b[1] - a[1])
+    .map(([c, v]) => `<div><span class="sw" style="background:${CAT_COLOR[c]}"></span>${catName(c)}: ${fmt(v / tot * 100)} %</div>`).join("");
+}
+function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0, E = null) {
   const net = netByArea(flows), maxAbs = Math.max(1, ...flows.map(f => Math.abs(f.mw)));
   const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v), digits);
   const svg = document.getElementById("map"); svg.innerHTML = "";
   const defs = el("defs", {}, svg);
   const mk = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: 5, refY: 5, markerWidth: 4, markerHeight: 4, orient: "auto" }, defs);
   el("path", { d: "M0 0 L10 5 L0 10 z", fill: "var(--edge)" }, mk);
-  const prices = Object.values(priceNow), pmin = Math.min(...prices), pmax = Math.max(...prices);
-  // Ringstørrelse: arealet følger snittforbruket (MW) siste hele døgn hos Elhub
-  const avgMW = {};
-  if (consDay) for (const [a, gs] of Object.entries(consDay.areas)) avgMW[a] = Object.values(gs).reduce((s, v) => s + v, 0) / 24;
+  // Priser: norske fra hvakosterstrommen, naboland fra ENTSO-E. Logaritmisk fargeskala (spennet kan være 0,05–8 kr).
+  const allPrice = { ...((E && E.price_now_nok) || {}), ...priceNow };
+  const FLOOR = 0.05, lp = v => Math.log(Math.max(v, FLOOR));
+  const prices = Object.values(allPrice), pmin = Math.min(...prices), pmax = Math.max(...prices);
+  const tOf = p => lp(pmax) > lp(pmin) ? (lp(p) - lp(pmin)) / (lp(pmax) - lp(pmin)) : 0.5;
+  // Ringstørrelse: arealet følger forbruket – ENTSO-E (siste time) hvis tilgjengelig, ellers Elhub (siste hele døgn)
+  const avgMW = {}, loadNow = (E && E.load_now) || {};
+  const useLive = AREAS.every(a => loadNow[a]);
+  if (useLive) for (const a of AREAS) avgMW[a] = loadNow[a].mw;
+  else if (consDay) for (const [a, gs] of Object.entries(consDay.areas)) avgMW[a] = Object.values(gs).reduce((s, v) => s + v, 0) / 24;
   const maxMW = Math.max(1, ...Object.values(avgMW));
   const rad = id => !id.startsWith("NO") ? 24 : avgMW[id] ? Math.max(31, 44 * Math.sqrt(avgMW[id] / maxMW)) : 36;
   const sit = {}; for (const s of situation || []) sit[s.area] = s;
@@ -371,8 +438,8 @@ function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0) {
     hit.addEventListener("mouseleave", hideTip);
   }
   for (const [id, [cx, cy]] of Object.entries(POS)) {
-    const isNO = id.startsWith("NO"), p = priceNow[id];
-    const fill = isNO && p != null ? mixColor(pmax > pmin ? (p - pmin) / (pmax - pmin) : 0.5) : "var(--node-neutral)";
+    const isNO = id.startsWith("NO"), p = allPrice[id];
+    const fill = p != null ? mixColor(tOf(p)) : "var(--node-neutral)";
     const g = el("g", {}, svg);
     el("circle", { cx, cy, r: rad(id), fill, stroke: "var(--surface-1)", "stroke-width": 2 }, g);
     const s = sit[id], abnormal = s && s.situation.toLowerCase() !== "normal";
@@ -380,12 +447,22 @@ function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0) {
       el("circle", { cx, cy, r: rad(id) + 4, fill: "none", stroke: "#f18a59", "stroke-width": 3 }, g);
       el("text", { x: cx, y: cy + rad(id) + 18, "text-anchor": "middle", style: "fill:var(--text-primary);font-weight:600" }, g).textContent = "⚠ " + s.situation;
     }
-    const dark = isNO && p != null && (pmax > pmin ? (p - pmin) / (pmax - pmin) : 0.5) > 0.5;
+    const dark = p != null && tOf(p) > 0.5;
     const ink = document.documentElement.dataset.theme === "dark" || matchMedia("(prefers-color-scheme: dark)").matches ? !dark : dark;
-    const col = isNO && p != null ? (ink ? "#ffffff" : "#191919") : "var(--text-primary)";
-    el("text", { x: cx, y: cy + (isNO ? -9 : 4), "text-anchor": "middle", style: `fill:${col};font-weight:600;font-size:12px` }, g).textContent = id;
+    const col = p != null ? (ink ? "#ffffff" : "#191919") : "var(--text-primary)";
+    el("text", { x: cx, y: cy + (isNO ? -9 : p != null ? -2 : 4), "text-anchor": "middle", style: `fill:${col};font-weight:600;font-size:12px` }, g).textContent = id;
     if (isNO) el("text", { x: cx, y: cy + 6, "text-anchor": "middle", style: `fill:${col};font-weight:700;font-size:13px` }, g).textContent = sign(net[id]);
-    if (isNO && p != null) el("text", { x: cx, y: cy + 20, "text-anchor": "middle", style: `fill:${col};font-size:10px` }, g).textContent = fmt(p, 2) + " kr";
+    if (p != null) el("text", { x: cx, y: cy + (isNO ? 20 : 11), "text-anchor": "middle", style: `fill:${col};font-size:10px` }, g).textContent = fmt(p, 2) + " kr";
+    const mix = E && E.mix_latest && E.mix_latest[id];
+    if (!isNO) { // naboland: pris, forbruk og produksjonsmiks (ENTSO-E)
+      const ld = loadNow[id];
+      const html = `<b>${id === "EN" ? "Storbritannia (GB)" : id}</b>` +
+        (p != null ? `<div>Spotpris nå: <b>${fmt(p, 2)}</b> NOK/kWh</div>` : `<div style="color:var(--text-secondary)">Ingen pris (mangler hos ENTSO-E)</div>`) +
+        (ld ? `<div>Forbruk kl. ${osloTime(new Date(ld.t.replace("Z", ":00Z")), { hour: "2-digit", minute: "2-digit" })}: <b>${fmt(ld.mw)}</b> MW</div>` : "") +
+        (mix ? `<div style="margin-top:6px">Produksjon kl. ${osloTime(new Date(mix.t.replace("Z", ":00Z")), { hour: "2-digit", minute: "2-digit" })}:</div>` + mixHtml(mix.mw) : "");
+      g.addEventListener("mousemove", ev => showTip(html, ev));
+      g.addEventListener("mouseleave", hideTip);
+    }
     if (isNO) {
       const gs = consDay && consDay.areas[id];
       const tot = gs ? Object.values(gs).reduce((a, v) => a + v, 0) : 0;
@@ -393,15 +470,18 @@ function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0) {
         Object.keys(GROUPS).filter(k => gs[k] != null).map(k => `<div style="color:var(--text-secondary)">${GROUPS[k]}: ${fmt(gs[k] / tot * 100)} %</div>`).join("") : "";
       const sitHtml = s ? `<div style="margin-top:6px">Kraftsituasjon (Statnett): <b>${s.situation}</b></div>` : "";
       const netHtml = `<div>${net[id] >= 0 ? "Overskudd (netto ut)" : "Underskudd (netto inn)"}: <b>${fmt(Math.abs(net[id]), digits)}</b> ${unit}</div>`;
-      g.addEventListener("mousemove", ev => showTip(`<b>${id} ${AREA_NAMES[id]}</b>` + netHtml + `<div>Spotpris nå: <b>${p != null ? fmt(p, 2) : "–"}</b> NOK/kWh</div>` + consHtml + sitHtml, ev));
+      const ld = loadNow[id];
+      const liveHtml = ld ? `<div>Forbruk kl. ${osloTime(new Date(ld.t.replace("Z", ":00Z")), { hour: "2-digit", minute: "2-digit" })}: <b>${fmt(ld.mw)}</b> MW (ENTSO-E)</div>` : "";
+      const genHtml = mix ? `<div style="margin-top:6px">Produksjon kl. ${osloTime(new Date(mix.t.replace("Z", ":00Z")), { hour: "2-digit", minute: "2-digit" })}: <b>${fmt(Object.values(mix.mw).reduce((s, v) => s + v, 0))}</b> MW</div>` + mixHtml(mix.mw) : "";
+      g.addEventListener("mousemove", ev => showTip(`<b>${id} ${AREA_NAMES[id]}</b>` + netHtml + `<div>Spotpris nå: <b>${p != null ? fmt(p, 2) : "–"}</b> NOK/kWh</div>` + liveHtml + genHtml + consHtml + sitHtml, ev));
       g.addEventListener("mouseleave", hideTip);
     }
   }
   document.getElementById("mapLegend").innerHTML =
     `<span><i class="sq" style="background:${mixColor(0)}"></i>lavest pris (${fmt(pmin, 2)} kr)</span>` +
     `<span><i class="sq" style="background:${mixColor(1)}"></i>høyest pris (${fmt(pmax, 2)} kr)</span>` +
-    `<span><i class="sq" style="background:var(--node-neutral)"></i>naboland (pris ikke hentet)</span>` +
-    (consDay ? `<span>Ringstørrelse = forbruk ${new Date(consDay.day + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "short" })} (Elhub)</span>` : "") +
+    (Object.keys(allPrice).some(k => !k.startsWith("NO")) ? `<span><i class="sq" style="background:var(--node-neutral)"></i>ingen pris (GB)</span>` : `<span><i class="sq" style="background:var(--node-neutral)"></i>naboland (pris ikke hentet)</span>`) +
+    (useLive ? `<span>Ringstørrelse = forbruk siste time (ENTSO-E)</span>` : consDay ? `<span>Ringstørrelse = forbruk ${new Date(consDay.day + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "short" })} (Elhub)</span>` : "") +
     (situation && situation.length ? `<span>Kraftsituasjon (Statnett): ${situation.every(s => s.situation.toLowerCase() === "normal") ? "normal i alle områder" : "avvik markert med ⚠"}</span>` : "");
   document.getElementById("flowTable").innerHTML = `<tr><th>Forbindelse</th><th>Retning</th><th class=n>${unit}</th></tr>` +
     flows.map(f => `<tr><td>${f.from}–${f.to}</td><td>${Math.abs(f.mw) < 1e-9 ? "–" : f.mw >= 0 ? f.from + " → " + f.to : f.to + " → " + f.from}</td><td class=n>${fmt(Math.abs(f.mw), digits)}</td></tr>`).join("") +
@@ -451,16 +531,23 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
   document.getElementById("tiles").innerHTML = tiles.map(([l, v, u]) => `<div class="tile"><div class="label">${l}</div><div class="value">${v} <span class="unit">${u}</span></div></div>`).join("");
 
   // Kart: "nå" i MW, eller sum siste 7 dager i GWh (timesnitt × 1 t)
-  const weekFlows = {}, hours = new Set();
-  for (const f of D.flow_hourly) {
+  // Ukesvisning: ENTSO-E-flyt (hel historikk) når den finnes; GB-kabelen (mangler hos ENTSO-E) fra Statnett-målingene
+  const E = D.entsoe, weekFlows = {}, hours = new Set(), gbHours = new Set();
+  const useE = E && E.flows_hourly && E.flows_hourly.length;
+  for (const f of useE ? E.flows_hourly : D.flow_hourly) {
     const k = f.from + ">" + f.to; hours.add(f.t);
     (weekFlows[k] ||= { from: f.from, to: f.to, mw: 0 }).mw += f.mw / 1000;
   }
+  if (useE) for (const f of D.flow_hourly.filter(f => f.to === "EN" || f.from === "EN")) {
+    gbHours.add(f.t); (weekFlows["GB"] ||= { from: f.from, to: f.to, mw: 0 }).mw += f.mw / 1000;
+  }
   const mapViews = {
-    now: () => { drawMap(D.flow_now, priceNow, D.consumption_last_day, D.situation, "MW", 0);
+    now: () => { drawMap(D.flow_now, priceNow, D.consumption_last_day, D.situation, "MW", 0, E);
       document.getElementById("mapSub").textContent = "Siste måling fra Statnett. Tallet i ringen er områdets balanse: + = overskudd (mer ut enn inn), − = underskudd. Pil = flytretning, fargen = spotpris denne timen."; },
-    week: () => { drawMap(Object.values(weekFlows), priceNow, D.consumption_last_day, D.situation, "GWh", 1);
-      document.getElementById("mapSub").textContent = `Sum siste 7 dager, basert på ${hours.size} timer med målinger (av 168). Tallet i ringen er områdets balanse: + = overskudd, − = underskudd.`; },
+    week: () => { drawMap(Object.values(weekFlows), priceNow, D.consumption_last_day, D.situation, "GWh", 1, E);
+      document.getElementById("mapSub").textContent = (useE
+        ? `Sum siste 7 dager fra ENTSO-E (${hours.size} av 168 timer). Englandskabelen fins ikke hos ENTSO-E og er tatt fra egne målinger (${gbHours.size} timer), så NO2-tallene er ufullstendige for den.`
+        : `Sum siste 7 dager, basert på ${hours.size} timer med målinger (av 168).`) + " Tallet i ringen er områdets balanse: + = overskudd, − = underskudd."; },
   };
   const mapPick = document.getElementById("mapPick");
   mapPick.addEventListener("click", e => {
@@ -491,6 +578,7 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
   })), { unit: "MW", zeroLine: true });
 
   if (D.reservoir) setupReservoir(D.reservoir);
+  if (E && E.trade_mix && E.trade_mix.hours) drawTradeMix(E.trade_mix);
 
   // Forbruk per dag
   const cons = {}; for (const c of D.consumption_daily) (cons[c.day] ||= {})[c.area] = c.mwh / 1000;

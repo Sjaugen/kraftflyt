@@ -287,6 +287,79 @@ def consumption_last_day():
     return None
 
 
+# ---------- ENTSO-E-sammendrag for dashboardet ----------
+CAT_FOLD = {"oil": "other"}  # dashboardet viser: hydro, gas, wind, solar, nuclear, bio, other, coal
+
+
+def read_entsoe(kind, days):
+    out = []
+    for i in range(days + 1):
+        p = DATA / "entsoe" / kind / f"{(date.today() - timedelta(days=i)).isoformat()}.csv"
+        if p.exists():
+            with p.open(newline="", encoding="utf-8") as f:
+                out.extend(csv.DictReader(f))
+    return out
+
+
+def nok_per_eur_now(months):
+    """Valutakurs fra hvakosterstrommen-prisene (NOK/EUR), siste tilgjengelige time."""
+    rows = [r for r in read_csvs("prices", months) if float(r["eur_per_kwh"]) != 0]
+    if not rows:
+        return None
+    r = max(rows, key=lambda r: r["time_start"])
+    return float(r["nok_per_kwh"]) / float(r["eur_per_kwh"])
+
+
+def entsoe_summary(nok_per_eur):
+    since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:00Z")
+    now_h = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:00Z")
+    prices = read_entsoe("prices", 1)
+    flows = [r for r in read_entsoe("flows", 8) if r["time_utc"] >= since]
+    gen = [r for r in read_entsoe("generation", 8) if r["time_utc"] >= since]
+    load = read_entsoe("load", 2)
+    if not (prices or flows or gen or load):
+        return None
+
+    price_now = {r["zone"]: round(float(r["eur_mwh"]) * nok_per_eur / 1000, 3)
+                 for r in prices if r["time_utc"] == now_h} if nok_per_eur else {}
+    load_now = {}
+    for r in sorted(load, key=lambda r: r["time_utc"]):
+        load_now[r["zone"]] = {"t": r["time_utc"], "mw": int(r["mw"])}
+
+    mix = {}  # (time, zone) -> {kategori: MW}
+    for r in gen:
+        c = CAT_FOLD.get(r["type"], r["type"])
+        d = mix.setdefault((r["time_utc"], r["zone"]), {})
+        d[c] = d.get(c, 0) + int(r["mw"])
+    mix_latest = {}
+    for (t, z), d in sorted(mix.items()):
+        mix_latest[z] = {"t": t, "mw": d}
+
+    # Kraftmiks i import/eksport, enkel metode: kraften har avsenderområdets produksjonsmiks samme time
+    imp, exp, imp_zone, exp_zone, hours = {}, {}, {}, {}, set()
+    for r in flows:
+        a, b, v = r["from"], r["to"], float(r["mw"])
+        if b.startswith("NO"):
+            continue  # interne norske forbindelser
+        hours.add(r["time_utc"])
+        src, dst, mwh = (a, b, v) if v > 0 else (b, a, -v)
+        m = mix.get((r["time_utc"], src))
+        tot = sum(m.values()) if m else 0
+        bucket, by_zone, other = (exp, exp_zone, b) if v > 0 else (imp, imp_zone, b)
+        by_zone[other] = by_zone.get(other, 0) + mwh / 1000
+        if tot <= 0:
+            bucket["unknown"] = bucket.get("unknown", 0) + mwh / 1000
+            continue
+        for c, x in m.items():
+            bucket[c] = bucket.get(c, 0) + mwh * x / tot / 1000
+
+    r2 = lambda d: {k: round(v, 1) for k, v in sorted(d.items(), key=lambda kv: -kv[1])}
+    return {"price_now_nok": price_now, "load_now": load_now, "mix_latest": mix_latest,
+            "flows_hourly": [{"t": r["time_utc"], "from": r["from"], "to": r["to"], "mw": float(r["mw"])} for r in flows],
+            "trade_mix": {"hours": len(hours), "since": since, "import_gwh": r2(imp), "export_gwh": r2(exp),
+                          "import_by_zone": r2(imp_zone), "export_by_zone": r2(exp_zone)}}
+
+
 # ---------- latest.json for dashboardet ----------
 def read_csvs(folder, months):
     out = []
@@ -333,7 +406,8 @@ def build_latest(flow, nordic, situation, days_back=7):
               "flow_now": flow, "nordic_now": nordic, "flow_hourly": flow_hist,
               "prices": prices, "consumption_daily": cons, "norway_balance": nordic_hist,
               "reservoir": reservoir_summary(), "situation": situation,
-              "consumption_last_day": consumption_last_day()}
+              "consumption_last_day": consumption_last_day(),
+              "entsoe": entsoe_summary(nok_per_eur_now(months))}
     (DATA / "latest.json").write_text(json.dumps(latest, separators=(",", ":")), encoding="utf-8")
     print(f"latest.json skrevet ({len(flow_hist)} flyttimer, {len(prices)} priser, {len(cons)} forbruksdager)")
 
