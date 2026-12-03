@@ -422,48 +422,6 @@
  {
   "link": "NO2-DE",
   "direction": "NO2->DE",
-  "mrid": "Snr9Hrel5P16W3R0qTmbvQ",
-  "rev": 370,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-03T06:00Z",
-  "end": "2026-12-03T16:00Z",
-  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-03T06:00Z",
-    "2026-12-03T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "E8BQGm9uaLkci_ox3ZmpBg",
-  "rev": 9,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-03T06:00Z",
-  "end": "2026-12-03T16:00Z",
-  "asset": "TTG/380/MEHRINGEN-OVENSTAEDT/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-03T06:00Z",
-    "2026-12-03T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
   "mrid": "tkqi1rHTw1OA2uFGu5ALtA",
   "rev": 3,
   "cancelled": false,
@@ -478,48 +436,6 @@
    [
     "2026-12-03T06:00Z",
     "2026-12-03T17:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "6RQAIpy0bDJkxSOHe6KMQg",
-  "rev": 370,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-03T06:00Z",
-  "end": "2026-12-03T16:00Z",
-  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-03T06:00Z",
-    "2026-12-03T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "9ftYv43xAGVjuCYAatp9Tg",
-  "rev": 9,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-03T06:00Z",
-  "end": "2026-12-03T16:00Z",
-  "asset": "TTG/380/MEHRINGEN-OVENSTAEDT/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-03T06:00Z",
-    "2026-12-03T16:00Z",
     1444.0
    ]
   ]
