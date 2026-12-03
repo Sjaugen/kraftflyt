@@ -163,7 +163,10 @@ def fetch_all(start, end, upsert, data_dir, log, errors):
     def generation():
         def one(z):
             acc = {}
-            for attrs, pts in query({"documentType": "A75", "processType": "A16", "in_Domain": EIC[z]}, start, end):
+            series = query({"documentType": "A75", "processType": "A16", "in_Domain": EIC[z]}, start, end)
+            if not series or all("inBiddingZone_Domain.mRID" not in a for a, _ in series):
+                log(f"entsoe produksjon {z}: {len(series)} serier, eksempel {series[0][0] if series else '-'}")
+            for attrs, pts in series:
                 if "outBiddingZone_Domain.mRID" in attrs and "inBiddingZone_Domain.mRID" not in attrs:
                     continue
                 cat = PSR.get(attrs.get("psrType"), "other")
