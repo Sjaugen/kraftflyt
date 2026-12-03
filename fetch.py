@@ -13,11 +13,14 @@ Bruk:  python fetch.py               # vanlig kjøring (hvert 15. min)
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+import entsoe
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
@@ -370,6 +373,18 @@ def main():
         situation = fetch_situation()
     except Exception as e:
         errors.append(f"kraftsituasjon: {e!r}")
+
+    # ENTSO-E: én gang i timen (data publiseres med ca. 1 t forsinkelse), ved manuell kjøring og ved backfill
+    now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    manual = os.environ.get("GITHUB_EVENT_NAME", "workflow_dispatch") == "workflow_dispatch"
+    if not os.environ.get("ENTSOE_TOKEN"):
+        print("ENTSO-E: ENTSOE_TOKEN mangler, hopper over")
+    elif manual or args.backfill or datetime.now(timezone.utc).minute < 15:
+        start = now - timedelta(days=max(args.backfill, 2))
+        while start < now:  # i bolker på 7 dager for å holde svarene små
+            end = min(start + timedelta(days=7), now)
+            entsoe.fetch_all(start, end, upsert, DATA, print, errors)
+            start = end
 
     build_latest(flow, nordic, situation)
 

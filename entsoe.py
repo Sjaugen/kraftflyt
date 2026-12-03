@@ -1,0 +1,173 @@
+"""Henting fra ENTSO-E Transparency Platform (krever ENTSOE_TOKEN i miljøet).
+
+Lagrer dagsfiler (UTC-dato) under data/entsoe/<type>/YYYY-MM-DD.csv, slik at hver kjøring
+bare endrer de siste dagenes små filer i git.
+"""
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+
+API = "https://web-api.tp.entsoe.eu/api"
+EIC = {
+    "NO1": "10YNO-1--------2", "NO2": "10YNO-2--------T", "NO3": "10YNO-3--------J",
+    "NO4": "10YNO-4--------9", "NO5": "10Y1001A1001A48H",
+    "SE1": "10Y1001A1001A44P", "SE2": "10Y1001A1001A45N", "SE3": "10Y1001A1001A46L",
+    "FI": "10YFI-1--------U", "DK1": "10YDK-1--------W", "DE": "10Y1001A1001A82H", "NL": "10YNL----------L",
+}
+NO_ZONES = ["NO1", "NO2", "NO3", "NO4", "NO5"]
+NEIGHBOURS = ["SE1", "SE2", "SE3", "FI", "DK1", "DE", "NL"]  # GB mangler i ENTSO-E etter Brexit
+# Forbindelser (fra, til) som i Statnett-dataene; GB utelatt
+LINKS = [("NO1", "NO2"), ("NO1", "NO3"), ("NO1", "NO5"), ("NO1", "SE3"), ("NO2", "DE"), ("NO2", "DK1"),
+         ("NO2", "NL"), ("NO2", "NO5"), ("NO3", "NO4"), ("NO3", "NO5"), ("NO3", "SE2"), ("NO4", "FI"),
+         ("NO4", "SE1"), ("NO4", "SE2")]
+# ENTSO-E produksjonstyper (psrType) gruppert i kategorier
+PSR = {"B01": "bio", "B02": "coal", "B03": "coal", "B04": "gas", "B05": "coal", "B06": "oil", "B07": "oil",
+       "B08": "oil", "B09": "other", "B10": "hydro", "B11": "hydro", "B12": "hydro", "B13": "other",
+       "B14": "nuclear", "B15": "other", "B16": "solar", "B17": "other", "B18": "wind", "B19": "wind",
+       "B20": "other", "B25": "other"}
+RES = {"PT15M": timedelta(minutes=15), "PT30M": timedelta(minutes=30), "PT60M": timedelta(hours=1),
+       "P1D": timedelta(days=1), "P7D": timedelta(days=7)}
+
+
+def _local(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
+def _find(el, name):
+    for c in el.iter():
+        if _local(c.tag) == name:
+            return c
+    return None
+
+
+def _ts(s):
+    return datetime.strptime(s, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+
+
+def query(params, start, end):
+    """Returnerer liste av (attributter, [(tid_utc, verdi)]) per TimeSeries. Tom liste hvis ingen data."""
+    p = {"securityToken": os.environ["ENTSOE_TOKEN"], **params,
+         "periodStart": start.strftime("%Y%m%d%H%M"), "periodEnd": end.strftime("%Y%m%d%H%M")}
+    url = API + "?" + urllib.parse.urlencode(p)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=90) as r:
+                body = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            body = e.read()
+            if e.code == 429 or e.code >= 500:
+                time.sleep(5 * (attempt + 1))
+                continue
+            break
+    root = ET.fromstring(body)
+    if _local(root.tag) == "Acknowledgement_MarketDocument":
+        text = (_find(root, "text").text or "") if _find(root, "text") is not None else ""
+        if "No matching data" in text:
+            return []
+        raise RuntimeError(f"ENTSO-E: {text.strip()[:200]}")
+    out = []
+    for ts in (c for c in root if _local(c.tag) == "TimeSeries"):
+        attrs = {}
+        for c in ts.iter():
+            n = _local(c.tag)
+            if n in ("in_Domain.mRID", "out_Domain.mRID", "inBiddingZone_Domain.mRID",
+                     "outBiddingZone_Domain.mRID", "psrType", "curveType"):
+                attrs[n] = c.text
+        points = []
+        for per in (c for c in ts if _local(c.tag) == "Period"):
+            ti = _find(per, "timeInterval")
+            t0, t1 = _ts(_find(ti, "start").text), _ts(_find(ti, "end").text)
+            step = RES[_find(per, "resolution").text]
+            vals = {}
+            for pt in (c for c in per if _local(c.tag) == "Point"):
+                pos = int(_find(pt, "position").text)
+                v = _find(pt, "price.amount")
+                v = v if v is not None else _find(pt, "quantity")
+                vals[pos] = float(v.text)
+            # Kurvetype A03: posisjoner kan mangle når verdien er lik forrige -> fyll fremover
+            n = round((t1 - t0) / step)
+            last = None
+            for pos in range(1, n + 1):
+                last = vals.get(pos, last)
+                if last is not None:
+                    points.append((t0 + step * (pos - 1), last))
+        out.append((attrs, points))
+    return out
+
+
+def hourly(points):
+    """Snitt per time (MW-verdier / priser) fra 15-min eller timesoppløsning."""
+    acc = {}
+    for t, v in points:
+        h = t.replace(minute=0)
+        acc.setdefault(h, []).append(v)
+    return {h: sum(v) / len(v) for h, v in acc.items()}
+
+
+def fetch_all(start, end, upsert, data_dir, log, errors):
+    """Henter priser, forbruk, produksjon per type og fysisk flyt for [start, end)."""
+    def save(kind, header, keys, rows):
+        by_day = {}
+        for r in rows:
+            by_day.setdefault(r["time_utc"][:10], []).append(r)
+        return sum(upsert(data_dir / "entsoe" / kind / f"{d}.csv", header, keys, rs) for d, rs in by_day.items())
+
+    def iso(t):
+        return t.strftime("%Y-%m-%dT%H:%MZ")
+
+    def run(name, fn):
+        try:
+            fn()
+        except Exception as e:
+            errors.append(f"entsoe {name}: {e!r}")
+
+    # Priser (day-ahead), EUR/MWh per time; inkluderer morgendagen
+    def prices():
+        rows = []
+        for z in NO_ZONES + NEIGHBOURS:
+            for _, pts in query({"documentType": "A44", "in_Domain": EIC[z], "out_Domain": EIC[z]},
+                                start, end + timedelta(days=1)):
+                rows += [{"time_utc": iso(h), "zone": z, "eur_mwh": round(v, 2)} for h, v in hourly(pts).items()]
+        log(f"entsoe priser: {len(rows)} timer, {save('prices', ['time_utc', 'zone', 'eur_mwh'], ['time_utc', 'zone'], rows)} nye/endrede")
+
+    # Faktisk forbruk per prisområde (MW, timesnitt)
+    def load():
+        rows = []
+        for z in NO_ZONES + NEIGHBOURS:
+            for _, pts in query({"documentType": "A65", "processType": "A16", "outBiddingZone_Domain": EIC[z]}, start, end):
+                rows += [{"time_utc": iso(h), "zone": z, "mw": round(v)} for h, v in hourly(pts).items()]
+        log(f"entsoe forbruk: {len(rows)} timer, {save('load', ['time_utc', 'zone', 'mw'], ['time_utc', 'zone'], rows)} nye/endrede")
+
+    # Produksjon per kategori (MW, timesnitt); serier med outBiddingZone er forbruk (pumping) og hoppes over
+    def generation():
+        rows = []
+        for z in NO_ZONES + NEIGHBOURS:
+            acc = {}
+            for attrs, pts in query({"documentType": "A75", "processType": "A16", "in_Domain": EIC[z]}, start, end):
+                if "outBiddingZone_Domain.mRID" in attrs and "inBiddingZone_Domain.mRID" not in attrs:
+                    continue
+                cat = PSR.get(attrs.get("psrType"), "other")
+                for h, v in hourly(pts).items():
+                    acc[(h, cat)] = acc.get((h, cat), 0) + v
+            rows += [{"time_utc": iso(h), "zone": z, "type": c, "mw": round(v)} for (h, c), v in acc.items()]
+        log(f"entsoe produksjon: {len(rows)} rader, {save('generation', ['time_utc', 'zone', 'type', 'mw'], ['time_utc', 'zone', 'type'], rows)} nye/endrede")
+
+    # Fysisk flyt per forbindelse: mw > 0 = fra 'from' til 'to' (samme fortegn som Statnett-filene)
+    def flows():
+        rows = []
+        for a, b in LINKS:
+            net = {}
+            for src, dst, sign in ((a, b, 1), (b, a, -1)):
+                for _, pts in query({"documentType": "A11", "out_Domain": EIC[src], "in_Domain": EIC[dst]}, start, end):
+                    for h, v in hourly(pts).items():
+                        net[h] = net.get(h, 0) + sign * v
+            rows += [{"time_utc": iso(h), "from": a, "to": b, "mw": round(v)} for h, v in net.items()]
+        log(f"entsoe flyt: {len(rows)} timer, {save('flows', ['time_utc', 'from', 'to', 'mw'], ['time_utc', 'from', 'to'], rows)} nye/endrede")
+
+    for name, fn in [("priser", prices), ("forbruk", load), ("produksjon", generation), ("flyt", flows)]:
+        run(name, fn)

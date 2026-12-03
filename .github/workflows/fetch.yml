@@ -29,6 +29,8 @@ jobs:
       - name: Hent data
         id: fetch
         run: python fetch.py --backfill "${{ github.event.inputs.backfill || 0 }}"
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
       # Lagre det som ble hentet også om én kilde feilet; jobben markeres likevel som feilet.
       - name: Commit data
         if: always()
