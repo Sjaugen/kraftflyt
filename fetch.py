@@ -337,6 +337,47 @@ def nok_per_eur_now(months):
     return float(r["nok_per_kwh"]) / float(r["eur_per_kwh"])
 
 
+# Maks markedskapasitet per retning (MW), ENTSO-E/Nord Pool «Maximum NTC» fra 1.1.2024. Samme tall som CAP i index.html.
+CAP_MAX = {"NO1>SE3": 2145, "SE3>NO1": 2095, "NO3>SE2": 600, "SE2>NO3": 1000, "NO4>SE1": 700, "SE1>NO4": 600,
+           "NO4>SE2": 250, "SE2>NO4": 300, "NO2>DK1": 1632, "DK1>NO2": 1632, "NO2>DE": 1444, "DE>NO2": 1444,
+           "NO2>NL": 723, "NL>NO2": 723}
+
+
+def cable_limits(flows, now_h, margin=50):
+    """Gjør ENTSO-E-utkoblingsmeldingene om til faktiske begrensninger på utenlandsforbindelsene.
+    Hopper over meldinger som ikke senker kapasiteten (f.eks. tyske linjer med full NTC), og aktive meldinger
+    som målt flyt siden start motsier (flyt over oppgitt kapasitet = tallet gjelder ikke grensen)."""
+    path = DATA / "entsoe" / "outages.json"
+    if not path.exists():
+        return {"limits": None, "cap_now": {}}
+    seen = {}
+    for r in flows:
+        mw = float(r["mw"])
+        d = f"{r['from']}>{r['to']}" if mw >= 0 else f"{r['to']}>{r['from']}"
+        seen.setdefault(d, []).append((r["time_utc"], abs(mw)))
+    merged, cap_now, dropped = {}, {}, 0
+    for o in json.loads(path.read_text(encoding="utf-8")):
+        d = o["direction"].replace("->", ">")
+        active = (o["start"] or "") <= now_h
+        avail = o.get("available_now") if active else o["available_mw"]
+        if d not in CAP_MAX or avail is None or avail >= CAP_MAX[d] - margin:
+            continue
+        if active and max((mw for t, mw in seen.get(d, []) if t >= (o["start"] or "")), default=0) > avail + margin:
+            dropped += 1
+            continue
+        if active:
+            cap_now[d] = min(cap_now.get(d, avail), avail)
+        k = (o["link"], o["start"], o["end"], avail)
+        m = merged.setdefault(k, {"link": o["link"], "start": o["start"], "end": o["end"], "available_mw": avail,
+                                  "active": active, "type": o["type"], "dirs": [], "assets": [], "reason": o["reason"]})
+        if o["direction"] not in m["dirs"]:
+            m["dirs"].append(o["direction"])
+        if o["asset"] and o["asset"] not in m["assets"]:
+            m["assets"].append(o["asset"])
+    print(f"kabelbegrensninger: {len(merged)} gjeldende/kommende, {dropped} meldinger motsagt av målt flyt og utelatt")
+    return {"limits": sorted(merged.values(), key=lambda m: (m["start"] or "", m["link"])), "cap_now": cap_now}
+
+
 def entsoe_summary(nok_per_eur):
     since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:00Z")
     now_h = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:00Z")
@@ -388,8 +429,7 @@ def entsoe_summary(nok_per_eur):
     return {"price_now_nok": price_now, "load_now": load_now, "mix_latest": mix_latest,
             "flows_hourly": [{"t": r["time_utc"], "from": r["from"], "to": r["to"], "mw": float(r["mw"])} for r in flows],
             "trade_mix": {"hours": len(hours), "since": since, "import": r2(imp), "export": r2(exp)},
-            "outages": json.loads((DATA / "entsoe" / "outages.json").read_text(encoding="utf-8"))
-            if (DATA / "entsoe" / "outages.json").exists() else None}
+            **cable_limits(flows, now_h)}
 
 
 # ---------- latest.json for dashboardet ----------

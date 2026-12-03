@@ -393,9 +393,9 @@ const CAP = {
 };
 const CABLE = { "NO2-DK1": "Skagerrak", "NO2-DE": "NordLink", "NO2-NL": "NorNed", "NO2-EN": "North Sea Link", "NO1-SE3": "Hasle" };
 const FULL = 0.95;
-function activeOutages(E, link) {
-  const now = new Date().toISOString().slice(0, 16) + "Z";
-  return ((E && E.outages) || []).filter(o => o.link === link && (!o.start || o.start <= now) && (!o.end || o.end > now));
+const limitTime = t => t ? osloTime(new Date(t.replace("Z", ":00Z")), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "ukjent";
+function activeLimits(E, link) {
+  return ((E && E.limits) || []).filter(o => o.link === link && o.active);
 }
 function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0, E = null) {
   const net = netByArea(flows), maxAbs = Math.max(1, ...flows.map(f => Math.abs(f.mw)));
@@ -427,9 +427,11 @@ function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0, E
     const mw = Math.abs(f.mw), zero = mw < (unit === "MW" ? 1 : 0.05), w = zero ? 1 : 1.5 + 6 * mw / maxAbs;
     const g = el("g", {}, svg);
     // Utnyttelse av maks kapasitet i flytretningen (bare for øyeblikksbildet i MW)
-    const dirKey = f.mw >= 0 ? `${f.from}>${f.to}` : `${f.to}>${f.from}`, cap = CAP[dirKey];
-    const util = unit === "MW" && cap && !zero ? mw / cap : null, full = util != null && util >= FULL;
-    const link = `${f.from}-${f.to}`, out = activeOutages(E, link), foreign = !f.to.startsWith("NO");
+    // Utnyttelse regnes mot kapasiteten som er tilgjengelig nå (redusert ved meldte utkoblinger), ellers maks
+    const dirKey = f.mw >= 0 ? `${f.from}>${f.to}` : `${f.to}>${f.from}`, capMax = CAP[dirKey];
+    const capNow = E && E.cap_now && E.cap_now[dirKey] != null ? E.cap_now[dirKey] : capMax;
+    const util = unit === "MW" && capNow && !zero ? mw / capNow : null, full = util != null && util >= FULL;
+    const link = `${f.from}-${f.to}`, out = activeLimits(E, link), foreign = !f.to.startsWith("NO");
     if (full) anyFull = true;
     el("line", { x1: src[0] + ux * rs, y1: src[1] + uy * rs, x2: dst[0] - ux * (rd + 6), y2: dst[1] - uy * (rd + 6),
       stroke: full ? "#f18a59" : "var(--edge)", "stroke-width": w, "stroke-dasharray": zero ? "4 4" : null,
@@ -439,8 +441,8 @@ function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0, E
     lbl.textContent = (out.length ? "⚠ " : "") + fmt(mw, digits) + (util != null && foreign ? ` · ${fmt(Math.min(util, 1) * 100)} %` : "");
     const hit = el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "transparent", "stroke-width": 18 }, g);
     const desc = zero ? "Ingen flyt" : `${f.mw >= 0 ? f.from : f.to} → ${f.mw >= 0 ? f.to : f.from}: <b>${fmt(mw, digits)}</b> ${unit}`;
-    const capHtml = cap && unit === "MW" ? `<div>Maks kapasitet denne retningen: ${fmt(cap)} MW${util != null ? ` – utnyttet <b>${fmt(util * 100)} %</b>` : ""}</div>` : "";
-    const outHtml = out.map(o => `<div style="margin-top:4px">⚠ ${o.type === "planlagt" ? "Planlagt utkobling/reduksjon" : "Feil/uforutsett"} ${o.direction.replace("->", "→")}: tilgjengelig ${o.available_mw != null ? fmt(o.available_mw) + " MW" : "ukjent"}${o.end ? ", til " + osloTime(new Date(o.end.replace("Z", ":00Z")), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</div>`).join("");
+    const capHtml = capMax && unit === "MW" ? `<div>Kapasitet denne retningen: ${capNow !== capMax ? `<b>${fmt(capNow)} MW nå</b> (redusert fra ${fmt(capMax)})` : `${fmt(capMax)} MW`}${util != null ? ` – utnyttet <b>${fmt(Math.min(util, 1) * 100)} %</b>` : ""}</div>` : "";
+    const outHtml = out.map(o => `<div style="margin-top:4px">⚠ ${o.type === "planlagt" ? "Planlagt arbeid" : "Feil"} (${o.dirs.length > 1 ? "begge retninger" : o.dirs[0].replace("->", "→")}): maks ${fmt(o.available_mw)} MW til ${limitTime(o.end)}</div>`).join("");
     hit.addEventListener("mousemove", ev => showTip(`<div>${CABLE[link] ? CABLE[link] + " (" + f.from + "–" + f.to + ")" : f.from + "–" + f.to}</div><div>${desc}</div>` + capHtml + outHtml, ev));
     hit.addEventListener("mouseleave", hideTip);
   }
@@ -488,7 +490,7 @@ function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0, E
     `<span><i class="sq" style="background:${mixColor(0)}"></i>lavest pris (${fmt(pmin, 2)} kr)</span>` +
     `<span><i class="sq" style="background:${mixColor(1)}"></i>høyest pris (${fmt(pmax, 2)} kr)</span>` +
     (Object.keys(allPrice).some(k => !k.startsWith("NO")) ? `<span><i class="sq" style="background:var(--node-neutral)"></i>ingen pris (GB)</span>` : `<span><i class="sq" style="background:var(--node-neutral)"></i>naboland (pris ikke hentet)</span>`) +
-    (unit === "MW" ? `<span><i style="background:#f18a59"></i>≥ ${FULL * 100} % av maks kapasitet${anyFull ? "" : " (ingen nå)"}</span>` : "") +
+    (unit === "MW" ? `<span><i style="background:#f18a59"></i>≥ ${FULL * 100} % av tilgjengelig kapasitet${anyFull ? "" : " (ingen nå)"}</span>` : "") +
     (useLive ? `<span>Ringstørrelse = forbruk siste time (ENTSO-E)</span>` : consDay ? `<span>Ringstørrelse = forbruk ${new Date(consDay.day + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "short" })} (Elhub)</span>` : "") +
     (situation && situation.length ? `<span>Kraftsituasjon (Statnett): ${situation.every(s => s.situation.toLowerCase() === "normal") ? "normal i alle områder" : "avvik markert med ⚠"}</span>` : "");
   document.getElementById("flowTable").innerHTML = `<tr><th>Forbindelse</th><th>Retning</th><th class=n>${unit}</th></tr>` +
@@ -565,17 +567,19 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
   });
   mapViews.now();
 
-  // Meldte utkoblinger/reduksjoner på utenlandsforbindelsene (ENTSO-E), nå og neste 30 dager
-  const outEl = document.getElementById("outages"), outs = E && E.outages;
-  if (outs) {
-    const when = t => t ? osloTime(new Date(t.replace("Z", ":00Z")), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "?";
-    const nowIso = new Date().toISOString().slice(0, 16) + "Z";
-    outEl.innerHTML = outs.length
-      ? "<b>Meldte utkoblinger og reduksjoner (ENTSO-E):</b>" + outs.map(o => {
-          const name = CABLE[o.link] || o.asset || o.link, active = (!o.start || o.start <= nowIso);
-          return `<div>${active ? "⚠ <b>Nå:</b>" : "Kommer:"} ${name} ${o.direction.replace("->", "→")} – ${o.type}, tilgjengelig ${o.available_mw != null ? fmt(o.available_mw) + " MW" : "ukjent"}, ${when(o.start)} til ${when(o.end)}${o.reason ? ` <span style="color:var(--text-secondary)">(${o.reason})</span>` : ""}</div>`;
-        }).join("") + `<div style="color:var(--text-secondary)">Englandskabelen (North Sea Link) er ikke dekket – den fins ikke hos ENTSO-E.</div>`
-      : `<span style="color:var(--text-secondary)">Ingen meldte utkoblinger på utenlandsforbindelsene neste 30 dager (ENTSO-E; Englandskabelen ikke dekket).</span>`;
+  // Meldte begrensninger på utenlandsforbindelsene (ENTSO-E), nå og neste 30 dager
+  const outEl = document.getElementById("outages"), lims = E && E.limits;
+  if (lims) {
+    const row = o => {
+      const name = CABLE[o.link] || o.link, dir = o.dirs.length > 1 ? "begge retninger" : o.dirs[0].replace("->", " → ");
+      const capMax = CAP[o.dirs[0].replace("->", ">")];
+      return `<li>${name} (${dir}): <b>maks ${fmt(o.available_mw)} MW</b> av ${fmt(capMax)}${o.active ? "" : `, ${limitTime(o.start)}`} til ${limitTime(o.end)} <span style="color:var(--text-secondary)">– ${o.type}${o.assets.length ? ", " + o.assets.join(", ") : ""}</span></li>`;
+    };
+    const now = lims.filter(o => o.active), soon = lims.filter(o => !o.active);
+    outEl.innerHTML = `<details${now.length ? " open" : ""}><summary><b>Begrensninger på utenlandskablene</b> (meldt til ENTSO-E): ${now.length ? `⚠ ${now.length} nå` : "ingen nå"}, ${soon.length} kommende neste 30 dager</summary>` +
+      (now.length ? `<div style="margin-top:6px">Nå:</div><ul style="margin:2px 0 0 18px;padding:0">${now.map(row).join("")}</ul>` : "") +
+      (soon.length ? `<details style="margin-top:6px"><summary>Kommende (${soon.length})</summary><ul style="margin:2px 0 0 18px;padding:0">${soon.map(row).join("")}</ul></details>` : "") +
+      `<div style="color:var(--text-secondary);margin-top:6px">Meldinger som ikke senker kapasiteten, eller som målt flyt viser ikke gjelder, er utelatt. Englandskabelen er ikke dekket (ikke i ENTSO-E).</div></details>`;
   }
 
   // Priser
