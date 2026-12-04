@@ -171,11 +171,11 @@
   "link": "NO1-SE3",
   "direction": "SE3->NO1",
   "mrid": "TGM8gUnET_IuuldVlJK5Mw",
-  "rev": 1,
+  "rev": 2,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-11-02T07:00Z",
-  "end": "2026-12-04T15:00Z",
+  "end": "2026-12-04T16:00Z",
   "asset": "N 420 Sykkylven-Orsta",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 1895.0,
@@ -183,7 +183,7 @@
   "periods": [
    [
     "2026-11-02T07:00Z",
-    "2026-12-04T15:00Z",
+    "2026-12-04T16:00Z",
     1895.0
    ]
   ]
@@ -192,11 +192,11 @@
   "link": "NO3-SE2",
   "direction": "SE2->NO3",
   "mrid": "T4O_Cmrye_aEo7cY7nT8QA",
-  "rev": 1,
+  "rev": 2,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-11-02T07:00Z",
-  "end": "2026-12-04T15:00Z",
+  "end": "2026-12-04T16:00Z",
   "asset": "N 420 Sykkylven-Orsta",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 700.0,
@@ -204,7 +204,7 @@
   "periods": [
    [
     "2026-11-02T07:00Z",
-    "2026-12-04T15:00Z",
+    "2026-12-04T16:00Z",
     700.0
    ]
   ]
@@ -458,48 +458,6 @@
     "2026-12-04T06:00Z",
     "2026-12-04T17:00Z",
     1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
-  "mrid": "y-ZgB-JwCGGR73_VOBQkeQ",
-  "rev": 3,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T11:00Z",
-  "end": "2026-12-04T15:00Z",
-  "asset": "Skagerrak 4",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-04T11:00Z",
-    "2026-12-04T15:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "XBwKVykJxAuWkYZr5nQY4w",
-  "rev": 3,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T11:00Z",
-  "end": "2026-12-04T15:00Z",
-  "asset": "Skagerrak 4",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-04T11:00Z",
-    "2026-12-04T15:00Z",
-    472.0
    ]
   ]
  },
