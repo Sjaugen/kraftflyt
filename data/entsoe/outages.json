@@ -378,48 +378,6 @@
   ]
  },
  {
-  "link": "NO2-NL",
-  "direction": "NO2->NL",
-  "mrid": "CGw988KCbnL2tAPCQHoFJw",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-02T16:00Z",
-  "end": "2026-12-04T11:00Z",
-  "asset": "Feda - Eemshaven",
-  "reason": "maintenance",
-  "available_mw": 0.0,
-  "available_now": 0.0,
-  "periods": [
-   [
-    "2026-12-02T16:00Z",
-    "2026-12-04T11:00Z",
-    0.0
-   ]
-  ]
- },
- {
-  "link": "NO2-NL",
-  "direction": "NL->NO2",
-  "mrid": "tCPM8iRkqCjybghHVtQAWw",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-02T16:00Z",
-  "end": "2026-12-04T11:00Z",
-  "asset": "Feda - Eemshaven",
-  "reason": "maintenance",
-  "available_mw": 0.0,
-  "available_now": 0.0,
-  "periods": [
-   [
-    "2026-12-02T16:00Z",
-    "2026-12-04T11:00Z",
-    0.0
-   ]
-  ]
- },
- {
   "link": "NO2-DE",
   "direction": "NO2->DE",
   "mrid": "_e_tEn55_U6r_B9VdAtgXg",
@@ -506,90 +464,6 @@
  {
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
-  "mrid": "rMu_ZN3WYxZpjyAODRNp_Q",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T07:00Z",
-  "end": "2026-12-04T11:00Z",
-  "asset": "S Kristian PT4 Transformator",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-04T07:00Z",
-    "2026-12-04T11:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
-  "mrid": "PR82NpIBWX_ufs4qlvnFWg",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T07:00Z",
-  "end": "2026-12-04T11:00Z",
-  "asset": "S Dc Kristiansand-Tjele-4",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-04T07:00Z",
-    "2026-12-04T11:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "VwugSUzWCRq_bZo2BqJozw",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T07:00Z",
-  "end": "2026-12-04T11:00Z",
-  "asset": "S Kristian PT4 Transformator",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-04T07:00Z",
-    "2026-12-04T11:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "evQlSRXO9jxCP15KUv9RSA",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T07:00Z",
-  "end": "2026-12-04T11:00Z",
-  "asset": "S Dc Kristiansand-Tjele-4",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-04T07:00Z",
-    "2026-12-04T11:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
   "mrid": "y-ZgB-JwCGGR73_VOBQkeQ",
   "rev": 3,
   "cancelled": false,
@@ -599,7 +473,7 @@
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-04T11:00Z",
@@ -620,7 +494,7 @@
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-04T11:00Z",
@@ -641,7 +515,7 @@
   "asset": "Feda - Eemshaven",
   "reason": "Reduced capacity",
   "available_mw": 600.0,
-  "available_now": null,
+  "available_now": 600.0,
   "periods": [
    [
     "2026-12-04T11:00Z",
@@ -662,7 +536,7 @@
   "asset": "Feda - Eemshaven",
   "reason": "Reduced capacity",
   "available_mw": 600.0,
-  "available_now": null,
+  "available_now": 600.0,
   "periods": [
    [
     "2026-12-04T11:00Z",
