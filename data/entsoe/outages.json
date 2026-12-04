@@ -252,48 +252,6 @@
   ]
  },
  {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "Q1wv6Sl9S5aFJu0KAOUIwA",
-  "rev": 4,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T06:00Z",
-  "end": "2026-12-04T17:00Z",
-  "asset": "TTG/380/LANDESBERGEN-OHLENSEHLEN/1",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-04T06:00Z",
-    "2026-12-04T17:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "Z0FkWzSyfg7WTDggXyyABQ",
-  "rev": 4,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T06:00Z",
-  "end": "2026-12-04T17:00Z",
-  "asset": "TTG/380/LANDESBERGEN-OHLENSEHLEN/1",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-04T06:00Z",
-    "2026-12-04T17:00Z",
-    1444.0
-   ]
-  ]
- },
- {
   "link": "NO2-NL",
   "direction": "NO2->NL",
   "mrid": "0Lhlb8rWy8RmDx65pdvz_A",
