@@ -1533,27 +1533,6 @@
   ]
  },
  {
-  "link": "NO1-SE3",
-  "direction": "NO1->SE3",
-  "mrid": "jyZv0KDlHh9eKS6heoymiw",
-  "rev": 2,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-10T07:00Z",
-  "end": "2026-12-11T15:00Z",
-  "asset": "Hallsberg-Timmersdala",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 900.0,
-  "available_now": null,
-  "periods": [
-   [
-    "2026-12-10T07:00Z",
-    "2026-12-11T15:00Z",
-    900.0
-   ]
-  ]
- },
- {
   "link": "NO2-DE",
   "direction": "NO2->DE",
   "mrid": "QGPgjeqwFKAUxFrgDYuSEA",
@@ -1634,6 +1613,27 @@
     "2026-12-11T06:00Z",
     "2026-12-11T16:00Z",
     1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO1-SE3",
+  "direction": "NO1->SE3",
+  "mrid": "jyZv0KDlHh9eKS6heoymiw",
+  "rev": 3,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T07:00Z",
+  "end": "2026-12-11T15:00Z",
+  "asset": "Hallsberg-Timmersdala",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 900.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T07:00Z",
+    "2026-12-11T15:00Z",
+    900.0
    ]
   ]
  },
