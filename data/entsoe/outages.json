@@ -431,7 +431,7 @@
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-04T06:00Z",
@@ -452,7 +452,7 @@
   "asset": "TTG/380/LANDESBERGEN-OHLENSEHLEN/1",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-04T06:00Z",
@@ -473,7 +473,7 @@
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-04T06:00Z",
@@ -494,7 +494,7 @@
   "asset": "TTG/380/LANDESBERGEN-OHLENSEHLEN/1",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-04T06:00Z",
