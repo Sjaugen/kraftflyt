@@ -126,90 +126,6 @@
   ]
  },
  {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "3rx83WfBm13RsQrR4zVDsQ",
-  "rev": 68,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-09-24T05:00Z",
-  "end": "2026-12-04T16:00Z",
-  "asset": "TTG/380/CONNEFORDE-FEDDERWARDEN/GN",
-  "reason": null,
-  "available_mw": 0.0,
-  "available_now": 0.0,
-  "periods": [
-   [
-    "2026-09-24T05:00Z",
-    "2026-12-04T16:00Z",
-    0.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "uXHU-p7EJdCxsjawnrHWnQ",
-  "rev": 68,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-09-24T05:00Z",
-  "end": "2026-12-04T16:00Z",
-  "asset": "TTG/380/CONNEFORDE-FEDDERWARDEN/GN",
-  "reason": null,
-  "available_mw": 0.0,
-  "available_now": 0.0,
-  "periods": [
-   [
-    "2026-09-24T05:00Z",
-    "2026-12-04T16:00Z",
-    0.0
-   ]
-  ]
- },
- {
-  "link": "NO1-SE3",
-  "direction": "SE3->NO1",
-  "mrid": "TGM8gUnET_IuuldVlJK5Mw",
-  "rev": 2,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-11-02T07:00Z",
-  "end": "2026-12-04T16:00Z",
-  "asset": "N 420 Sykkylven-Orsta",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 1895.0,
-  "available_now": 1895.0,
-  "periods": [
-   [
-    "2026-11-02T07:00Z",
-    "2026-12-04T16:00Z",
-    1895.0
-   ]
-  ]
- },
- {
-  "link": "NO3-SE2",
-  "direction": "SE2->NO3",
-  "mrid": "T4O_Cmrye_aEo7cY7nT8QA",
-  "rev": 2,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-11-02T07:00Z",
-  "end": "2026-12-04T16:00Z",
-  "asset": "N 420 Sykkylven-Orsta",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 700.0,
-  "available_now": 700.0,
-  "periods": [
-   [
-    "2026-11-02T07:00Z",
-    "2026-12-04T16:00Z",
-    700.0
-   ]
-  ]
- },
- {
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
   "mrid": "5mqRxLxSwFeiFfQsTEOxpg",
@@ -296,48 +212,6 @@
  {
   "link": "NO2-DE",
   "direction": "NO2->DE",
-  "mrid": "yZSq3qoGvLhafnzIo2fd7A",
-  "rev": 12,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-11-30T07:00Z",
-  "end": "2026-12-04T16:00Z",
-  "asset": "50H-TTG/380/KRUEMMEL 50H-KRUEMMEL TTG/993",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-11-30T07:00Z",
-    "2026-12-04T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "PR9yV8usruj2gNW1EmO06A",
-  "rev": 12,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-11-30T07:00Z",
-  "end": "2026-12-04T16:00Z",
-  "asset": "50H-TTG/380/KRUEMMEL 50H-KRUEMMEL TTG/993",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-11-30T07:00Z",
-    "2026-12-04T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
   "mrid": "RP1oF1PjVoNQUh3g1es3XQ",
   "rev": 10,
   "cancelled": false,
@@ -380,27 +254,6 @@
  {
   "link": "NO2-DE",
   "direction": "NO2->DE",
-  "mrid": "_e_tEn55_U6r_B9VdAtgXg",
-  "rev": 371,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T06:00Z",
-  "end": "2026-12-04T16:00Z",
-  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-04T06:00Z",
-    "2026-12-04T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
   "mrid": "Q1wv6Sl9S5aFJu0KAOUIwA",
   "rev": 4,
   "cancelled": false,
@@ -415,27 +268,6 @@
    [
     "2026-12-04T06:00Z",
     "2026-12-04T17:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "3evu_6_Edj7OO_4c2iEzfA",
-  "rev": 371,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-04T06:00Z",
-  "end": "2026-12-04T16:00Z",
-  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-04T06:00Z",
-    "2026-12-04T16:00Z",
     1444.0
    ]
   ]
