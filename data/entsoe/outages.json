@@ -45,7 +45,7 @@
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
   "mrid": "x-YvEQeHQnfpSe9o4irWKw",
-  "rev": 28,
+  "rev": 29,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-09-01T06:00Z",
@@ -66,7 +66,7 @@
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
   "mrid": "6-jVYtij1SOMdrYfALa2xg",
-  "rev": 28,
+  "rev": 29,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-09-01T06:00Z",
@@ -87,7 +87,7 @@
   "link": "NO2-DK1",
   "direction": "DK1->NO2",
   "mrid": "OXe03NvQ0KuNfcoD7vk5dg",
-  "rev": 26,
+  "rev": 27,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-09-01T06:00Z",
@@ -108,7 +108,7 @@
   "link": "NO2-DK1",
   "direction": "DK1->NO2",
   "mrid": "Nl9Pjb9_z9ZKjMVURCduqQ",
-  "rev": 26,
+  "rev": 27,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-09-01T06:00Z",
@@ -129,11 +129,11 @@
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
   "mrid": "5mqRxLxSwFeiFfQsTEOxpg",
-  "rev": 5,
+  "rev": 6,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-11-06T13:00Z",
-  "end": "2026-12-07T15:00Z",
+  "end": "2026-12-09T15:00Z",
   "asset": "Skagerrak 3",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 1139.0,
@@ -141,7 +141,7 @@
   "periods": [
    [
     "2026-11-06T13:00Z",
-    "2026-12-07T15:00Z",
+    "2026-12-09T15:00Z",
     1139.0
    ]
   ]
@@ -150,11 +150,11 @@
   "link": "NO2-DK1",
   "direction": "DK1->NO2",
   "mrid": "ok0RCoQt-v3UiPur18jidw",
-  "rev": 5,
+  "rev": 6,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-11-06T13:00Z",
-  "end": "2026-12-07T15:00Z",
+  "end": "2026-12-09T15:00Z",
   "asset": "Skagerrak 3",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 1139.0,
@@ -162,7 +162,7 @@
   "periods": [
    [
     "2026-11-06T13:00Z",
-    "2026-12-07T15:00Z",
+    "2026-12-09T15:00Z",
     1139.0
    ]
   ]
@@ -1025,6 +1025,132 @@
     "2026-12-09T06:00Z",
     "2026-12-09T16:00Z",
     1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DK1",
+  "direction": "NO2->DK1",
+  "mrid": "2KaX5M-NvoAXZFS1bxPFXg",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T07:00Z",
+  "end": "2026-12-09T11:00Z",
+  "asset": "S Kristian PT4 Transformator",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T07:00Z",
+    "2026-12-09T11:00Z",
+    472.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DK1",
+  "direction": "NO2->DK1",
+  "mrid": "10suH00Rf2c2YBVf7-qksg",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T07:00Z",
+  "end": "2026-12-09T11:00Z",
+  "asset": "S Dc Kristiansand-Tjele-4",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T07:00Z",
+    "2026-12-09T11:00Z",
+    472.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DK1",
+  "direction": "DK1->NO2",
+  "mrid": "oj4bRrao3B_NEaedkiKdlA",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T07:00Z",
+  "end": "2026-12-09T11:00Z",
+  "asset": "S Kristian PT4 Transformator",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T07:00Z",
+    "2026-12-09T11:00Z",
+    472.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DK1",
+  "direction": "DK1->NO2",
+  "mrid": "VSXKz60pWXulgnvk9blXpw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T07:00Z",
+  "end": "2026-12-09T11:00Z",
+  "asset": "S Dc Kristiansand-Tjele-4",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T07:00Z",
+    "2026-12-09T11:00Z",
+    472.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DK1",
+  "direction": "NO2->DK1",
+  "mrid": "q79GjtFgmYOYhTWPOfw77Q",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T11:00Z",
+  "end": "2026-12-09T15:00Z",
+  "asset": "Skagerrak 4",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T11:00Z",
+    "2026-12-09T15:00Z",
+    472.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DK1",
+  "direction": "DK1->NO2",
+  "mrid": "f-DE0AT3dXjayG7PolLYoA",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-09T11:00Z",
+  "end": "2026-12-09T15:00Z",
+  "asset": "Skagerrak 4",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 472.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-09T11:00Z",
+    "2026-12-09T15:00Z",
+    472.0
    ]
   ]
  },
