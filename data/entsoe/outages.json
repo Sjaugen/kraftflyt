@@ -45,11 +45,11 @@
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
   "mrid": "x-YvEQeHQnfpSe9o4irWKw",
-  "rev": 27,
+  "rev": 28,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-09-01T06:00Z",
-  "end": "2026-12-07T15:00Z",
+  "end": "2026-12-09T15:00Z",
   "asset": "S Kristian PT32 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 953.0,
@@ -57,7 +57,7 @@
   "periods": [
    [
     "2026-09-01T06:00Z",
-    "2026-12-07T15:00Z",
+    "2026-12-09T15:00Z",
     953.0
    ]
   ]
@@ -66,11 +66,11 @@
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
   "mrid": "6-jVYtij1SOMdrYfALa2xg",
-  "rev": 27,
+  "rev": 28,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-09-01T06:00Z",
-  "end": "2026-12-07T15:00Z",
+  "end": "2026-12-09T15:00Z",
   "asset": "S Kristian PT31 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 953.0,
@@ -78,7 +78,7 @@
   "periods": [
    [
     "2026-09-01T06:00Z",
-    "2026-12-07T15:00Z",
+    "2026-12-09T15:00Z",
     953.0
    ]
   ]
@@ -87,11 +87,11 @@
   "link": "NO2-DK1",
   "direction": "DK1->NO2",
   "mrid": "OXe03NvQ0KuNfcoD7vk5dg",
-  "rev": 25,
+  "rev": 26,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-09-01T06:00Z",
-  "end": "2026-12-07T15:00Z",
+  "end": "2026-12-09T15:00Z",
   "asset": "S Kristian PT32 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 953.0,
@@ -99,7 +99,7 @@
   "periods": [
    [
     "2026-09-01T06:00Z",
-    "2026-12-07T15:00Z",
+    "2026-12-09T15:00Z",
     953.0
    ]
   ]
@@ -108,11 +108,11 @@
   "link": "NO2-DK1",
   "direction": "DK1->NO2",
   "mrid": "Nl9Pjb9_z9ZKjMVURCduqQ",
-  "rev": 25,
+  "rev": 26,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-09-01T06:00Z",
-  "end": "2026-12-07T15:00Z",
+  "end": "2026-12-09T15:00Z",
   "asset": "S Kristian PT31 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 953.0,
@@ -120,7 +120,7 @@
   "periods": [
    [
     "2026-09-01T06:00Z",
-    "2026-12-07T15:00Z",
+    "2026-12-09T15:00Z",
     953.0
    ]
   ]
