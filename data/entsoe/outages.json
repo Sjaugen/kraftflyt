@@ -485,90 +485,6 @@
  {
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
-  "mrid": "Di-TEx3f1yGpJy5qjBIpXg",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T07:00Z",
-  "end": "2026-12-07T11:00Z",
-  "asset": "S Kristian PT4 Transformator",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-07T07:00Z",
-    "2026-12-07T11:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
-  "mrid": "dchfF0HWEIFKiL0V-LlWfA",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T07:00Z",
-  "end": "2026-12-07T11:00Z",
-  "asset": "S Dc Kristiansand-Tjele-4",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-07T07:00Z",
-    "2026-12-07T11:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "tvaCv1F7xVuoppFz76YPag",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T07:00Z",
-  "end": "2026-12-07T11:00Z",
-  "asset": "S Kristian PT4 Transformator",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-07T07:00Z",
-    "2026-12-07T11:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "i68mdx5PpOQ0AXXewraSXA",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T07:00Z",
-  "end": "2026-12-07T11:00Z",
-  "asset": "S Dc Kristiansand-Tjele-4",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-07T07:00Z",
-    "2026-12-07T11:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
   "mrid": "Ox8WMwG2ygPqac4aAmKArA",
   "rev": 1,
   "cancelled": false,
@@ -578,7 +494,7 @@
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-07T11:00Z",
@@ -599,7 +515,7 @@
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-07T11:00Z",
