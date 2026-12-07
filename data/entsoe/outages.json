@@ -294,140 +294,14 @@
   ]
  },
  {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "M5BZzssh8f8qWLR3vnlzkA",
-  "rev": 369,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T06:00Z",
-  "end": "2026-12-07T16:00Z",
-  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-07T06:00Z",
-    "2026-12-07T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "tOgeRbOO6YbsFrhLlfh1Dg",
-  "rev": 18,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T06:00Z",
-  "end": "2026-12-07T16:00Z",
-  "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-07T06:00Z",
-    "2026-12-07T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "_ii4MXjTWLSA7Im5ptlddQ",
-  "rev": 18,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T06:00Z",
-  "end": "2026-12-07T16:00Z",
-  "asset": "TTG/380/ELSFLETH W-FARGE/GR",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-07T06:00Z",
-    "2026-12-07T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "MVCCaq-kNDimTQnRDz009g",
-  "rev": 369,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T06:00Z",
-  "end": "2026-12-07T16:00Z",
-  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-07T06:00Z",
-    "2026-12-07T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "9ht-QXI7mIA3IOMcm0gYEw",
-  "rev": 18,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T06:00Z",
-  "end": "2026-12-07T16:00Z",
-  "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-07T06:00Z",
-    "2026-12-07T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "rVQL9LriVH1tUJEIoYemhg",
-  "rev": 18,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T06:00Z",
-  "end": "2026-12-07T16:00Z",
-  "asset": "TTG/380/ELSFLETH W-FARGE/GR",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-07T06:00Z",
-    "2026-12-07T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
   "link": "NO1-SE3",
   "direction": "NO1->SE3",
   "mrid": "9G15SQIwW1Q1THJMy4i00A",
-  "rev": 3,
+  "rev": 4,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-12-07T07:00Z",
-  "end": "2026-12-07T16:00Z",
+  "end": "2026-12-07T17:00Z",
   "asset": "Hallsberg-Timmersdala",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 900.0,
@@ -435,7 +309,7 @@
   "periods": [
    [
     "2026-12-07T07:00Z",
-    "2026-12-07T16:00Z",
+    "2026-12-07T17:00Z",
     900.0
    ]
   ]
@@ -1725,20 +1599,20 @@
   "link": "NO1-SE3",
   "direction": "NO1->SE3",
   "mrid": "w6xTh5PyM0aD9lSL9km0Hw",
-  "rev": 1,
+  "rev": 2,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-12-19T22:00Z",
   "end": "2026-12-20T05:00Z",
   "asset": "Skogssäter-Kilanda",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 450.0,
+  "available_mw": 0.0,
   "available_now": null,
   "periods": [
    [
     "2026-12-19T22:00Z",
     "2026-12-20T05:00Z",
-    450.0
+    0.0
    ]
   ]
  }
