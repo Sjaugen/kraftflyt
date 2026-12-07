@@ -423,11 +423,11 @@
   "link": "NO1-SE3",
   "direction": "NO1->SE3",
   "mrid": "9G15SQIwW1Q1THJMy4i00A",
-  "rev": 2,
+  "rev": 3,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-12-07T07:00Z",
-  "end": "2026-12-07T15:00Z",
+  "end": "2026-12-07T16:00Z",
   "asset": "Hallsberg-Timmersdala",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 900.0,
@@ -435,7 +435,7 @@
   "periods": [
    [
     "2026-12-07T07:00Z",
-    "2026-12-07T15:00Z",
+    "2026-12-07T16:00Z",
     900.0
    ]
   ]
@@ -479,48 +479,6 @@
     "2026-12-07T07:00Z",
     "2026-12-08T16:00Z",
     1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
-  "mrid": "Ox8WMwG2ygPqac4aAmKArA",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T11:00Z",
-  "end": "2026-12-07T15:00Z",
-  "asset": "Skagerrak 4",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-07T11:00Z",
-    "2026-12-07T15:00Z",
-    472.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "QsefV0jDxNKd2CA4EMeOug",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T11:00Z",
-  "end": "2026-12-07T15:00Z",
-  "asset": "Skagerrak 4",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
-  "periods": [
-   [
-    "2026-12-07T11:00Z",
-    "2026-12-07T15:00Z",
-    472.0
    ]
   ]
  },
