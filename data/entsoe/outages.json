@@ -431,7 +431,7 @@
   "asset": "Hallsberg-Timmersdala",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 900.0,
-  "available_now": null,
+  "available_now": 900.0,
   "periods": [
    [
     "2026-12-07T07:00Z",
@@ -452,7 +452,7 @@
   "asset": "50H-TTG/380/KRUEMMEL 50H-KRUEMMEL TTG/993",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-07T07:00Z",
@@ -473,7 +473,7 @@
   "asset": "50H-TTG/380/KRUEMMEL 50H-KRUEMMEL TTG/993",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-07T07:00Z",
@@ -494,7 +494,7 @@
   "asset": "S Kristian PT4 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-07T07:00Z",
@@ -515,7 +515,7 @@
   "asset": "S Dc Kristiansand-Tjele-4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-07T07:00Z",
@@ -536,7 +536,7 @@
   "asset": "S Kristian PT4 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-07T07:00Z",
@@ -557,7 +557,7 @@
   "asset": "S Dc Kristiansand-Tjele-4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-07T07:00Z",
