@@ -294,27 +294,6 @@
   ]
  },
  {
-  "link": "NO1-SE3",
-  "direction": "NO1->SE3",
-  "mrid": "9G15SQIwW1Q1THJMy4i00A",
-  "rev": 4,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-07T07:00Z",
-  "end": "2026-12-07T17:00Z",
-  "asset": "Hallsberg-Timmersdala",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 900.0,
-  "available_now": 900.0,
-  "periods": [
-   [
-    "2026-12-07T07:00Z",
-    "2026-12-07T17:00Z",
-    900.0
-   ]
-  ]
- },
- {
   "link": "NO2-DE",
   "direction": "NO2->DE",
   "mrid": "_utyIKoOZktUnps0TV4ErA",
