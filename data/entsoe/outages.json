@@ -42,132 +42,6 @@
   ]
  },
  {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
-  "mrid": "x-YvEQeHQnfpSe9o4irWKw",
-  "rev": 29,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-09-01T06:00Z",
-  "end": "2026-12-09T15:00Z",
-  "asset": "S Kristian PT32 Transformator",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 953.0,
-  "available_now": 953.0,
-  "periods": [
-   [
-    "2026-09-01T06:00Z",
-    "2026-12-09T15:00Z",
-    953.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
-  "mrid": "6-jVYtij1SOMdrYfALa2xg",
-  "rev": 29,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-09-01T06:00Z",
-  "end": "2026-12-09T15:00Z",
-  "asset": "S Kristian PT31 Transformator",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 953.0,
-  "available_now": 953.0,
-  "periods": [
-   [
-    "2026-09-01T06:00Z",
-    "2026-12-09T15:00Z",
-    953.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "OXe03NvQ0KuNfcoD7vk5dg",
-  "rev": 27,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-09-01T06:00Z",
-  "end": "2026-12-09T15:00Z",
-  "asset": "S Kristian PT32 Transformator",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 953.0,
-  "available_now": 953.0,
-  "periods": [
-   [
-    "2026-09-01T06:00Z",
-    "2026-12-09T15:00Z",
-    953.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "Nl9Pjb9_z9ZKjMVURCduqQ",
-  "rev": 27,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-09-01T06:00Z",
-  "end": "2026-12-09T15:00Z",
-  "asset": "S Kristian PT31 Transformator",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 953.0,
-  "available_now": 953.0,
-  "periods": [
-   [
-    "2026-09-01T06:00Z",
-    "2026-12-09T15:00Z",
-    953.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
-  "mrid": "5mqRxLxSwFeiFfQsTEOxpg",
-  "rev": 6,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-11-06T13:00Z",
-  "end": "2026-12-09T15:00Z",
-  "asset": "Skagerrak 3",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 1139.0,
-  "available_now": 1139.0,
-  "periods": [
-   [
-    "2026-11-06T13:00Z",
-    "2026-12-09T15:00Z",
-    1139.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "ok0RCoQt-v3UiPur18jidw",
-  "rev": 6,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-11-06T13:00Z",
-  "end": "2026-12-09T15:00Z",
-  "asset": "Skagerrak 3",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 1139.0,
-  "available_now": 1139.0,
-  "periods": [
-   [
-    "2026-11-06T13:00Z",
-    "2026-12-09T15:00Z",
-    1139.0
-   ]
-  ]
- },
- {
   "link": "NO2-DE",
   "direction": "NO2->DE",
   "mrid": "9-h2uxHQcckeis-60Kl5_Q",
@@ -506,42 +380,42 @@
  {
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
-  "mrid": "q79GjtFgmYOYhTWPOfw77Q",
+  "mrid": "3_PZwwpLxarV8Ve9W8EggQ",
   "rev": 1,
   "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-09T11:00Z",
-  "end": "2026-12-09T15:00Z",
-  "asset": "Skagerrak 4",
+  "type": "feil/uforutsett",
+  "start": "2026-12-09T15:00Z",
+  "end": "2026-12-10T15:00Z",
+  "asset": "Skagerrak 3",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
+  "available_mw": 953.0,
+  "available_now": 953.0,
   "periods": [
    [
-    "2026-12-09T11:00Z",
     "2026-12-09T15:00Z",
-    472.0
+    "2026-12-10T15:00Z",
+    953.0
    ]
   ]
  },
  {
   "link": "NO2-DK1",
   "direction": "DK1->NO2",
-  "mrid": "f-DE0AT3dXjayG7PolLYoA",
+  "mrid": "tPqPO51u6BIiqgk_7UlpqA",
   "rev": 1,
   "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-09T11:00Z",
-  "end": "2026-12-09T15:00Z",
-  "asset": "Skagerrak 4",
+  "type": "feil/uforutsett",
+  "start": "2026-12-09T15:00Z",
+  "end": "2026-12-10T15:00Z",
+  "asset": "Skagerrak 3",
   "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 472.0,
-  "available_now": 472.0,
+  "available_mw": 953.0,
+  "available_now": 953.0,
   "periods": [
    [
-    "2026-12-09T11:00Z",
     "2026-12-09T15:00Z",
-    472.0
+    "2026-12-10T15:00Z",
+    953.0
    ]
   ]
  },
