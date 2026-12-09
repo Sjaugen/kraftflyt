@@ -305,7 +305,7 @@
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
@@ -326,7 +326,7 @@
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
@@ -347,7 +347,7 @@
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
@@ -368,7 +368,7 @@
   "asset": "Brunsbüttel - Hamburg/Nord - Brunsbüttel 951",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
@@ -389,7 +389,7 @@
   "asset": "50H-TTG/380/BRUNSBUETTEL 50H-BRUNSBUETTEL TTG-HAMBURG N 50H/952",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
@@ -410,7 +410,7 @@
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
@@ -431,7 +431,7 @@
   "asset": "TTG/380/ELSFLETH W-UNTERWESER/WS",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
@@ -452,7 +452,7 @@
   "asset": "TTG/380/ELSFLETH W-FARGE/GR",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
@@ -473,7 +473,7 @@
   "asset": "Brunsbüttel - Hamburg/Nord - Brunsbüttel 951",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
@@ -494,7 +494,7 @@
   "asset": "50H-TTG/380/BRUNSBUETTEL 50H-BRUNSBUETTEL TTG-HAMBURG N 50H/952",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-09T06:00Z",
