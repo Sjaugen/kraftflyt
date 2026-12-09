@@ -821,6 +821,48 @@
  {
   "link": "NO2-DE",
   "direction": "NO2->DE",
+  "mrid": "cMHaFa9Kg42CXf6234cfiQ",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T08:00Z",
+  "end": "2026-12-11T13:00Z",
+  "asset": "TTG/380/CONNEFORDE-DIELE/WS",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T08:00Z",
+    "2026-12-11T13:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "obmf9V_-8yK_cXA8ngGPyQ",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T08:00Z",
+  "end": "2026-12-11T13:00Z",
+  "asset": "TTG/380/CONNEFORDE-DIELE/WS",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T08:00Z",
+    "2026-12-11T13:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
   "mrid": "3bzfiwA9fe-2f19Ew1GH3Q",
   "rev": 376,
   "cancelled": false,
