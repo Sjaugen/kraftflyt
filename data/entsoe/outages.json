@@ -168,48 +168,6 @@
   ]
  },
  {
-  "link": "NO2-DK1",
-  "direction": "NO2->DK1",
-  "mrid": "3_PZwwpLxarV8Ve9W8EggQ",
-  "rev": 1,
-  "cancelled": false,
-  "type": "feil/uforutsett",
-  "start": "2026-12-09T15:00Z",
-  "end": "2026-12-10T15:00Z",
-  "asset": "Skagerrak 3",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 953.0,
-  "available_now": 953.0,
-  "periods": [
-   [
-    "2026-12-09T15:00Z",
-    "2026-12-10T15:00Z",
-    953.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DK1",
-  "direction": "DK1->NO2",
-  "mrid": "tPqPO51u6BIiqgk_7UlpqA",
-  "rev": 1,
-  "cancelled": false,
-  "type": "feil/uforutsett",
-  "start": "2026-12-09T15:00Z",
-  "end": "2026-12-10T15:00Z",
-  "asset": "Skagerrak 3",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 953.0,
-  "available_now": 953.0,
-  "periods": [
-   [
-    "2026-12-09T15:00Z",
-    "2026-12-10T15:00Z",
-    953.0
-   ]
-  ]
- },
- {
   "link": "NO2-DE",
   "direction": "NO2->DE",
   "mrid": "8K__79MWid1onwwiFGfTnQ",
