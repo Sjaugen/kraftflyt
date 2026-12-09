@@ -515,7 +515,7 @@
   "asset": "S Kristian PT4 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-09T07:00Z",
@@ -536,7 +536,7 @@
   "asset": "S Dc Kristiansand-Tjele-4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-09T07:00Z",
@@ -557,7 +557,7 @@
   "asset": "S Kristian PT4 Transformator",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-09T07:00Z",
@@ -578,7 +578,7 @@
   "asset": "S Dc Kristiansand-Tjele-4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 472.0,
-  "available_now": null,
+  "available_now": 472.0,
   "periods": [
    [
     "2026-12-09T07:00Z",
