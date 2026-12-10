@@ -296,48 +296,6 @@
  {
   "link": "NO2-DE",
   "direction": "NO2->DE",
-  "mrid": "QGPgjeqwFKAUxFrgDYuSEA",
-  "rev": 18,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-10T08:00Z",
-  "end": "2026-12-10T15:00Z",
-  "asset": "TTG/380/KREMPERMARSCH PA-STADE W/GE",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-10T08:00Z",
-    "2026-12-10T15:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "Bsjr1g5ujQVGzuI10r25uw",
-  "rev": 18,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-10T08:00Z",
-  "end": "2026-12-10T15:00Z",
-  "asset": "TTG/380/KREMPERMARSCH PA-STADE W/GE",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-10T08:00Z",
-    "2026-12-10T15:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
   "mrid": "1DB8uM6RSXnkYk2vUFApsg",
   "rev": 377,
   "cancelled": false,
