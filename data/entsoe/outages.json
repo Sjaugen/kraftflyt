@@ -1,1 +1,758 @@
-[]
+[
+ {
+  "link": "NO2-NL",
+  "direction": "NO2->NL",
+  "mrid": "9SdV3G5uHg5GWRdWeScyvg",
+  "rev": 17,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-06-28T15:00Z",
+  "end": "2027-03-31T22:00Z",
+  "asset": "Feda - Eemshaven",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 0.0,
+  "available_now": 0.0,
+  "periods": [
+   [
+    "2026-06-28T15:00Z",
+    "2027-03-31T22:00Z",
+    0.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-NL",
+  "direction": "NL->NO2",
+  "mrid": "feZobXsYH04lAhgyw2twMQ",
+  "rev": 18,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-06-28T15:00Z",
+  "end": "2027-03-31T22:00Z",
+  "asset": "Feda - Eemshaven",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 0.0,
+  "available_now": 0.0,
+  "periods": [
+   [
+    "2026-06-28T15:00Z",
+    "2027-03-31T22:00Z",
+    0.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "9-h2uxHQcckeis-60Kl5_Q",
+  "rev": 15,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-11-30T06:00Z",
+  "end": "2026-12-11T16:00Z",
+  "asset": "TTG/380/LANDESBERGEN-OVENSTAEDT/4",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-11-30T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "OtiSvxVtRtcm21qFlbytXA",
+  "rev": 15,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-11-30T06:00Z",
+  "end": "2026-12-11T16:00Z",
+  "asset": "TTG/380/LANDESBERGEN-OVENSTAEDT/4",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-11-30T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "RP1oF1PjVoNQUh3g1es3XQ",
+  "rev": 16,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-01T06:00Z",
+  "end": "2026-12-11T16:00Z",
+  "asset": "TTG/380/LANDESBERGEN-MEHRINGEN/3",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-01T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "IZeb24I3R5zQP6cguBhsjw",
+  "rev": 16,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-01T06:00Z",
+  "end": "2026-12-11T16:00Z",
+  "asset": "TTG/380/LANDESBERGEN-MEHRINGEN/3",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": 1444.0,
+  "periods": [
+   [
+    "2026-12-01T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-NL",
+  "direction": "NO2->NL",
+  "mrid": "0Lhlb8rWy8RmDx65pdvz_A",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-04T11:00Z",
+  "end": "2027-03-31T22:00Z",
+  "asset": "Feda - Eemshaven",
+  "reason": "Reduced capacity",
+  "available_mw": 600.0,
+  "available_now": 600.0,
+  "periods": [
+   [
+    "2026-12-04T11:00Z",
+    "2027-03-31T22:00Z",
+    600.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-NL",
+  "direction": "NL->NO2",
+  "mrid": "1aNGw0R-GEgOjGRCnT5NKw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-04T11:00Z",
+  "end": "2027-03-31T22:00Z",
+  "asset": "Feda - Eemshaven",
+  "reason": "Reduced capacity",
+  "available_mw": 600.0,
+  "available_now": 600.0,
+  "periods": [
+   [
+    "2026-12-04T11:00Z",
+    "2027-03-31T22:00Z",
+    600.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "1DB8uM6RSXnkYk2vUFApsg",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T06:00Z",
+  "end": "2026-12-11T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "CqfVkCfj72gre4vWmzsvfQ",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T06:00Z",
+  "end": "2026-12-11T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T06:00Z",
+    "2026-12-11T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO1-SE3",
+  "direction": "NO1->SE3",
+  "mrid": "jyZv0KDlHh9eKS6heoymiw",
+  "rev": 3,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T07:00Z",
+  "end": "2026-12-11T15:00Z",
+  "asset": "Hallsberg-Timmersdala",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 900.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T07:00Z",
+    "2026-12-11T15:00Z",
+    900.0
+   ]
+  ]
+ },
+ {
+  "link": "NO4-SE1",
+  "direction": "NO4->SE1",
+  "mrid": "L0jjFK8hBNikhtflFDDPQg",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T07:00Z",
+  "end": "2026-12-12T18:00Z",
+  "asset": "Kobbvatnet",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 700.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T07:00Z",
+    "2026-12-12T18:00Z",
+    700.0
+   ]
+  ]
+ },
+ {
+  "link": "NO4-SE2",
+  "direction": "NO4->SE2",
+  "mrid": "UPzQ-_j7EEA--yQrM5mIYw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T07:00Z",
+  "end": "2026-12-12T18:00Z",
+  "asset": "Kobbvatnet",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 50.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T07:00Z",
+    "2026-12-12T18:00Z",
+    50.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "cMHaFa9Kg42CXf6234cfiQ",
+  "rev": 2,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T08:00Z",
+  "end": "2026-12-11T13:00Z",
+  "asset": "TTG/380/CONNEFORDE-DIELE/WS",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T08:00Z",
+    "2026-12-11T13:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "obmf9V_-8yK_cXA8ngGPyQ",
+  "rev": 2,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-11T08:00Z",
+  "end": "2026-12-11T13:00Z",
+  "asset": "TTG/380/CONNEFORDE-DIELE/WS",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-11T08:00Z",
+    "2026-12-11T13:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "3bzfiwA9fe-2f19Ew1GH3Q",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-14T06:00Z",
+  "end": "2026-12-14T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "THJew8rM17iAO9vTURd-pw",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-14T06:00Z",
+  "end": "2026-12-14T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "zOe0horBsiQPlViScWUO7w",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-14T06:00Z",
+  "end": "2026-12-14T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "-x8FaeNjR0-7pEMdp1ZT-Q",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-14T06:00Z",
+  "end": "2026-12-14T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "FXUPwIyV1qtX7NPmS44bJQ",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-15T06:00Z",
+  "end": "2026-12-15T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-15T06:00Z",
+    "2026-12-15T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "CU7qsH1Ur0lkg0t3shZaPw",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-15T06:00Z",
+  "end": "2026-12-15T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-15T06:00Z",
+    "2026-12-15T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "hPQtxPqcwpL6ODnOFskmQA",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-15T06:00Z",
+  "end": "2026-12-15T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-15T06:00Z",
+    "2026-12-15T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "05Kbq_cx2pnNtm_fkLcx4Q",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-15T06:00Z",
+  "end": "2026-12-15T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-15T06:00Z",
+    "2026-12-15T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "BRDqPVums8EC6w1tuU9dGQ",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-16T06:00Z",
+  "end": "2026-12-16T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-16T06:00Z",
+    "2026-12-16T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "tdw1ejAoC61l9-EUQZI9BA",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-16T06:00Z",
+  "end": "2026-12-16T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-16T06:00Z",
+    "2026-12-16T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "9qEBS0K4Z0doHWI_A4cVxw",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-16T06:00Z",
+  "end": "2026-12-16T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-16T06:00Z",
+    "2026-12-16T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "XxFrdVkuk_sBLCtPOuO2fw",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-16T06:00Z",
+  "end": "2026-12-16T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-16T06:00Z",
+    "2026-12-16T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "VcTX6HWeSOGBVe9RtCAWZg",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-17T06:00Z",
+  "end": "2026-12-17T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-17T06:00Z",
+    "2026-12-17T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "Miapjevf2-nAp_FU-a6MXA",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-17T06:00Z",
+  "end": "2026-12-17T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-17T06:00Z",
+    "2026-12-17T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "RGsxPVqrkP04UzvqfAq7XQ",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-17T06:00Z",
+  "end": "2026-12-17T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-17T06:00Z",
+    "2026-12-17T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "upKaMtuAW2fo6sLht74-zQ",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-17T06:00Z",
+  "end": "2026-12-17T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-17T06:00Z",
+    "2026-12-17T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "ccX2jKUdYWHGIfAUF_WiWg",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-18T06:00Z",
+  "end": "2026-12-18T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-18T06:00Z",
+    "2026-12-18T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "FpYngLFncUDyrXYxPr5atA",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-18T06:00Z",
+  "end": "2026-12-18T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-18T06:00Z",
+    "2026-12-18T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "zI_NxHTCA1XeTFVvjYk6Bg",
+  "rev": 377,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-18T06:00Z",
+  "end": "2026-12-18T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-18T06:00Z",
+    "2026-12-18T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "KD8xBAO6Z0zFfdryWvy23A",
+  "rev": 29,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-18T06:00Z",
+  "end": "2026-12-18T16:00Z",
+  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-18T06:00Z",
+    "2026-12-18T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO1-SE3",
+  "direction": "NO1->SE3",
+  "mrid": "w6xTh5PyM0aD9lSL9km0Hw",
+  "rev": 4,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-19T20:00Z",
+  "end": "2026-12-20T06:00Z",
+  "asset": "Skogssäter-Kilanda",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 200.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-19T20:00Z",
+    "2026-12-20T06:00Z",
+    200.0
+   ]
+  ]
+ }
+]
