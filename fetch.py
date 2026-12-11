@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -31,9 +32,19 @@ errors = []  # samles og rapporteres; skriptet feiler synlig til slutt
 
 
 def get_json(url):
+    """Prøver én gang til etter 5 s ved timeout, nettverksfeil, 403, 429 eller 5xx (enkeltfeil hos kilden)."""
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if attempt or e.code not in (403, 429) and e.code < 500:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt:
+                raise
+        time.sleep(5)
 
 
 def upsert(path, header, key_cols, rows):
