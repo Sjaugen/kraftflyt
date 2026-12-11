@@ -42,90 +42,6 @@
   ]
  },
  {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "9-h2uxHQcckeis-60Kl5_Q",
-  "rev": 16,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-11-30T06:00Z",
-  "end": "2026-12-11T16:00Z",
-  "asset": "TTG/380/LANDESBERGEN-OVENSTAEDT/4",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-11-30T06:00Z",
-    "2026-12-11T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "OtiSvxVtRtcm21qFlbytXA",
-  "rev": 16,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-11-30T06:00Z",
-  "end": "2026-12-11T16:00Z",
-  "asset": "TTG/380/LANDESBERGEN-OVENSTAEDT/4",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-11-30T06:00Z",
-    "2026-12-11T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "RP1oF1PjVoNQUh3g1es3XQ",
-  "rev": 17,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-01T06:00Z",
-  "end": "2026-12-11T16:00Z",
-  "asset": "TTG/380/LANDESBERGEN-MEHRINGEN/3",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-01T06:00Z",
-    "2026-12-11T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "IZeb24I3R5zQP6cguBhsjw",
-  "rev": 17,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-01T06:00Z",
-  "end": "2026-12-11T16:00Z",
-  "asset": "TTG/380/LANDESBERGEN-MEHRINGEN/3",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-01T06:00Z",
-    "2026-12-11T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
   "link": "NO2-NL",
   "direction": "NO2->NL",
   "mrid": "0Lhlb8rWy8RmDx65pdvz_A",
@@ -164,48 +80,6 @@
     "2026-12-04T11:00Z",
     "2027-03-31T22:00Z",
     600.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "1DB8uM6RSXnkYk2vUFApsg",
-  "rev": 378,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-11T06:00Z",
-  "end": "2026-12-11T16:00Z",
-  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-11T06:00Z",
-    "2026-12-11T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "CqfVkCfj72gre4vWmzsvfQ",
-  "rev": 378,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-11T06:00Z",
-  "end": "2026-12-11T16:00Z",
-  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-11T06:00Z",
-    "2026-12-11T16:00Z",
-    1444.0
    ]
   ]
  },
