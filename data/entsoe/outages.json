@@ -358,6 +358,48 @@
  },
  {
   "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "5d49eu8c1x4dBVw8k_kisw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-14T06:00Z",
+  "end": "2026-12-14T16:00Z",
+  "asset": "TTG/380/GROHNDE-LANDESBERGEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "vvwetJ1kKB4jSFV-eIOWAw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-14T06:00Z",
+  "end": "2026-12-14T16:00Z",
+  "asset": "TTG/380/GROHNDE-LANDESBERGEN/1",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
   "direction": "DE->NO2",
   "mrid": "zOe0horBsiQPlViScWUO7w",
   "rev": 378,
@@ -387,6 +429,48 @@
   "start": "2026-12-14T06:00Z",
   "end": "2026-12-14T16:00Z",
   "asset": "TTG/380/AUDORF S-WILSTER W/RT",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "PeDnwPC4QaH0NKSB7O_KaQ",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-14T06:00Z",
+  "end": "2026-12-14T16:00Z",
+  "asset": "TTG/380/GROHNDE-LANDESBERGEN/1",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-14T06:00Z",
+    "2026-12-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "cpdlM8P4SSIDeFyobfLiYQ",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-14T06:00Z",
+  "end": "2026-12-14T16:00Z",
+  "asset": "TTG/380/GROHNDE-LANDESBERGEN/2",
   "reason": null,
   "available_mw": 1444.0,
   "available_now": null,
