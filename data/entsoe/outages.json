@@ -210,48 +210,6 @@
   ]
  },
  {
-  "link": "NO4-SE1",
-  "direction": "NO4->SE1",
-  "mrid": "L0jjFK8hBNikhtflFDDPQg",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-11T07:00Z",
-  "end": "2026-12-12T18:00Z",
-  "asset": "Kobbvatnet",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 700.0,
-  "available_now": 700.0,
-  "periods": [
-   [
-    "2026-12-11T07:00Z",
-    "2026-12-12T18:00Z",
-    700.0
-   ]
-  ]
- },
- {
-  "link": "NO4-SE2",
-  "direction": "NO4->SE2",
-  "mrid": "UPzQ-_j7EEA--yQrM5mIYw",
-  "rev": 1,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-11T07:00Z",
-  "end": "2026-12-12T18:00Z",
-  "asset": "Kobbvatnet",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 50.0,
-  "available_now": 50.0,
-  "periods": [
-   [
-    "2026-12-11T07:00Z",
-    "2026-12-12T18:00Z",
-    50.0
-   ]
-  ]
- },
- {
   "link": "NO2-DE",
   "direction": "NO2->DE",
   "mrid": "3bzfiwA9fe-2f19Ew1GH3Q",
