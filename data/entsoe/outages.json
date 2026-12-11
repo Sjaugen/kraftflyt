@@ -221,7 +221,7 @@
   "asset": "Hallsberg-Timmersdala",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 900.0,
-  "available_now": null,
+  "available_now": 900.0,
   "periods": [
    [
     "2026-12-11T07:00Z",
@@ -242,7 +242,7 @@
   "asset": "Kobbvatnet",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 700.0,
-  "available_now": null,
+  "available_now": 700.0,
   "periods": [
    [
     "2026-12-11T07:00Z",
@@ -263,7 +263,7 @@
   "asset": "Kobbvatnet",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 50.0,
-  "available_now": null,
+  "available_now": 50.0,
   "periods": [
    [
     "2026-12-11T07:00Z",
