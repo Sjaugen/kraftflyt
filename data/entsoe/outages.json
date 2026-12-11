@@ -284,7 +284,7 @@
   "asset": "TTG/380/CONNEFORDE-DIELE/WS",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-11T08:00Z",
@@ -305,7 +305,7 @@
   "asset": "TTG/380/CONNEFORDE-DIELE/WS",
   "reason": null,
   "available_mw": 1444.0,
-  "available_now": null,
+  "available_now": 1444.0,
   "periods": [
    [
     "2026-12-11T08:00Z",
