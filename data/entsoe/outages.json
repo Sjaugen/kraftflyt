@@ -210,27 +210,6 @@
   ]
  },
  {
-  "link": "NO1-SE3",
-  "direction": "NO1->SE3",
-  "mrid": "jyZv0KDlHh9eKS6heoymiw",
-  "rev": 3,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-11T07:00Z",
-  "end": "2026-12-11T15:00Z",
-  "asset": "Hallsberg-Timmersdala",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 900.0,
-  "available_now": 900.0,
-  "periods": [
-   [
-    "2026-12-11T07:00Z",
-    "2026-12-11T15:00Z",
-    900.0
-   ]
-  ]
- },
- {
   "link": "NO4-SE1",
   "direction": "NO4->SE1",
   "mrid": "L0jjFK8hBNikhtflFDDPQg",
@@ -269,48 +248,6 @@
     "2026-12-11T07:00Z",
     "2026-12-12T18:00Z",
     50.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "cMHaFa9Kg42CXf6234cfiQ",
-  "rev": 3,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-11T08:00Z",
-  "end": "2026-12-11T13:00Z",
-  "asset": "TTG/380/CONNEFORDE-DIELE/WS",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-11T08:00Z",
-    "2026-12-11T13:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "obmf9V_-8yK_cXA8ngGPyQ",
-  "rev": 3,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-11T08:00Z",
-  "end": "2026-12-11T13:00Z",
-  "asset": "TTG/380/CONNEFORDE-DIELE/WS",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-11T08:00Z",
-    "2026-12-11T13:00Z",
-    1444.0
    ]
   ]
  },
