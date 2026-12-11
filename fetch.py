@@ -91,6 +91,13 @@ def fetch_flow():
         t = datetime.fromtimestamp(x["MeasureDate"] / 1000, timezone.utc)
         t = t.replace(second=0, microsecond=0).strftime("%Y-%m-%dT%H:%MZ")
         rows.append({"time_utc": t, "from": a, "to": b, "mw": round(x["Value"], 1)})
+    # Fra 10.12.2026 sendte Statnett nøyaktig 0 på 11 norske linjer samtidig, mens ENTSO-E viste flyt.
+    # Mange nuller samtidig = manglende måling, ikke null flyt: lagres ikke, og kartet bruker ENTSO-E.
+    zeros = [r for r in rows if r["mw"] == 0]
+    if len(zeros) >= 3:
+        errors.append(f"flyt: Statnett sendte 0 på {len(zeros)} linjer ({', '.join(r['from'] + '-' + r['to'] for r in zeros)}); "
+                      "regnet som manglende, kartet bruker ENTSO-E")
+        rows = [r for r in rows if r["mw"] != 0]
     n = sum(upsert(DATA / "flow" / f"{m}.csv", FLOW_HEADER, ["time_utc", "from", "to"], rs)
             for m, rs in by_month(rows, "time_utc").items())
     print(f"flyt: {len(rows)} forbindelser, {n} nye rader")
@@ -520,7 +527,11 @@ def build_latest(flow, nordic, situation, days_back=7):
             continue
         k = (r["time_utc"][:13] + ":00Z", r["from"], r["to"])
         hourly.setdefault(k, []).append(float(r["mw"]))
-    flow_hist = [{"t": t, "from": a, "to": b, "mw": round(sum(v) / len(v), 1)}
+    # Timer/linjer uten Statnett-måling fylles med ENTSO-E (samme retning, timesverdi)
+    for r in read_entsoe("flows", days_back):
+        if r["time_utc"] >= since:
+            hourly.setdefault((r["time_utc"], r["from"], r["to"]), [float(r["mw"])])
+    flow_hist =[{"t": t, "from": a, "to": b, "mw": round(sum(v) / len(v), 1)}
                  for (t, a, b), v in sorted(hourly.items())]
 
     prices = [{"t": r["time_start"], "area": r["area"], "nok": float(r["nok_per_kwh"])}
@@ -529,7 +540,16 @@ def build_latest(flow, nordic, situation, days_back=7):
     nordic_hist = [{k: (r[k] if k in ("time_utc", "country") else int(r[k])) for k in NORDIC_HEADER}
                    for r in read_csvs("nordic", months) if r["country"] == "NO" and r["time_utc"] >= since]
 
-    latest = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+    # Linjer Statnett ikke ga tall for nå: siste ENTSO-E-time (ca. 1 t forsinket), merket med src
+    have, last = {(f["from"], f["to"]) for f in flow}, {}
+    for r in read_entsoe("flows", 1):
+        k = (r["from"], r["to"])
+        if k not in have and r["time_utc"] >= last.get(k, {}).get("time_utc", ""):
+            last[k] = r
+    flow = flow + [{"time_utc": r["time_utc"], "from": r["from"], "to": r["to"], "mw": float(r["mw"]), "src": "ENTSO-E"}
+                   for r in sorted(last.values(), key=lambda r: (r["from"], r["to"]))]
+
+    latest = {"generated_utc":datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
               "flow_now": flow, "nordic_now": nordic, "flow_hourly": flow_hist,
               "prices": prices, "norway_balance": nordic_hist,
               "reservoir": reservoir_summary(), "situation": situation,

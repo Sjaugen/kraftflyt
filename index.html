@@ -498,9 +498,10 @@ function drawMap(flows, priceNow, consDay, situation, unit = "MW", digits = 0, E
       "marker-end": zero ? null : full ? "url(#arrFull)" : "url(#arr)" }, g);
     const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
     const lbl = el("text", { x: mx - uy * 12, y: my + ux * 12 + 4, "text-anchor": "middle", style: "fill:var(--text-primary);font-weight:600" }, g);
-    lbl.textContent = (out.length ? "⚠ " : "") + fmt(mw, digits) + (util != null && foreign ? ` · ${fmt(Math.min(util, 1) * 100)} %` : "");
+    lbl.textContent = (out.length ? "⚠ " : "") + fmt(mw, digits) + (f.src ? "*" : "") + (util != null && foreign ? ` · ${fmt(Math.min(util, 1) * 100)} %` : "");
     const hit = el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "transparent", "stroke-width": 18 }, g);
-    const desc = zero ? "Ingen flyt" : `${f.mw >= 0 ? f.from : f.to} → ${f.mw >= 0 ? f.to : f.from}: <b>${fmt(mw, digits)}</b> ${unit}`;
+    const desc = (zero ? "Ingen flyt" : `${f.mw >= 0 ? f.from : f.to} → ${f.mw >= 0 ? f.to : f.from}: <b>${fmt(mw, digits)}</b> ${unit}`) +
+      (f.src ? ` (${f.src}, timesnitt fra kl. ${osloTime(new Date(f.time_utc.replace("Z", ":00Z")), { hour: "2-digit", minute: "2-digit" })})` : "");
     const capHtml = capMax && unit === "MW" ? `<div>Kapasitet denne retningen: ${capNow !== capMax ? `<b>${fmt(capNow)} MW nå</b> (redusert fra ${fmt(capMax)})` : `${fmt(capMax)} MW`}${util != null ? ` – utnyttet <b>${fmt(Math.min(util, 1) * 100)} %</b>` : ""}</div>` : "";
     const outHtml = out.map(o => `<div style="margin-top:4px">⚠ ${o.type === "planlagt" ? "Planlagt arbeid" : "Feil"} (${o.dirs.length > 1 ? "begge retninger" : o.dirs[0].replace("->", "→")}): maks ${fmt(o.available_mw)} MW til ${limitTime(o.end)}</div>`).join("");
     hit.addEventListener("mousemove", ev => showTip(`<div>${CABLE[link] ? CABLE[link] + " (" + f.from + "–" + f.to + ")" : f.from + "–" + f.to}</div><div>${desc}</div>` + capHtml + outHtml, ev));
@@ -581,8 +582,10 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => r.json()).then(D => {
   const gen = new Date(D.generated_utc.replace("Z", ":00Z"));
   const hm = s => s ? osloTime(new Date(s.replace("Z", ":00Z")), { hour: "2-digit", minute: "2-digit" }) : "–";
   const noRow = D.nordic_now.find(r => r.country === "NO");
+  const sFlow = D.flow_now.find(f => !f.src), eFlow = D.flow_now.filter(f => f.src);
   document.getElementById("updated").textContent = "Sist oppdatert " + osloTime(gen, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) +
-    ` · flyt målt kl. ${hm(D.flow_now[0] && D.flow_now[0].time_utc)}, produksjon/forbruk målt kl. ${hm(noRow && noRow.time_utc)} (Statnett)`;
+    ` · flyt målt kl. ${hm(sFlow && sFlow.time_utc)}, produksjon/forbruk målt kl. ${hm(noRow && noRow.time_utc)} (Statnett)` +
+    (eFlow.length ? ` · ${eFlow.length} linjer merket * er fra ENTSO-E (timesnitt fra kl. ${hm(eFlow[0].time_utc)}) fordi Statnett ikke sender tall for dem` : "");
 
   // Pris denne timen per område
   const now = Date.now(), priceNow = {};
