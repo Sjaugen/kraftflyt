@@ -106,27 +106,6 @@
  },
  {
   "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "CU7qsH1Ur0lkg0t3shZaPw",
-  "rev": 34,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-15T06:00Z",
-  "end": "2026-12-15T16:00Z",
-  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-15T06:00Z",
-    "2026-12-15T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
   "direction": "DE->NO2",
   "mrid": "hPQtxPqcwpL6ODnOFskmQA",
   "rev": 382,
@@ -135,27 +114,6 @@
   "start": "2026-12-15T06:00Z",
   "end": "2026-12-15T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": 1444.0,
-  "periods": [
-   [
-    "2026-12-15T06:00Z",
-    "2026-12-15T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "05Kbq_cx2pnNtm_fkLcx4Q",
-  "rev": 34,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-15T06:00Z",
-  "end": "2026-12-15T16:00Z",
-  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
   "available_mw": 1444.0,
   "available_now": 1444.0,
@@ -190,27 +148,6 @@
  },
  {
   "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "tdw1ejAoC61l9-EUQZI9BA",
-  "rev": 34,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-16T06:00Z",
-  "end": "2026-12-16T16:00Z",
-  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": null,
-  "periods": [
-   [
-    "2026-12-16T06:00Z",
-    "2026-12-16T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
   "direction": "DE->NO2",
   "mrid": "9qEBS0K4Z0doHWI_A4cVxw",
   "rev": 382,
@@ -219,27 +156,6 @@
   "start": "2026-12-16T06:00Z",
   "end": "2026-12-16T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": null,
-  "periods": [
-   [
-    "2026-12-16T06:00Z",
-    "2026-12-16T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "XxFrdVkuk_sBLCtPOuO2fw",
-  "rev": 34,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-16T06:00Z",
-  "end": "2026-12-16T16:00Z",
-  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
   "available_mw": 1444.0,
   "available_now": null,
@@ -274,27 +190,6 @@
  },
  {
   "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "Miapjevf2-nAp_FU-a6MXA",
-  "rev": 34,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-17T06:00Z",
-  "end": "2026-12-17T16:00Z",
-  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": null,
-  "periods": [
-   [
-    "2026-12-17T06:00Z",
-    "2026-12-17T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
   "direction": "DE->NO2",
   "mrid": "RGsxPVqrkP04UzvqfAq7XQ",
   "rev": 382,
@@ -303,27 +198,6 @@
   "start": "2026-12-17T06:00Z",
   "end": "2026-12-17T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": null,
-  "periods": [
-   [
-    "2026-12-17T06:00Z",
-    "2026-12-17T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "upKaMtuAW2fo6sLht74-zQ",
-  "rev": 34,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-17T06:00Z",
-  "end": "2026-12-17T16:00Z",
-  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
   "available_mw": 1444.0,
   "available_now": null,
@@ -358,27 +232,6 @@
  },
  {
   "link": "NO2-DE",
-  "direction": "NO2->DE",
-  "mrid": "FpYngLFncUDyrXYxPr5atA",
-  "rev": 34,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-18T06:00Z",
-  "end": "2026-12-18T16:00Z",
-  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": null,
-  "periods": [
-   [
-    "2026-12-18T06:00Z",
-    "2026-12-18T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
   "direction": "DE->NO2",
   "mrid": "zI_NxHTCA1XeTFVvjYk6Bg",
   "rev": 382,
@@ -387,27 +240,6 @@
   "start": "2026-12-18T06:00Z",
   "end": "2026-12-18T16:00Z",
   "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
-  "reason": null,
-  "available_mw": 1444.0,
-  "available_now": null,
-  "periods": [
-   [
-    "2026-12-18T06:00Z",
-    "2026-12-18T16:00Z",
-    1444.0
-   ]
-  ]
- },
- {
-  "link": "NO2-DE",
-  "direction": "DE->NO2",
-  "mrid": "KD8xBAO6Z0zFfdryWvy23A",
-  "rev": 34,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-18T06:00Z",
-  "end": "2026-12-18T16:00Z",
-  "asset": "TTG/380/AUDORF S-WILSTER W/RT",
   "reason": null,
   "available_mw": 1444.0,
   "available_now": null,
