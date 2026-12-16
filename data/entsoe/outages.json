@@ -87,11 +87,11 @@
   "link": "NO2-NL",
   "direction": "NO2->NL",
   "mrid": "ac3FvZvXwITAswZL4OgHAg",
-  "rev": 1,
+  "rev": 2,
   "cancelled": false,
   "type": "feil/uforutsett",
   "start": "2026-12-15T22:30Z",
-  "end": "2026-12-16T22:59Z",
+  "end": "2026-12-16T11:00Z",
   "asset": "S 300 Kvinesdal-Feda (Norned)",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 0.0,
@@ -99,7 +99,7 @@
   "periods": [
    [
     "2026-12-15T22:30Z",
-    "2026-12-16T22:59Z",
+    "2026-12-16T11:00Z",
     0.0
    ]
   ]
@@ -108,11 +108,11 @@
   "link": "NO2-NL",
   "direction": "NL->NO2",
   "mrid": "7y4ZIdwpLWv-bm3u_ZWDXA",
-  "rev": 1,
+  "rev": 2,
   "cancelled": false,
   "type": "feil/uforutsett",
   "start": "2026-12-15T22:30Z",
-  "end": "2026-12-16T22:59Z",
+  "end": "2026-12-16T11:00Z",
   "asset": "S 300 Kvinesdal-Feda (Norned)",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 0.0,
@@ -120,7 +120,7 @@
   "periods": [
    [
     "2026-12-15T22:30Z",
-    "2026-12-16T22:59Z",
+    "2026-12-16T11:00Z",
     0.0
    ]
   ]
