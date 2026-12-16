@@ -99,13 +99,18 @@ def hourly(points):
     return {h: sum(v) / len(v) for h, v in acc.items() if len(v) == full}
 
 
+class SourceDown(Exception):
+    """ENTSO-E ga ikke gyldig svar etter 3 forsøk: feil hos dem, ikke i koden."""
+
+
 def _raw(params, start, end):
     """Rå svar (bytes) fra ENTSO-E: XML, eller zip med én XML per melding (utkoblinger).
-    Prøver inntil 3 ganger ved 429/5xx, nettverksfeil eller svar som verken er XML eller zip."""
+    Prøver inntil 3 ganger ved 429/5xx, nettverksfeil, intern feil hos ENTSO-E («An unexpected error
+    occurred») eller svar som verken er XML eller zip; deretter SourceDown."""
     p = {"securityToken": os.environ["ENTSOE_TOKEN"], **params,
          "periodStart": start.strftime("%Y%m%d%H%M"), "periodEnd": end.strftime("%Y%m%d%H%M")}
     url = API + "?" + urllib.parse.urlencode(p)
-    body = b""
+    why = ""
     for attempt in range(3):
         if attempt:
             time.sleep(5 * attempt)
@@ -113,16 +118,21 @@ def _raw(params, start, end):
             with urllib.request.urlopen(url, timeout=90) as r:
                 body = r.read()
         except urllib.error.HTTPError as e:
-            body = e.read()
-            if e.code != 429 and e.code < 500:
+            body, why = e.read(), f"HTTP {e.code}"
+            if e.code != 429 and e.code < 500 and b"An unexpected error occurred" not in body[:1000]:
                 return body  # 4xx: ENTSO-E forklarer i en XML-kvittering
             continue
-        except (urllib.error.URLError, TimeoutError):
+        except (urllib.error.URLError, TimeoutError) as e:
+            why = repr(e)
             continue
         head = body.lstrip()[:15].lower()
-        if body[:2] == b"PK" or (head[:1] == b"<" and not head.startswith((b"<html", b"<!doctype html"))):
+        if b"An unexpected error occurred" in body[:1000]:
+            why = "ENTSO-E: An unexpected error occurred"
+        elif body[:2] == b"PK" or (head[:1] == b"<" and not head.startswith((b"<html", b"<!doctype html"))):
             return body
-    return body
+        else:
+            why = f"svar starter med {body[:60]!r}"
+    raise SourceDown(f"ENTSO-E svarte ikke etter 3 forsøk ({why})")
 
 
 def _text(el, name):
@@ -216,8 +226,9 @@ def _outage_item(a, b, src, dst, body, now, errors):
     return item
 
 
-def fetch_all(start, end, upsert, data_dir, log, errors, kinds=("priser", "forbruk", "produksjon", "flyt")):
-    """Henter priser, forbruk, produksjon per type og fysisk flyt for [start, end)."""
+def fetch_all(start, end, upsert, data_dir, log, report, kinds=("priser", "forbruk", "produksjon", "flyt")):
+    """Henter priser, forbruk, produksjon per type og fysisk flyt for [start, end).
+    Feil sendes til report(navn, unntak), som skiller «kilden er nede» fra feil i koden."""
     def save(kind, header, keys, rows):
         zones = NO_ZONES + NEIGHBOURS if kind != "flows" else [f"{a}-{b}" for a, b in LINKS]
         have = {r.get("zone") or f"{r['from']}-{r['to']}" for r in rows}
@@ -235,7 +246,7 @@ def fetch_all(start, end, upsert, data_dir, log, errors, kinds=("priser", "forbr
         try:
             fn()
         except Exception as e:
-            errors.append(f"entsoe {name}: {e!r}")
+            report(f"entsoe {name}", e)
 
     zones = NO_ZONES + NEIGHBOURS
 

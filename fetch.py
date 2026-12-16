@@ -28,7 +28,18 @@ DATA = ROOT / "data"
 AREAS = ["NO1", "NO2", "NO3", "NO4", "NO5"]
 COUNTRIES = ["NO", "SE", "DK", "FI"]
 UA = {"User-Agent": "kraftflyt-dashboard (personal, non-commercial)"}
-errors = []  # samles og rapporteres; skriptet feiler synlig til slutt
+errors = []  # feil som kan skyldes koden: kjøringen feiler synlig til slutt (rød, e-post fra GitHub)
+down = []  # kilden er nede eller sender tull: advarsel i kjøringen, men ikke rød (data fylles neste gang)
+
+
+def report(name, e):
+    """Timeout, nettverksfeil, 403, 429, 5xx og ENTSO-E uten gyldig svar er feil hos kilden -> down.
+    Alt annet (f.eks. 400/401/404, endret svarformat) kan være feil i koden eller oppsettet -> errors."""
+    if isinstance(e, urllib.error.HTTPError):  # sjekkes først: HTTPError er en underklasse av URLError
+        is_down = e.code in (403, 429) or e.code >= 500
+    else:
+        is_down = isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError, entsoe.SourceDown))
+    (down if is_down else errors).append(f"{name}: {e!r}")
 
 
 def get_json(url):
@@ -95,7 +106,7 @@ def fetch_flow():
     # Mange nuller samtidig = manglende måling, ikke null flyt: lagres ikke, og kartet bruker ENTSO-E.
     zeros = [r for r in rows if r["mw"] == 0]
     if len(zeros) >= 3:
-        errors.append(f"flyt: Statnett sendte 0 på {len(zeros)} linjer ({', '.join(r['from'] + '-' + r['to'] for r in zeros)}); "
+        down.append(f"flyt: Statnett sendte 0 på {len(zeros)} linjer ({', '.join(r['from'] + '-' + r['to'] for r in zeros)}); "
                       "regnet som manglende, kartet bruker ENTSO-E")
         rows = [r for r in rows if r["mw"] != 0]
     n = sum(upsert(DATA / "flow" / f"{m}.csv", FLOW_HEADER, ["time_utc", "from", "to"], rs)
@@ -155,7 +166,7 @@ def fetch_prices(days):
             except urllib.error.HTTPError as e:
                 if e.code == 404 and d > date.today():
                     continue  # morgendagens priser publiseres ca. kl. 13
-                errors.append(f"pris {a} {d}: HTTP {e.code}")
+                report(f"pris {a} {d}", e)
     n = sum(upsert(DATA / "prices" / f"{m}.csv", PRICE_HEADER, ["time_start", "area"], rs)
             for m, rs in by_month(rows, "time_start").items())
     print(f"priser: {len(rows)} rader hentet, {n} nye/endrede")
@@ -574,35 +585,35 @@ def main():
             else:
                 nordic = res
         except Exception as e:
-            errors.append(f"{name}: {e!r}")
+            report(name, e)
 
     back = max(args.backfill, 1)
     try:
         fetch_prices([today + timedelta(days=i) for i in range(-back, 2)])
     except Exception as e:
-        errors.append(f"priser: {e!r}")
+        report("priser", e)
     try:
         fetch_consumption(today - timedelta(days=max(args.backfill, 7)), today)
     except Exception as e:
-        errors.append(f"forbruk: {e!r}")
+        report("forbruk", e)
     try:
         fetch_reservoir(full=args.backfill > 0)
     except Exception as e:
-        errors.append(f"magasin: {e!r}")
+        report("magasin", e)
     situation = []
     try:
         situation = fetch_situation()
     except Exception as e:
-        errors.append(f"kraftsituasjon: {e!r}")
+        report("kraftsituasjon", e)
 
     try:
         fetch_energinet_dk1(max(args.backfill, 2))
     except Exception as e:
-        errors.append(f"energinet DK1: {e!r}")
+        report("energinet DK1", e)
     try:
         fetch_nsl(max(args.backfill, 2))
     except Exception as e:
-        errors.append(f"elexon NSL: {e!r}")
+        report("elexon NSL", e)
 
     # ENTSO-E: én gang i timen (kjøringen i første kvarter; data publiseres med ca. 1 t forsinkelse) og ved backfill.
     # Ekstern starter (cron-job.org) bruker workflow_dispatch hvert kvarter, så "manuell" kan ikke brukes som kriterium.
@@ -612,18 +623,20 @@ def main():
     elif args.backfill or datetime.now(timezone.utc).minute < 15:
         start = now - timedelta(days=min(max(args.backfill, 2), 7))
         if args.backfill > 7:  # lenger bakover: bare flyt (til ukeoversikten), i én spørring per retning
-            entsoe.fetch_all(now - timedelta(days=args.backfill), start, upsert, DATA, print, errors, kinds=("flyt",))
+            entsoe.fetch_all(now - timedelta(days=args.backfill), start, upsert, DATA, print, report, kinds=("flyt",))
         while start < now:  # i bolker på 7 dager for å holde svarene små
             end = min(start + timedelta(days=7), now)
-            entsoe.fetch_all(start, end, upsert, DATA, print, errors)
+            entsoe.fetch_all(start, end, upsert, DATA, print, report)
             start = end
         try:
             entsoe.outages(DATA, print, errors)
         except Exception as e:
-            errors.append(f"entsoe utkoblinger: {e!r}")
+            report("entsoe utkoblinger", e)
 
     build_latest(flow, nordic, situation)
 
+    for d in down:  # «::warning::» vises som gul advarsel på kjøringen i GitHub, uten å gjøre den rød
+        print(f"::warning::Kilde nede: {d}")
     if errors:
         print("\nFEIL:", *errors, sep="\n  ", file=sys.stderr)
         sys.exit(1)
