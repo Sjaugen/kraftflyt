@@ -166,5 +166,425 @@
     400.0
    ]
   ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "BzwpYMzDTGb-SMkaBKXzwg",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-04T06:00Z",
+  "end": "2027-01-04T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-04T06:00Z",
+    "2027-01-04T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "FxyXaFnDi1cOjkKXfn4E6Q",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-04T06:00Z",
+  "end": "2027-01-04T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-04T06:00Z",
+    "2027-01-04T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "8Og88WjHIwIcb1lHyK40Ng",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-05T06:00Z",
+  "end": "2027-01-05T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-05T06:00Z",
+    "2027-01-05T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "_gUWZi3Vq8oD0v21j-RZjw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-05T06:00Z",
+  "end": "2027-01-05T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-05T06:00Z",
+    "2027-01-05T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "qOrJfbJw7uUpOIc9x5gsFw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-06T06:00Z",
+  "end": "2027-01-06T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-06T06:00Z",
+    "2027-01-06T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "ZbA9ohUramowYiAuyOrD2w",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-06T06:00Z",
+  "end": "2027-01-06T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-06T06:00Z",
+    "2027-01-06T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "4jrdUC6AGU3Qw8Y0QHC66Q",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-07T06:00Z",
+  "end": "2027-01-07T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-07T06:00Z",
+    "2027-01-07T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "4uy3seXmxDlo2oS4wzyBhQ",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-07T06:00Z",
+  "end": "2027-01-07T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-07T06:00Z",
+    "2027-01-07T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "D00z6mYImO97zJ0mIe_AuQ",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-08T06:00Z",
+  "end": "2027-01-08T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-08T06:00Z",
+    "2027-01-08T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "BoLjUDQzLtpkF_oPIDb2sg",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-08T06:00Z",
+  "end": "2027-01-08T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-08T06:00Z",
+    "2027-01-08T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "ju-AS8uenbqiMLK7OAcXVw",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-11T06:00Z",
+  "end": "2027-01-11T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-11T06:00Z",
+    "2027-01-11T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "O1HVoxORjdVWIDaxQIYh8A",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-11T06:00Z",
+  "end": "2027-01-11T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-11T06:00Z",
+    "2027-01-11T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "Mosp4MUy2K-1MPuNuAr81A",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-12T06:00Z",
+  "end": "2027-01-12T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-12T06:00Z",
+    "2027-01-12T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "ThXQqLJxY0XCH4KpSk13WA",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-12T06:00Z",
+  "end": "2027-01-12T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-12T06:00Z",
+    "2027-01-12T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "rV13_L1EggI8vbry3QS_lA",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-13T06:00Z",
+  "end": "2027-01-13T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-13T06:00Z",
+    "2027-01-13T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "VEj-U0tpBSNmNaDUSjkv7Q",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-13T06:00Z",
+  "end": "2027-01-13T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-13T06:00Z",
+    "2027-01-13T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "WjScapQ49pvn97mitUPhZQ",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-14T06:00Z",
+  "end": "2027-01-14T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-14T06:00Z",
+    "2027-01-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "qmGqWRGoFyRqiiQNhxfF7Q",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-14T06:00Z",
+  "end": "2027-01-14T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-14T06:00Z",
+    "2027-01-14T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "8oDoenLJWUebtbcR6pSa5w",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-15T06:00Z",
+  "end": "2027-01-15T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-15T06:00Z",
+    "2027-01-15T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "DOmeoxgDiJxxchFaYRqbNA",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-15T06:00Z",
+  "end": "2027-01-15T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-15T06:00Z",
+    "2027-01-15T16:00Z",
+    1444.0
+   ]
+  ]
  }
 ]
