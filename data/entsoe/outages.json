@@ -105,10 +105,31 @@
   ]
  },
  {
+  "link": "NO1-SE3",
+  "direction": "SE3->NO1",
+  "mrid": "FuwjZpEsJkmAQt5RVKh6Ug",
+  "rev": 1,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2026-12-21T08:30Z",
+  "end": "2026-12-21T21:30Z",
+  "asset": "N 420 Surna-Viklandet",
+  "reason": "Aggregated Unavailability from NUCS.",
+  "available_mw": 1800.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2026-12-21T08:30Z",
+    "2026-12-21T21:30Z",
+    1800.0
+   ]
+  ]
+ },
+ {
   "link": "NO3-SE2",
   "direction": "NO3->SE2",
   "mrid": "B2nLMDq1I3HvoEwu0REhBA",
-  "rev": 1,
+  "rev": 2,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-12-21T08:30Z",
@@ -129,7 +150,7 @@
   "link": "NO3-SE2",
   "direction": "SE2->NO3",
   "mrid": "c5OBDdUofqdFSUw2FlYUzQ",
-  "rev": 1,
+  "rev": 2,
   "cancelled": false,
   "type": "planlagt",
   "start": "2026-12-21T08:30Z",
