@@ -87,11 +87,11 @@
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
   "mrid": "PYu2bH_jJ_oSbZRTAdyGrg",
-  "rev": 1,
+  "rev": 2,
   "cancelled": false,
   "type": "feil/uforutsett",
   "start": "2026-12-20T02:05Z",
-  "end": "2026-12-21T11:00Z",
+  "end": "2026-12-21T22:59Z",
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 802.0,
@@ -99,7 +99,7 @@
   "periods": [
    [
     "2026-12-20T02:05Z",
-    "2026-12-21T11:00Z",
+    "2026-12-21T22:59Z",
     802.0
    ]
   ]
@@ -108,11 +108,11 @@
   "link": "NO2-DK1",
   "direction": "DK1->NO2",
   "mrid": "FeVEr6craqXf9saM8omg-A",
-  "rev": 1,
+  "rev": 2,
   "cancelled": false,
   "type": "feil/uforutsett",
   "start": "2026-12-20T02:05Z",
-  "end": "2026-12-21T11:00Z",
+  "end": "2026-12-21T22:59Z",
   "asset": "Skagerrak 4",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 802.0,
@@ -120,7 +120,7 @@
   "periods": [
    [
     "2026-12-20T02:05Z",
-    "2026-12-21T11:00Z",
+    "2026-12-21T22:59Z",
     802.0
    ]
   ]
@@ -814,6 +814,48 @@
    [
     "2027-01-18T07:00Z",
     "2027-01-18T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "SLX9FfCr6jnuli3s549JRw",
+  "rev": 2,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-19T06:00Z",
+  "end": "2027-01-19T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-19T06:00Z",
+    "2027-01-19T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "Kpe9lKLvppZD3F4GIu6Vlw",
+  "rev": 2,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-19T06:00Z",
+  "end": "2027-01-19T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-19T06:00Z",
+    "2027-01-19T16:00Z",
     1444.0
    ]
   ]
