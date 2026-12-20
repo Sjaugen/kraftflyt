@@ -84,27 +84,6 @@
   ]
  },
  {
-  "link": "NO1-SE3",
-  "direction": "NO1->SE3",
-  "mrid": "w6xTh5PyM0aD9lSL9km0Hw",
-  "rev": 6,
-  "cancelled": false,
-  "type": "planlagt",
-  "start": "2026-12-19T20:00Z",
-  "end": "2026-12-20T06:00Z",
-  "asset": "Skogssäter-Kilanda",
-  "reason": "Aggregated Unavailability from NUCS.",
-  "available_mw": 200.0,
-  "available_now": 200.0,
-  "periods": [
-   [
-    "2026-12-19T20:00Z",
-    "2026-12-20T06:00Z",
-    200.0
-   ]
-  ]
- },
- {
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
   "mrid": "PYu2bH_jJ_oSbZRTAdyGrg",
