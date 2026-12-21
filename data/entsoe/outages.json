@@ -1027,5 +1027,131 @@
     1444.0
    ]
   ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "OqxvA7y2hLnkVNuh-MyfkQ",
+  "rev": 3,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-20T07:00Z",
+  "end": "2027-01-20T16:00Z",
+  "asset": "TTG/380/AUDORF S-KUMMERFELD/SW",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-20T07:00Z",
+    "2027-01-20T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "qacV31ycbr5dgwkMF7Ev5A",
+  "rev": 3,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-20T07:00Z",
+  "end": "2027-01-20T16:00Z",
+  "asset": "Dollern - Hamburg Nord blau",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-20T07:00Z",
+    "2027-01-20T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "llMwrVEa8MDCQguw2bBUjg",
+  "rev": 3,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-20T07:00Z",
+  "end": "2027-01-20T16:00Z",
+  "asset": "TTG/380/DOLLERN-KUMMERFELD/GR",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-20T07:00Z",
+    "2027-01-20T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "7vKnNLQ1t7ox_tESIh3JSA",
+  "rev": 3,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-20T07:00Z",
+  "end": "2027-01-20T16:00Z",
+  "asset": "TTG/380/AUDORF S-KUMMERFELD/SW",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-20T07:00Z",
+    "2027-01-20T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "QmgYpxpQWESiKQxpQHiLyQ",
+  "rev": 3,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-20T07:00Z",
+  "end": "2027-01-20T16:00Z",
+  "asset": "Dollern - Hamburg Nord blau",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-20T07:00Z",
+    "2027-01-20T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "swJPcO2m2XC3xQ2GJ5WZWg",
+  "rev": 3,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-20T07:00Z",
+  "end": "2027-01-20T16:00Z",
+  "asset": "TTG/380/DOLLERN-KUMMERFELD/GR",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-20T07:00Z",
+    "2027-01-20T16:00Z",
+    1444.0
+   ]
+  ]
  }
 ]
