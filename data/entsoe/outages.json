@@ -129,11 +129,11 @@
   "link": "NO2-DK1",
   "direction": "NO2->DK1",
   "mrid": "cyzxj76_weDbIazKGZ_qyg",
-  "rev": 2,
+  "rev": 3,
   "cancelled": false,
   "type": "feil/uforutsett",
   "start": "2026-12-24T18:15Z",
-  "end": "2027-01-31T22:59Z",
+  "end": "2026-12-27T22:59Z",
   "asset": "Skagerrak 1",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 330.0,
@@ -141,7 +141,7 @@
   "periods": [
    [
     "2026-12-24T18:15Z",
-    "2027-01-31T22:59Z",
+    "2026-12-27T22:59Z",
     330.0
    ]
   ]
@@ -150,11 +150,11 @@
   "link": "NO2-DK1",
   "direction": "DK1->NO2",
   "mrid": "v1nz96FF-gJwESi_TCRXkA",
-  "rev": 2,
+  "rev": 3,
   "cancelled": false,
   "type": "feil/uforutsett",
   "start": "2026-12-24T18:15Z",
-  "end": "2027-01-31T22:59Z",
+  "end": "2026-12-27T22:59Z",
   "asset": "Skagerrak 1",
   "reason": "Aggregated Unavailability from NUCS.",
   "available_mw": 330.0,
@@ -162,7 +162,7 @@
   "periods": [
    [
     "2026-12-24T18:15Z",
-    "2027-01-31T22:59Z",
+    "2026-12-27T22:59Z",
     330.0
    ]
   ]
