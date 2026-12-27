@@ -1510,5 +1510,47 @@
     1444.0
    ]
   ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "zSG7uAQYwS8etmpyyBBwHA",
+  "rev": 9,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-26T06:00Z",
+  "end": "2027-01-26T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-26T06:00Z",
+    "2027-01-26T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "xHjvspzOWBQmRTrnexDjkw",
+  "rev": 9,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-26T06:00Z",
+  "end": "2027-01-26T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-26T06:00Z",
+    "2027-01-26T16:00Z",
+    1444.0
+   ]
+  ]
  }
 ]
