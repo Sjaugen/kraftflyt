@@ -1552,5 +1552,215 @@
     1444.0
    ]
   ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "IHZuDw93wA-YeWj2S3b1lg",
+  "rev": 11,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-01-28T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-01-28T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "ZigF9_UmyrNn-DpTCnmfAQ",
+  "rev": 11,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-01-28T16:00Z",
+  "asset": "TTG/220/LANDESBERGEN-SOTTRUM/GE/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-01-28T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "umGsNuWIZ-MVoxd3b2ICVw",
+  "rev": 11,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-01-28T16:00Z",
+  "asset": "TTG/220/LANDESBERGEN-SOTTRUM/RT1",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-01-28T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "WjcymFnciKQ2V5cFA30tWQ",
+  "rev": 5,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-08-30T15:00Z",
+  "asset": "TTG/220/LANDESBERGEN-SOTTRUM/RT1",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-08-30T15:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "NO2->DE",
+  "mrid": "0kIJYLRh8cSU4ulNlf6lzw",
+  "rev": 5,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-08-30T15:00Z",
+  "asset": "TTG/220/LANDESBERGEN-SOTTRUM/GE/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-08-30T15:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "b5BqMX_5Ohqzf0d43nXRAw",
+  "rev": 11,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-01-28T16:00Z",
+  "asset": "TTG/380/GROHNDE-WUERGASSEN/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-01-28T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "D9esyEUPgl55SFc_W9sBXg",
+  "rev": 11,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-01-28T16:00Z",
+  "asset": "TTG/220/LANDESBERGEN-SOTTRUM/GE/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-01-28T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "zVsz2m-ZuDEvyX9aE9bsRw",
+  "rev": 11,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-01-28T16:00Z",
+  "asset": "TTG/220/LANDESBERGEN-SOTTRUM/RT1",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-01-28T16:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "TMYOhzq3ahl3qZX28WiA0Q",
+  "rev": 5,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-08-30T15:00Z",
+  "asset": "TTG/220/LANDESBERGEN-SOTTRUM/GE/2",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-08-30T15:00Z",
+    1444.0
+   ]
+  ]
+ },
+ {
+  "link": "NO2-DE",
+  "direction": "DE->NO2",
+  "mrid": "ZsCwC2cYQpGTP7_YIoptsA",
+  "rev": 5,
+  "cancelled": false,
+  "type": "planlagt",
+  "start": "2027-01-28T06:00Z",
+  "end": "2027-08-30T15:00Z",
+  "asset": "TTG/220/LANDESBERGEN-SOTTRUM/RT1",
+  "reason": null,
+  "available_mw": 1444.0,
+  "available_now": null,
+  "periods": [
+   [
+    "2027-01-28T06:00Z",
+    "2027-08-30T15:00Z",
+    1444.0
+   ]
+  ]
  }
 ]
