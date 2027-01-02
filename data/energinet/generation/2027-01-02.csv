@@ -1,0 +1,4 @@
+time_utc,zone,type,mw
+2027-01-02T00:00Z,DK1,other,619
+2027-01-02T00:00Z,DK1,solar,4
+2027-01-02T00:00Z,DK1,wind,172
